@@ -17,6 +17,7 @@
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="fx.css">
 
   <!-- Configuração de Design Tokens da SITE EXPRESS -->
   <script>
@@ -131,6 +132,20 @@
 </head>
 <body class="bg-obsidian text-white antialiased selection:bg-brand selection:text-white">
 
+  <!-- Efeitos: preloader, progresso, grão, HUD -->
+  <div id="fx-loader" aria-hidden="true">
+    <div class="fx-panel top"></div><div class="fx-panel bot"></div>
+    <div class="fx-load-inner">
+      <svg viewBox="0 0 64 64"><path d="M22 7.5C11.5 12.5 7 24.5 11.5 36.2C15.5 46.8 27 52.5 38.5 49.2"/><circle cx="33" cy="28" r="17.5"/><ellipse cx="33" cy="28" rx="9" ry="17.5" transform="rotate(-14 33 28)"/><path d="M16.5 23.5C24.5 20.5 39.5 19.5 49.5 23.5"/><path d="M17.2 34.5C25.5 37.5 39.8 37.2 48.8 33.2"/><path d="M20.5 59.5L24.5 55H37.5L41.5 59.5H20.5Z"/></svg>
+      <div class="fx-load-brand">SITE <b>EXPRESS</b></div>
+      <div class="fx-load-row"><span class="fx-load-status">Carregando módulos</span><span class="fx-load-count">000</span></div>
+      <div class="fx-load-bar"><i></i></div>
+    </div>
+  </div>
+  <div id="fx-progress" aria-hidden="true"></div>
+  <div id="fx-grain" aria-hidden="true"></div>
+  <div id="fx-hud" aria-hidden="true"><b>01</b><i></i><em style="font-style:normal">Início</em></div>
+
   <!-- ===================================================================== -->
   <!-- 1. HEADER FIXO (GLASSMORPHISM)                                        -->
   <!-- ===================================================================== -->
@@ -235,6 +250,8 @@
       <!-- Brilho ambiente radial sutil -->
       <div class="pointer-events-none absolute -top-24 right-0 w-[600px] h-[600px] rounded-full bg-brand/10 blur-[140px]"></div>
       <div class="pointer-events-none absolute bottom-0 -left-24 w-[420px] h-[420px] rounded-full bg-brand/5 blur-[120px]"></div>
+      <div class="fx-aurora a1"></div><div class="fx-aurora a2"></div>
+      <canvas id="fx-globe" aria-hidden="true"></canvas>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -362,6 +379,12 @@
 
         </div>
       </div>
+    </section>
+
+    <!-- Faixa animada (marquee) -->
+    <section class="fx-marquee" aria-label="Destaques">
+      <div class="fx-mrow"><div class="fx-mtrack"><span class="fx-mitem ">Sites em 7 dias</span><span class="fx-mstar">✦</span><span class="fx-mitem o">Design sob medida</span><span class="fx-mstar">✦</span><span class="fx-mitem g">Mobile-first</span><span class="fx-mstar">✦</span><span class="fx-mitem ">SEO técnico</span><span class="fx-mstar">✦</span><span class="fx-mitem o">Alta conversão</span><span class="fx-mstar">✦</span><span class="fx-mitem g">SSL e LGPD</span><span class="fx-mstar">✦</span><span class="fx-mitem ">Pronto para anúncios</span><span class="fx-mstar">✦</span></div></div>
+      <div class="fx-mrow"><div class="fx-mtrack"><span class="fx-mitem o">Sites em 7 dias</span><span class="fx-mstar">✦</span><span class="fx-mitem g">Design sob medida</span><span class="fx-mstar">✦</span><span class="fx-mitem ">Mobile-first</span><span class="fx-mstar">✦</span><span class="fx-mitem o">SEO técnico</span><span class="fx-mstar">✦</span><span class="fx-mitem g">Alta conversão</span><span class="fx-mstar">✦</span><span class="fx-mitem ">SSL e LGPD</span><span class="fx-mstar">✦</span><span class="fx-mitem o">Pronto para anúncios</span><span class="fx-mstar">✦</span></div></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -850,85 +873,32 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 9. PROVA SOCIAL / EXPERIÊNCIA DOS CLIENTES                            -->
+    <!-- 9. COMPROMISSOS (sem depoimentos inventados)                          -->
     <!-- ===================================================================== -->
-    <section class="py-24 lg:py-28 bg-graphite-900/40 border-y border-white/[0.08]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="compromissos" class="relative py-24 lg:py-28 bg-graphite-900/40 border-y border-white/[0.08] overflow-hidden">
+      <div class="fx-bignum" aria-hidden="true">07</div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-          <span class="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-3">Experiência Real</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-            Quem contratou destaca a clareza e a velocidade
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-3">Nossos Compromissos</span>
+          <h2 class="fx-split text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            O que você recebe por escrito, antes de começar
           </h2>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Depoimento 1 -->
-          <article class="reveal rounded-2xl bg-graphite-900 border border-white/[0.08] p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-1 text-brand mb-5" aria-label="Avaliação 5 de 5 estrelas">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-              </div>
-              <p class="text-sm sm:text-base text-white/90 leading-relaxed">
-                “Tínhamos passado três meses esperando uma agência anterior entregar um rascunho. Na SITE EXPRESS, respondi o briefing na segunda-feira e na semana seguinte o site da clínica já estava no ar gerando agendamentos pelo Google.”
-              </p>
-            </div>
-            <div class="mt-8 pt-6 border-t border-white/[0.08] flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-full bg-brand/15 border border-brand/30 flex items-center justify-center font-display font-bold text-brand text-sm">DR</div>
-              <div>
-                <div class="text-sm font-bold text-white">Dra. Renata Vasconcelos</div>
-                <div class="text-xs text-silver">Diretora Clínica • Instituto Lumina</div>
-              </div>
-            </div>
+          <article class="fx-card reveal rounded-2xl bg-graphite-900 border border-white/[0.08] p-8">
+            <div class="fx-card-num">01</div>
+            <h3 class="text-xl font-bold text-white mb-3">Data de publicação no contrato</h3>
+            <p class="text-sm sm:text-base text-silver leading-relaxed">Depois do briefing, você recebe o dia exato em que o site vai ao ar. Prazo combinado é prazo cumprido.</p>
           </article>
-
-          <!-- Depoimento 2 -->
-          <article class="reveal rounded-2xl bg-graphite-900 border border-white/[0.08] p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-1 text-brand mb-5" aria-label="Avaliação 5 de 5 estrelas">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-              </div>
-              <p class="text-sm sm:text-base text-white/90 leading-relaxed">
-                “O que mais impressionou foi a organização do processo. Sem reuniões desnecessárias, com copy comercial muito acima do que tínhamos antes e uma página extremamente rápida no celular. Nossa taxa de conversão dobrou no primeiro mês.”
-              </p>
-            </div>
-            <div class="mt-8 pt-6 border-t border-white/[0.08] flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-full bg-brand/15 border border-brand/30 flex items-center justify-center font-display font-bold text-brand text-sm">MH</div>
-              <div>
-                <div class="text-sm font-bold text-white">Marcelo Henrique</div>
-                <div class="text-xs text-silver">Sócio-Diretor • Nexo Consultoria B2B</div>
-              </div>
-            </div>
+          <article class="fx-card reveal rounded-2xl bg-graphite-900 border border-white/[0.08] p-8">
+            <div class="fx-card-num">02</div>
+            <h3 class="text-xl font-bold text-white mb-3">Tudo no seu nome</h3>
+            <p class="text-sm sm:text-base text-silver leading-relaxed">Domínio, acessos e arquivos ficam com a sua empresa. Você não fica preso a nós para nada.</p>
           </article>
-
-          <!-- Depoimento 3 -->
-          <article class="reveal rounded-2xl bg-graphite-900 border border-white/[0.08] p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-1 text-brand mb-5" aria-label="Avaliação 5 de 5 estrelas">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-              </div>
-              <p class="text-sm sm:text-base text-white/90 leading-relaxed">
-                “Nossa empresa precisava se posicionar à altura dos projetos arquitetônicos que entregamos. O resultado ficou com cara de estúdio internacional, tudo configurado no nosso domínio e pronto para anúncios em exatos 7 dias.”
-              </p>
-            </div>
-            <div class="mt-8 pt-6 border-t border-white/[0.08] flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-full bg-brand/15 border border-brand/30 flex items-center justify-center font-display font-bold text-brand text-sm">CF</div>
-              <div>
-                <div class="text-sm font-bold text-white">Camila Ferreira</div>
-                <div class="text-xs text-silver">Fundadora • Kanso Arquitetura</div>
-              </div>
-            </div>
+          <article class="fx-card reveal rounded-2xl bg-graphite-900 border border-white/[0.08] p-8">
+            <div class="fx-card-num">03</div>
+            <h3 class="text-xl font-bold text-white mb-3">Comunicação direta</h3>
+            <p class="text-sm sm:text-base text-silver leading-relaxed">Sem reunião desnecessária e sem intermediário: você fala com quem está construindo o seu site.</p>
           </article>
         </div>
       </div>
@@ -1279,6 +1249,7 @@
         </div>
       </div>
     </div>
+    <div class="fx-wordmark" aria-hidden="true"><div><span class="l">S</span><span class="l">I</span><span class="l">T</span><span class="l">E</span><span class="sp"></span><span>E</span><span>X</span><span>P</span><span>R</span><span>E</span><span>S</span><span>S</span></div></div>
   </footer>
 
   <!-- ===================================================================== -->
@@ -2272,5 +2243,11 @@
       }
     })();
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="fx-land.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>
