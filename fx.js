@@ -113,6 +113,21 @@
     else window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 84, behavior: reduce ? 'auto' : 'smooth' });
   });
 
+  /* modal de plano: trava a rolagem suave enquanto estiver aberto */
+  var pm = $('#plan-modal');
+  if (pm) {
+    pm.setAttribute('data-lenis-prevent', '');
+    if (lenis) new MutationObserver(function () {
+      if (pm.classList.contains('hidden')) lenis.start(); else lenis.stop();
+    }).observe(pm, { attributes: true, attributeFilter: ['class'] });
+  }
+  /* comparativo / FAQ mudam a altura da página: recalcula os gatilhos */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#toggle-comparison-btn, .faq-item, [data-filter]') && window.ScrollTrigger) {
+      setTimeout(function () { ScrollTrigger.refresh(); }, 450);
+    }
+  });
+
   /* ---------------- barra de progresso + header + HUD ---------------- */
   var prog = $('#fx-progress'), header = $('#site-header'), hud = $('#fx-hud');
   var lastY = window.scrollY, vel = 0;
