@@ -145,3 +145,9 @@ html.fx-js .fx-split:not(.fx-done) .fx-wi { transform: translateY(110%); }
   #fx-grain, .fx-mstar, .fx-aurora, .fx-mag::after { animation: none !important; }
   html.fx-js .fx-split:not(.fx-done) .fx-wi { transform: none; }
 }
+
+/* Barra fixa de compra no celular: sobe o botão do WhatsApp */
+@media (max-width: 639px) {
+  a[aria-label="Falar no WhatsApp com a SITE EXPRESS"] { transition: bottom .5s cubic-bezier(.16,1,.3,1); }
+  html.fx-bar-on a[aria-label="Falar no WhatsApp com a SITE EXPRESS"] { bottom: 88px; }
+}

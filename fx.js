@@ -129,7 +129,7 @@
   });
 
   /* ---------------- barra de progresso + header + HUD ---------------- */
-  var prog = $('#fx-progress'), header = $('#site-header'), hud = $('#fx-hud');
+  var prog = $('#fx-progress'), header = $('#site-header'), hud = $('#fx-hud'), buybar = $('#fx-buybar');
   var lastY = window.scrollY, vel = 0;
   var sections = [
     ['inicio', 'Início'], ['metodo', 'Método'], ['solucoes', 'Soluções'], ['projetos', 'Projetos'],
@@ -150,6 +150,15 @@
       sections.forEach(function (s, i) { if (s[0].getBoundingClientRect().top < window.innerHeight * 0.45) idx = i; });
       var n = ('0' + (idx + 1)).slice(-2);
       if (hudNum.textContent !== n) { hudNum.textContent = n; hudName.textContent = sections[idx][1]; }
+    }
+    if (buybar) {
+      var hero = document.getElementById('inicio'), pl = document.getElementById('solucoes'), oc = document.getElementById('orcamento');
+      var pastHero = hero && hero.getBoundingClientRect().bottom < 0;
+      var inPlans = pl && pl.getBoundingClientRect().top < innerHeight && pl.getBoundingClientRect().bottom > 0;
+      var inForm = oc && oc.getBoundingClientRect().top < innerHeight;
+      var show = pastHero && !inPlans && !inForm;
+      buybar.style.transform = show ? 'translateY(0)' : '';
+      doc.classList.toggle('fx-bar-on', !!show);
     }
     lastY = y;
   }

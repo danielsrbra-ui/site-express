@@ -194,12 +194,13 @@
         </a>
 
         <!-- Navegação Desktop -->
-        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-silver" aria-label="Navegação Principal">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-sm font-medium text-silver" aria-label="Navegação Principal">
           <a href="#metodo" class="hover:text-white transition-colors">Como Funciona</a>
-          <a href="#solucoes" class="hover:text-white transition-colors">Soluções</a>
+          <a href="#solucoes" class="hover:text-white transition-colors">Planos</a>
           <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
-          <a href="#tecnologia" class="hover:text-white transition-colors">Tecnologia</a>
+          <a href="#tecnologia" class="hidden xl:inline hover:text-white transition-colors">Tecnologia</a>
           <a href="#duvidas" class="hover:text-white transition-colors">Dúvidas</a>
+          <a href="briefing.html" class="text-brand hover:text-white transition-colors">Enviar briefing</a>
         </nav>
 
         <!-- Ação Desktop + Botão Mobile -->
@@ -227,10 +228,11 @@
     <div id="mobile-menu" class="lg:hidden hidden border-t border-white/[0.08] bg-graphite-900/95 backdrop-blur-2xl">
       <div class="px-4 py-5 space-y-2">
         <a href="#metodo" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-silver hover:text-white hover:bg-white/[0.04] transition-colors">Como Funciona</a>
-        <a href="#solucoes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-silver hover:text-white hover:bg-white/[0.04] transition-colors">Soluções</a>
+        <a href="#solucoes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-silver hover:text-white hover:bg-white/[0.04] transition-colors">Planos</a>
         <a href="#projetos" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-silver hover:text-white hover:bg-white/[0.04] transition-colors">Projetos</a>
         <a href="#tecnologia" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-silver hover:text-white hover:bg-white/[0.04] transition-colors">Tecnologia</a>
         <a href="#duvidas" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-silver hover:text-white hover:bg-white/[0.04] transition-colors">Dúvidas</a>
+        <a href="briefing.html" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand hover:bg-white/[0.04] transition-colors">Já contratei: enviar briefing</a>
         <div class="pt-3">
           <a href="#orcamento" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-brand to-brand-light text-white text-base font-semibold shadow-glow-orange">
             <span>Solicitar Orçamento</span>
@@ -264,7 +266,7 @@
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand"></span>
               </span>
-              <span class="text-xs font-semibold tracking-[0.14em] uppercase text-white/90">Método Validado • Entrega em 7 Dias</span>
+              <span class="text-xs font-semibold tracking-[0.14em] uppercase text-white/90">Sites a partir de R$ 499 • Entrega em 7 dias</span>
             </div>
 
             <!-- Headline Principal (H1) -->
@@ -283,8 +285,8 @@
                 <span>Quero meu site em 7 dias</span>
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
               </a>
-              <a href="#metodo" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-graphite-900/70 hover:bg-graphite-800 border border-white/[0.12] hover:border-white/25 text-white font-medium text-base transition-all duration-300">
-                <span>Conhecer o método</span>
+              <a href="#solucoes" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-graphite-900/70 hover:bg-graphite-800 border border-white/[0.12] hover:border-white/25 text-white font-medium text-base transition-all duration-300">
+                <span>Ver planos e preços</span>
               </a>
             </div>
 
@@ -609,7 +611,7 @@
             <h4 class="text-base sm:text-lg font-bold text-white">Regra de Ouro do Prazo: transparência absoluta</h4>
             <p class="mt-1 text-sm sm:text-base text-silver leading-relaxed">
               O cronômetro de <strong class="text-white">7 dias corridos</strong> começa oficialmente no dia útil seguinte ao envio completo do nosso formulário de briefing (logotipo, dados da empresa e fotos disponíveis). Assim garantimos previsibilidade total e zero travamentos durante a produção.
-            </p>
+             <a href="briefing.html" class="text-brand font-semibold hover:underline whitespace-nowrap">Ver o briefing →</a></p>
           </div>
         </div>
       </div>
@@ -1465,7 +1467,8 @@
           <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-white">Navegação</h4>
           <ul class="space-y-2.5 text-sm text-silver">
             <li><a href="#metodo" class="hover:text-brand transition-colors">Método 7 Dias</a></li>
-            <li><a href="#solucoes" class="hover:text-brand transition-colors">Soluções</a></li>
+            <li><a href="#solucoes" class="hover:text-brand transition-colors">Planos e preços</a></li>
+            <li><a href="briefing.html" class="hover:text-brand transition-colors">Enviar briefing (clientes)</a></li>
             <li><a href="#projetos" class="hover:text-brand transition-colors">Portfólio</a></li>
             <li><a href="#tecnologia" class="hover:text-brand transition-colors">Padrão Técnico</a></li>
             <li><a href="#duvidas" class="hover:text-brand transition-colors">Perguntas Frequentes</a></li>
@@ -1602,6 +1605,12 @@
         </button>
       </form>
     </div>
+  </div>
+
+  <!-- Barra fixa de compra (celular) -->
+  <div id="fx-buybar" class="sm:hidden fixed bottom-0 inset-x-0 z-40 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] bg-obsidian/95 backdrop-blur-xl border-t border-white/[0.08] flex items-center justify-between gap-3 translate-y-full transition-transform duration-500">
+    <div class="leading-tight"><div class="text-[10px] uppercase tracking-widest text-silver">Sites a partir de</div><div class="font-display font-extrabold text-lg text-white">R$ 499 <span class="text-xs font-medium text-silver">pagamento único</span></div></div>
+    <a href="#solucoes" class="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-gradient-to-r from-brand to-brand-light text-white text-sm font-bold shadow-glow-orange">Ver planos</a>
   </div>
 
   <!-- ===================================================================== -->

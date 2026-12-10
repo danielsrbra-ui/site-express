@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briefing Oficial — SITE EXPRESS</title>
+  <meta name="description" content="Briefing oficial da SITE EXPRESS. Preencha em 7 etapas e comece a contar os seus 7 dias.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          carvao: '#121212', grafite: '#1B1D21', linha: '#2A2D34', cinza: '#A3A8B2',
+          brand: { DEFAULT: '#FF6B00', dark: '#E65C00', light: '#FF8C2E' }
+        },
+        fontFamily: { display: ['"Plus Jakarta Sans"', 'sans-serif'], sans: ['Inter', 'sans-serif'] }
+      } }
+    };
+  </script>
+  <style>
+    body { background: #121212; color: #fff; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .bg-grid { background-image: linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 56px 56px; }
+    .campo { width: 100%; background: #121212; border: 1px solid #2A2D34; border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+    .campo::placeholder { color: #6b7079; }
+    .campo:focus { outline: none; border-color: #FF6B00; box-shadow: 0 0 0 3px rgba(255,107,0,.18); }
+    textarea.campo { min-height: 110px; resize: vertical; line-height: 1.55; }
+    .rotulo { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #fff; }
+    .rotulo .opc { font-weight: 400; color: #A3A8B2; font-size: 12px; }
+    .rotulo .obr { color: #FF6B00; }
+    .ajuda { font-size: 12px; color: #A3A8B2; margin-top: 6px; line-height: 1.5; }
+    .erro-msg { font-size: 12px; color: #ff6b6b; margin-top: 6px; display: none; }
+    .tem-erro .campo, .tem-erro .grupo-cards { border-color: #ff5a5a !important; }
+    .tem-erro .erro-msg { display: block; }
+    .opcao { position: relative; display: block; cursor: pointer; }
+    .opcao input { position: absolute; opacity: 0; pointer-events: none; }
+    .opcao .caixa { display: block; height: 100%; border: 1px solid #2A2D34; background: #121212; border-radius: 14px; padding: 16px; transition: border-color .2s, background .2s, transform .2s; }
+    .opcao:hover .caixa { border-color: rgba(255,107,0,.5); }
+    .opcao input:checked + .caixa { border-color: #FF6B00; background: rgba(255,107,0,.08); box-shadow: 0 0 0 1px #FF6B00 inset; }
+    .opcao input:focus-visible + .caixa { box-shadow: 0 0 0 3px rgba(255,107,0,.35); }
+    .opcao .marca { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #3a3e46; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .opcao input:checked + .caixa .marca { border-color: #FF6B00; }
+    .opcao input:checked + .caixa .marca::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FF6B00; }
+    .etapa { display: none; }
+    .etapa.ativa { display: block; animation: entra .5s cubic-bezier(.16,1,.3,1); }
+    @keyframes entra { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .passo-bolinha { transition: background .3s, border-color .3s, color .3s; }
+    input[type=color] { -webkit-appearance: none; appearance: none; width: 48px; height: 48px; border: 1px solid #2A2D34; border-radius: 12px; background: #121212; padding: 4px; cursor: pointer; }
+    input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type=color]::-webkit-color-swatch { border: none; border-radius: 8px; }
+    input[type=file].campo { padding: 10px; font-size: 13px; color: #A3A8B2; }
+    input[type=file]::file-selector-button { background: #2A2D34; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; margin-right: 12px; font-weight: 600; cursor: pointer; }
+    .check-trava { accent-color: #FF6B00; width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+    .giro { animation: gira 1s linear infinite; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+    .brilho { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #FF6B00; filter: blur(140px); opacity: .10; pointer-events: none; }
+  </style>
+</head>
+<body class="bg-carvao antialiased selection:bg-brand selection:text-white">
+
+  <!-- CABEÇALHO FIXO -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-carvao/85 backdrop-blur-xl border-b border-linha">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Voltar para o site da SITE EXPRESS">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M22 7.5C11.5 12.5 7 24.5 11.5 36.2C15.5 46.8 27 52.5 38.5 49.2" stroke="#FF6B00" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="33" cy="28" r="17.5" stroke="#FF6B00" stroke-width="2.8"/>
+          <ellipse cx="33" cy="28" rx="9" ry="17.5" transform="rotate(-14 33 28)" stroke="#FF6B00" stroke-width="2"/>
+          <path d="M16.5 23.5C24.5 20.5 39.5 19.5 49.5 23.5M17.2 34.5C25.5 37.5 39.8 37.2 48.8 33.2" stroke="#FF6B00" stroke-width="2" stroke-linecap="round"/>
+          <path d="M28.5 50.5L33.5 50.5L35 55.5H27L28.5 50.5Z M20.5 59.5L24.5 55H37.5L41.5 59.5H20.5Z" fill="#FF6B00"/>
+        </svg>
+        <span class="leading-none tracking-wider"><span class="text-lg font-light text-brand tracking-[0.12em]">SITE</span><span class="text-lg font-extrabold text-brand ml-1">EXPRESS</span></span>
+      </a>
+      <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-linha bg-grafite text-[11px] font-semibold tracking-[0.14em] uppercase text-white/90">
+        <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>Briefing oficial • Método 7 dias
+      </span>
+      <span class="sm:hidden text-[10px] font-bold tracking-[0.14em] uppercase text-brand">Briefing oficial</span>
+    </div>
+    <!-- barra de progresso -->
+    <div class="h-[3px] bg-linha"><div id="barra" class="h-full bg-gradient-to-r from-brand to-brand-light transition-all duration-500" style="width:14%"></div></div>
+  </header>
+
+  <main class="relative pt-28 pb-24 bg-grid min-h-screen overflow-hidden">
+    <div class="brilho -top-40 -right-40"></div>
+    <div class="brilho bottom-0 -left-60" style="opacity:.06"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
+
+      <!-- TELA DE SUCESSO (aparece depois do envio) -->
+      <section id="tela-sucesso" class="hidden max-w-2xl mx-auto text-center py-16">
+        <div class="w-20 h-20 mx-auto rounded-full bg-brand/15 border border-brand/40 flex items-center justify-center mb-8">
+          <svg class="w-10 h-10 text-brand" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Briefing recebido!</h1>
+        <p class="mt-4 text-cinza text-lg leading-relaxed">Recebemos as suas informações. O seu prazo começa a contar no <strong class="text-white">próximo dia útil</strong>. Em breve a nossa equipe entra em contato pelo WhatsApp informado para confirmar a data de publicação.</p>
+        <a href="index.html" class="inline-flex mt-10 items-center gap-2 px-7 py-4 rounded-xl bg-brand hover:bg-brand-dark font-semibold transition-colors">Voltar ao site</a>
+      </section>
+
+      <div id="area-form">
+        <!-- Título -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-brand mb-3">Seu site começa aqui</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">Briefing do seu site</h1>
+          <p class="mt-4 text-cinza text-base sm:text-lg">São 7 etapas rápidas. Quanto mais completo, mais o site fica com a cara da sua empresa. <span class="text-white">Suas respostas ficam salvas neste aparelho até você enviar.</span></p>
+        </div>
+
+        <!-- Indicador de etapas -->
+        <ol id="passos" class="grid grid-cols-7 gap-1.5 sm:gap-3 mb-8" aria-label="Etapas do briefing"></ol>
+
+        <!--
+          =====================================================================
+          ⚠️  TROQUE O E-MAIL AQUI  ⚠️
+          No action abaixo, troque SEU_EMAIL_AQUI@DOMINIO.COM pelo e-mail oficial
+          que vai receber os briefings. Na 1ª vez, o FormSubmit manda um e-mail
+          de ativação para esse endereço: é só clicar em "Activate".
+          =====================================================================
+        -->
+        <form id="form-briefing" action="https://formsubmit.co/SEU_EMAIL_AQUI@DOMINIO.COM" method="POST" enctype="multipart/form-data" novalidate
+              class="rounded-3xl bg-grafite border border-linha shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)] p-5 sm:p-10">
+
+          <!-- Campos ocultos do FormSubmit -->
+          <input type="hidden" name="_subject" value="Novo Briefing Recebido — SITE EXPRESS">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" id="campo-next" value="">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+          <!-- ================= ETAPA 1 ================= -->
+          <section class="etapa ativa" data-etapa="1" data-titulo="Identificação">
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Identificação e plano</h2>
+            <p class="text-cinza text-sm mb-7">Quem é o responsável pelo projeto e qual plano foi contratado.</p>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div class="campo-wrap"><label class="rotulo" for="nome">Nome completo do responsável <span class="obr">*</span></label>
+                <input class="campo" id="nome" name="Responsável" required autocomplete="name" placeholder="Ex.: Ana Paula Souza"><p class="erro-msg">Preencha o nome do responsável.</p></div>
+              <div class="campo-wrap"><label class="rotulo" for="empresa">Nome da empresa (como vai aparecer no site) <span class="obr">*</span></label>
+                <input class="campo" id="empresa" name="Empresa" required autocomplete="organization" placeholder="Ex.: Clínica Sorriso Leve"><p class="erro-msg">Preencha o nome da empresa.</p></div>
+              <div class="campo-wrap"><label class="rotulo" for="segmento">Segmento de atuação <span class="obr">*</span></label>
+                <input class="campo" id="segmento" name="Segmento" required placeholder="Ex.: Odontologia estética"><p class="erro-msg">Informe o segmento.</p></div>
+              <div class="campo-wrap"><label class="rotulo" for="whats-resp">WhatsApp do responsável <span class="obr">*</span></label>
+                <input class="campo tel" id="whats-resp" name="WhatsApp do responsável" type="tel" required inputmode="numeric" autocomplete="tel" placeholder="(11) 91234-5678"><p class="erro-msg">Digite um WhatsApp válido com DDD.</p></div>
+              <div class="campo-wrap sm:col-span-2"><label class="rotulo" for="email">E-mail principal <span class="obr">*</span></label>
+                <input class="campo" id="email" name="E-mail principal" type="email" required autocomplete="email" placeholder="voce@empresa.com.br"><p class="erro-msg">Digite um e-mail válido.</p></div>
+            </div>
+            <div class="campo-wrap mt-7" data-grupo="Plano">
+              <span class="rotulo">Plano contratado <span class="obr">*</span></span>
+              <div class="grupo-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
+                <label class="opcao"><input type="radio" name="Plano" value="Essencial Express (R$ 499,00)" data-dias="7" required><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">7 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Essencial Express</span><span class="block text-brand font-bold mt-1">R$ 499,00</span><span class="block text-xs text-cinza mt-2">One page • até 4 seções</span></span></label>
+                <label class="opcao"><input type="radio" name="Plano" value="Profissional Express (R$ 699,00)" data-dias="7"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">7 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Profissional Express</span><span class="block text-brand font-bold mt-1">R$ 699,00</span><span class="block text-xs text-cinza mt-2">Até 7 seções + FAQ</span></span></label>
+                <label class="opcao"><input type="radio" name="Plano" value="Institucional Pro (R$ 999,00)" data-dias="7"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">7 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Institucional Pro</span><span class="block text-brand font-bold mt-1">R$ 999,00</span><span class="block text-xs text-cinza mt-2">Até 5 páginas</span></span></label>
+                <label class="opcao"><input type="radio" name="Plano" value="Authority Corporate (R$ 1.499,00)" data-dias="10"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">10 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Authority Corporate</span><span class="block text-brand font-bold mt-1">R$ 1.499,00</span><span class="block text-xs text-cinza mt-2">Até 10 páginas + blog</span></span></label>
+              </div>
+              <p class="erro-msg">Escolha o plano contratado.</p>
+            </div>
+          </section>
+
+          <!-- ================= ETAPA 2 ================= -->
+          <section class="etapa" data-etapa="2" data-titulo="Visual">
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Identidade visual, logo e fotos</h2>
+            <p class="text-cinza text-sm mb-7">Arquivos grandes? Envie um link do Google Drive ou WeTransfer.</p>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div class="campo-wrap"><label class="rotulo" for="logo">Logomarca <span class="opc">(.png, .svg, .pdf, .jpg, .ai)</span></label>
+                <input class="campo arquivo" id="logo" name="Logomarca" type="file" accept=".png,.svg,.pdf,.jpg,.jpeg,.ai"><p class="erro-msg">Envie o arquivo da logo ou cole um link ao lado.</p></div>
+              <div class="campo-wrap"><label class="rotulo" for="logo-link">Ou link da logo <span class="opc">(Drive, se o arquivo for pesado)</span></label>
+                <input class="campo" id="logo-link" name="Link da logomarca" type="url" placeholder="https://drive.google.com/..."></div>
+            </div>
+            <div class="campo-wrap mt-5"><label class="rotulo" for="cores">Cores principais da marca <span class="obr">*</span></label>
+              <div class="flex items-center gap-3">
+                <input type="color" id="cor1" value="#FF6B00" aria-label="Cor principal 1">
+                <input type="color" id="cor2" value="#121212" aria-label="Cor principal 2">
+                <input class="campo" id="cores" name="Cores da marca" required placeholder="Ex.: laranja #FF6B00 e preto #121212">
+              </div>
+              <p class="ajuda">Escolha nos quadradinhos ou escreva. Os códigos vão para o campo de texto sozinhos.</p><p class="erro-msg">Informe as cores da marca.</p></div>
+            <div class="campo-wrap mt-5"><label class="rotulo" for="cores-evitar">Cores que deseja evitar <span class="opc">(opcional)</span></label>
+              <input class="campo" id="cores-evitar" name="Cores a evitar" placeholder="Ex.: rosa, verde-limão"></div>
+            <div class="campo-wrap mt-6" data-grupo="Estilo visual">
+              <span class="rotulo">Estilo visual desejado <span class="obr">*</span></span>
+              <div class="grupo-cards grid grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
+                <label class="opcao"><input type="radio" name="Estilo visual" value="Moderno / Escuro" required><span class="caixa"><span class="block h-14 rounded-lg mb-3 bg-gradient-to-br from-[#0b0c0e] to-[#2a2d34] border border-linha relative overflow-hidden"><span class="absolute left-2 top-2 w-8 h-1.5 rounded bg-brand"></span><span class="absolute left-2 top-5 w-14 h-1 rounded bg-white/40"></span></span><span class="flex items-center justify-between font-semibold text-sm">Moderno / Escuro<span class="marca"></span></span></span></label>
+                <label class="opcao"><input type="radio" name="Estilo visual" value="Clean / Minimalista"><span class="caixa"><span class="block h-14 rounded-lg mb-3 bg-white relative overflow-hidden"><span class="absolute left-2 top-2 w-10 h-1.5 rounded bg-neutral-800"></span><span class="absolute left-2 top-5 w-14 h-1 rounded bg-neutral-300"></span></span><span class="flex items-center justify-between font-semibold text-sm">Clean / Minimalista<span class="marca"></span></span></span></label>
+                <label class="opcao"><input type="radio" name="Estilo visual" value="Corporativo / Sóbrio"><span class="caixa"><span class="block h-14 rounded-lg mb-3 bg-[#1e3a5f] relative overflow-hidden"><span class="absolute left-2 top-2 w-10 h-1.5 rounded bg-white"></span><span class="absolute left-2 top-5 w-14 h-1 rounded bg-white/40"></span></span><span class="flex items-center justify-between font-semibold text-sm">Corporativo / Sóbrio<span class="marca"></span></span></span></label>
+                <label class="opcao"><input type="radio" name="Estilo visual" value="Sofisticado / Editorial"><span class="caixa"><span class="block h-14 rounded-lg mb-3 bg-[#efe9df] relative overflow-hidden"><span class="absolute left-2 top-2 font-serif italic text-[13px] text-neutral-800 leading-none">Aa</span><span class="absolute left-2 top-8 w-14 h-1 rounded bg-[#b08d57]"></span></span><span class="flex items-center justify-between font-semibold text-sm">Sofisticado / Editorial<span class="marca"></span></span></span></label>
+              </div>
+              <p class="erro-msg">Escolha um estilo visual.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5 mt-6">
+              <div class="campo-wrap"><label class="rotulo" for="fotos-link">Link da pasta de fotos <span class="opc">(Drive / WeTransfer)</span></label>
+                <input class="campo" id="fotos-link" name="Link das fotos" type="url" placeholder="https://..."></div>
+              <div class="campo-wrap"><label class="rotulo" for="fotos">Ou envie fotos aqui <span class="opc">(opcional)</span></label>
+                <input class="campo arquivo" id="fotos" name="Fotos[]" type="file" accept="image/*" multiple>
+                <p class="ajuda">Anexo direto: até <strong class="text-white">8 MB no total</strong> (somando logo e fotos). Mais que isso, use o link da pasta.</p>
+                <p class="erro-msg" id="erro-tamanho">Os arquivos passaram de 8 MB. Use o link da pasta para as fotos.</p></div>
+            </div>
+            <label class="flex items-start gap-3 mt-6 p-4 rounded-xl border border-linha bg-carvao cursor-pointer">
+              <input type="checkbox" class="check-trava" name="Autoriza banco de imagens" value="Sim — pode complementar com banco de imagens profissional">
+              <span class="text-sm text-cinza leading-relaxed">Não tenho todas as fotos — autorizo a <strong class="text-white">SITE EXPRESS</strong> a complementar com banco de imagens profissional do meu segmento.</span>
+            </label>
+          </section>
+
+          <!-- ================= ETAPA 3 ================= -->
+          <section class="etapa" data-etapa="3" data-titulo="Marca">
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">História e essência da marca</h2>
+            <p class="text-cinza text-sm mb-7">Escreva do seu jeito. A gente transforma em texto comercial para o site.</p>
+            <div class="space-y-5">
+              <div class="campo-wrap"><label class="rotulo" for="historia">História da marca <span class="obr">*</span></label>
+                <textarea class="campo" id="historia" name="História da marca" required placeholder="Como e quando a empresa nasceu, há quantos anos está no mercado, momentos marcantes da trajetória..."></textarea><p class="erro-msg">Conte um pouco da história da marca.</p></div>
+              <div class="grid sm:grid-cols-3 gap-5">
+                <div class="campo-wrap"><label class="rotulo" for="missao">Missão <span class="obr">*</span></label><textarea class="campo" id="missao" name="Missão" required placeholder="Por que a empresa existe?"></textarea><p class="erro-msg">Preencha a missão.</p></div>
+                <div class="campo-wrap"><label class="rotulo" for="visao">Visão <span class="obr">*</span></label><textarea class="campo" id="visao" name="Visão" required placeholder="Onde quer chegar?"></textarea><p class="erro-msg">Preencha a visão.</p></div>
+                <div class="campo-wrap"><label class="rotulo" for="valores">Valores <span class="obr">*</span></label><textarea class="campo" id="valores" name="Valores" required placeholder="No que vocês acreditam?"></textarea><p class="erro-msg">Preencha os valores.</p></div>
+              </div>
+              <div class="campo-wrap"><label class="rotulo" for="publico">Público-alvo / cliente ideal <span class="obr">*</span></label>
+                <textarea class="campo" id="publico" name="Público-alvo" required placeholder="Quem é o cliente ideal? Idade, região, o que procura, o que o incomoda..."></textarea><p class="erro-msg">Descreva o público-alvo.</p></div>
+              <div class="campo-wrap"><label class="rotulo" for="diferenciais">Principais diferenciais <span class="obr">*</span></label>
+                <textarea class="campo" id="diferenciais" name="Diferenciais" required placeholder="Por que o cliente deve escolher vocês e não o concorrente?"></textarea><p class="erro-msg">Conte os diferenciais.</p></div>
+              <div class="campo-wrap"><label class="rotulo" for="numeros">Números de autoridade <span class="opc">(opcional — só números reais)</span></label>
+                <input class="campo" id="numeros" name="Números de autoridade" placeholder="Ex.: 12 anos de mercado, +3.000 clientes atendidos, nota 4,9 no Google"></div>
+            </div>
+          </section>
+
+          <!-- ================= ETAPA 4 ================= -->
+          <section class="etapa" data-etapa="4" data-titulo="Serviços">
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Serviços, conversão e prova social</h2>
+            <p class="text-cinza text-sm mb-7">O que você vende e o que o visitante deve fazer no site.</p>
+            <div class="space-y-5">
+              <div class="campo-wrap"><label class="rotulo" for="servicos">Serviços ou soluções para destacar <span class="obr">*</span></label>
+                <textarea class="campo" id="servicos" name="Serviços" required placeholder="Um por linha. Ex.:&#10;Lentes de contato dental&#10;Clareamento&#10;Implantes"></textarea><p class="erro-msg">Liste os serviços.</p></div>
+              <div class="campo-wrap" data-grupo="Objetivo do botão">
+                <span class="rotulo">Objetivo principal do botão do site <span class="obr">*</span></span>
+                <div class="grupo-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
+                  <label class="opcao"><input type="radio" name="Objetivo do botão" value="Chamar no WhatsApp" required><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Chamar no WhatsApp<span class="marca"></span></span></label>
+                  <label class="opcao"><input type="radio" name="Objetivo do botão" value="Agendar atendimento"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Agendar atendimento<span class="marca"></span></span></label>
+                  <label class="opcao"><input type="radio" name="Objetivo do botão" value="Preencher formulário"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Preencher formulário<span class="marca"></span></span></label>
+                  <label class="opcao"><input type="radio" name="Objetivo do botão" value="Baixar apresentação"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Baixar apresentação<span class="marca"></span></span></label>
+                </div>
+                <p class="erro-msg">Escolha o objetivo do botão.</p>
+              </div>
+              <div class="campo-wrap"><label class="rotulo" for="duvidas">Principais dúvidas dos clientes <span class="opc">(opcional — vira o FAQ)</span></label>
+                <textarea class="campo" id="duvidas" name="Dúvidas frequentes" placeholder="Ex.: Aceita convênio? Parcela? Quanto tempo dura o tratamento?"></textarea></div>
+              <div class="campo-wrap"><label class="rotulo" for="depoimentos">Depoimentos de clientes ou link do Google Meu Negócio <span class="opc">(opcional)</span></label>
+                <textarea class="campo" id="depoimentos" name="Depoimentos" placeholder="Cole depoimentos reais (com autorização do cliente) ou o link do seu perfil no Google."></textarea>
+                <p class="ajuda">Usamos apenas depoimentos reais. Nada inventado.</p></div>
+            </div>
+          </section>
+
+          <!-- ================= ETAPA 5 ================= -->
+          <section class="etapa" data-etapa="5" data-titulo="Referências">
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Concorrentes e referências</h2>
+            <p class="text-cinza text-sm mb-7">Sites que servem de comparação. Isso ajuda a deixar o seu um passo à frente.</p>
+            <div class="space-y-5">
+              <div class="campo-wrap"><label class="rotulo" for="conc1">Site do concorrente 1 <span class="obr">*</span></label>
+                <input class="campo url" id="conc1" name="Concorrente 1" type="url" required placeholder="https://www.concorrente.com.br"><p class="erro-msg">Cole um link válido (ex.: https://www.site.com.br).</p></div>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div class="campo-wrap"><label class="rotulo" for="conc2">Concorrente 2 <span class="opc">(opcional)</span></label><input class="campo url" id="conc2" name="Concorrente 2" type="url" placeholder="https://"><p class="erro-msg">Link inválido.</p></div>
+                <div class="campo-wrap"><label class="rotulo" for="conc3">Concorrente 3 <span class="opc">(opcional)</span></label><input class="campo url" id="conc3" name="Concorrente 3" type="url" placeholder="https://"><p class="erro-msg">Link inválido.</p></div>
+              </div>
+              <div class="campo-wrap"><label class="rotulo" for="gosta">O que você gosta ou não gosta nesses sites? <span class="opc">(opcional)</span></label>
+                <textarea class="campo" id="gosta" name="Opinião sobre concorrentes" placeholder="Ex.: gosto das fotos grandes do concorrente 1, não gosto do excesso de texto do 2..."></textarea></div>
+            </div>
+          </section>
+
+          <!-- ================= ETAPA 6 ================= -->
+          <section class="etapa" data-etapa="6" data-titulo="Contatos">
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Contatos, rodapé e dados técnicos</h2>
+            <p class="text-cinza text-sm mb-7">O que aparece no site para o seu cliente e como ele vai ao ar.</p>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div class="campo-wrap"><label class="rotulo" for="whats-site">WhatsApp que recebe os clientes <span class="obr">*</span></label>
+                <input class="campo tel" id="whats-site" name="WhatsApp do site" type="tel" required inputmode="numeric" placeholder="(11) 91234-5678"><p class="erro-msg">Digite um WhatsApp válido com DDD.</p></div>
+              <div class="campo-wrap"><label class="rotulo" for="email-site">E-mail comercial para o site <span class="obr">*</span></label>
+                <input class="campo" id="email-site" name="E-mail do site" type="email" required placeholder="contato@empresa.com.br"><p class="erro-msg">Digite um e-mail válido.</p></div>
+              <div class="campo-wrap sm:col-span-2"><label class="rotulo" for="msg-whats">Mensagem automática do botão de WhatsApp <span class="opc">(opcional)</span></label>
+                <input class="campo" id="msg-whats" name="Mensagem do WhatsApp" placeholder="Ex.: Olá! Vim pelo site e quero agendar uma avaliação."></div>
+              <div class="campo-wrap"><label class="rotulo" for="redes">Redes sociais <span class="opc">(opcional)</span></label>
+                <textarea class="campo" id="redes" name="Redes sociais" style="min-height:90px" placeholder="instagram.com/suaempresa&#10;facebook.com/suaempresa"></textarea></div>
+              <div class="campo-wrap"><label class="rotulo" for="endereco">Endereço e horário <span class="opc">(opcional)</span></label>
+                <textarea class="campo" id="endereco" name="Endereço e horário" style="min-height:90px" placeholder="Rua, número, bairro, cidade&#10;Seg. a sex., 9h às 18h"></textarea></div>
+              <div class="campo-wrap sm:col-span-2"><label class="rotulo" for="cnpj">Razão social e CNPJ <span class="obr">*</span> <span class="opc">(rodapé e LGPD)</span></label>
+                <input class="campo" id="cnpj" name="Razão social e CNPJ" required placeholder="Ex.: Sorriso Leve Odontologia Ltda — 12.345.678/0001-90"><p class="erro-msg">Informe a razão social e o CNPJ.</p></div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5 mt-6">
+              <div class="campo-wrap" data-grupo="Domínio registrado">
+                <span class="rotulo">Já possui domínio registrado? <span class="obr">*</span></span>
+                <div class="grupo-cards grid grid-cols-1 gap-3 rounded-2xl border border-transparent">
+                  <label class="opcao"><input type="radio" name="Domínio registrado" value="Sim" required><span class="caixa flex items-center justify-between text-sm font-semibold">Sim, já tenho<span class="marca"></span></span></label>
+                  <label class="opcao"><input type="radio" name="Domínio registrado" value="Não, preciso de orientação"><span class="caixa flex items-center justify-between text-sm font-semibold">Não, preciso de orientação<span class="marca"></span></span></label>
+                </div><p class="erro-msg">Responda sobre o domínio.</p>
+              </div>
+              <div class="campo-wrap" data-grupo="Hospedagem">
+                <span class="rotulo">Hospedagem <span class="obr">*</span></span>
+                <div class="grupo-cards grid grid-cols-1 gap-3 rounded-2xl border border-transparent">
+                  <label class="opcao"><input type="radio" name="Hospedagem" value="Já possuo hospedagem" required><span class="caixa flex items-center justify-between text-sm font-semibold">Já possuo hospedagem<span class="marca"></span></span></label>
+                  <label class="opcao"><input type="radio" name="Hospedagem" value="Quero a hospedagem gerenciada da SITE EXPRESS"><span class="caixa flex items-center justify-between text-sm font-semibold">Quero a hospedagem gerenciada<span class="marca"></span></span></label>
+                </div><p class="erro-msg">Escolha a opção de hospedagem.</p>
+              </div>
+            </div>
+            <div class="campo-wrap mt-5"><label class="rotulo" for="dominio">Domínio desejado ou já registrado <span class="obr">*</span></label>
+              <input class="campo" id="dominio" name="Domínio" required placeholder="Ex.: sorrisoleve.com.br"><p class="erro-msg">Informe o domínio.</p></div>
+            <div class="mt-6">
+              <span class="rotulo">Roda anúncios no Google Ads ou Meta Ads? <span class="opc">(opcional)</span></span>
+              <div class="grid grid-cols-2 gap-3 max-w-sm">
+                <label class="opcao"><input type="radio" name="Roda anúncios" value="Sim"><span class="caixa flex items-center justify-between text-sm font-semibold">Sim<span class="marca"></span></span></label>
+                <label class="opcao"><input type="radio" name="Roda anúncios" value="Não"><span class="caixa flex items-center justify-between text-sm font-semibold">Não<span class="marca"></span></span></label>
+              </div>
+              <div id="bloco-pixel" class="campo-wrap mt-4 hidden"><label class="rotulo" for="pixel">ID do Pixel / Tag Manager <span class="opc">(se souber)</span></label>
+                <input class="campo" id="pixel" name="ID do Pixel / GTM" placeholder="Ex.: GTM-XXXXXXX ou 1234567890"></div>
+            </div>
+          </section>
+
+          <!-- ================= ETAPA 7 ================= -->
+          <section class="etapa" data-etapa="7" data-titulo="Revisão">
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Revisão e início do prazo</h2>
+            <p class="text-cinza text-sm mb-7">Confira o resumo. Se algo estiver errado, volte e corrija.</p>
+            <div id="resumo" class="grid sm:grid-cols-3 gap-3 mb-7"></div>
+            <div class="campo-wrap">
+              <label class="flex items-start gap-3 p-5 rounded-2xl border-2 border-brand/60 bg-brand/[0.07] cursor-pointer">
+                <input type="checkbox" id="trava" class="check-trava" name="Confirmação do prazo" value="Confirmado pelo cliente" required>
+                <span class="text-sm sm:text-base leading-relaxed">Confirmo que todas as informações, logomarca e fotos estão corretas e estou ciente de que o prazo de entrega de <strong class="text-brand" id="dias-trava">7 dias corridos</strong> inicia no próximo dia útil após este envio.</span>
+              </label>
+              <p class="erro-msg">Marque a confirmação para enviar.</p>
+            </div>
+            <p class="ajuda mt-4">Ao enviar, você concorda que a SITE EXPRESS use estes dados apenas para criar o seu site e falar com você sobre ele (LGPD).</p>
+            <p id="erro-envio" class="hidden mt-4 text-sm text-red-400"></p>
+          </section>
+
+          <!-- NAVEGAÇÃO -->
+          <div class="mt-10 pt-6 border-t border-linha flex items-center justify-between gap-3">
+            <button type="button" id="btn-voltar" class="invisible inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-linha text-cinza hover:text-white hover:border-white/30 font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>Voltar
+            </button>
+            <span id="contador" class="text-xs text-cinza font-semibold tracking-wider uppercase">Etapa 1 de 7</span>
+            <button type="button" id="btn-proxima" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-dark font-semibold shadow-[0_0_40px_-10px_rgba(255,107,0,.6)] transition-colors">
+              Próxima etapa<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </button>
+            <button type="submit" id="btn-enviar" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-brand hover:bg-brand-dark font-bold text-base shadow-[0_0_50px_-10px_rgba(255,107,0,.7)] transition-colors">
+              <span id="txt-enviar">Enviar briefing e iniciar meus 7 dias</span>
+            </button>
+          </div>
+        </form>
+        <p class="text-center text-xs text-cinza mt-6">Dúvida para preencher? Responda o que souber: a nossa equipe complementa com você pelo WhatsApp.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    var form = document.getElementById('form-briefing');
+    var etapas = Array.prototype.slice.call(form.querySelectorAll('.etapa'));
+    var total = etapas.length, atual = 1;
+    var btnV = document.getElementById('btn-voltar'), btnP = document.getElementById('btn-proxima'), btnE = document.getElementById('btn-enviar');
+    var barra = document.getElementById('barra'), contador = document.getElementById('contador'), passos = document.getElementById('passos');
+    var CHAVE = 'siteexpress_briefing_rascunho';
+    var LIMITE = 8 * 1024 * 1024;
+
+    // tela de sucesso (volta do FormSubmit com ?enviado=1)
+    if (/[?&]enviado=1/.test(location.search)) {
+      document.getElementById('area-form').classList.add('hidden');
+      document.getElementById('tela-sucesso').classList.remove('hidden');
+      barra.style.width = '100%';
+      try { localStorage.removeItem(CHAVE); } catch (e) {}
+      return;
+    }
+    document.getElementById('campo-next').value = location.origin + location.pathname + '?enviado=1';
+
+    // indicador de etapas
+    etapas.forEach(function (s, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<button type="button" class="w-full text-left group" data-ir="' + (i + 1) + '">' +
+        '<span class="passo-bolinha block h-1.5 rounded-full bg-linha"></span>' +
+        '<span class="hidden md:block mt-2 text-[11px] font-semibold uppercase tracking-wider text-cinza"><span class="text-brand">0' + (i + 1) + '</span> ' + s.dataset.titulo + '</span></button>';
+      passos.appendChild(li);
+    });
+    passos.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ir]'); if (!b) return;
+      var n = +b.dataset.ir;
+      if (n < atual) mostrar(n);
+      else if (n > atual) { for (var k = atual; k < n; k++) { if (!validar(k)) { mostrar(k); return; } } mostrar(n); }
+    });
+
+    function mostrar(n) {
+      atual = n;
+      etapas.forEach(function (s) { s.classList.toggle('ativa', +s.dataset.etapa === n); });
+      barra.style.width = Math.round(n / total * 100) + '%';
+      contador.textContent = 'Etapa ' + n + ' de ' + total;
+      btnV.classList.toggle('invisible', n === 1);
+      btnP.classList.toggle('hidden', n === total);
+      btnE.classList.toggle('hidden', n !== total);
+      contador.classList.toggle('hidden', n === total && innerWidth < 640);
+      Array.prototype.forEach.call(passos.querySelectorAll('.passo-bolinha'), function (b, i) {
+        b.style.background = i < n ? 'linear-gradient(90deg,#FF6B00,#FF8C2E)' : '';
+      });
+      if (n === total) montarResumo();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // validação
+    function urlOk(v) { return /^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v.trim()); }
+    function telOk(v) { var d = v.replace(/\D/g, ''); return d.length === 10 || d.length === 11; }
+    function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+    function marcar(wrap, ok) { if (wrap) wrap.classList.toggle('tem-erro', !ok); return ok; }
+
+    function validar(n) {
+      var sec = etapas[n - 1], ok = true, primeiro = null;
+      sec.querySelectorAll('input, textarea, select').forEach(function (el) {
+        if (el.type === 'hidden' || el.type === 'color' || el.type === 'radio' || el.type === 'file' || el.type === 'checkbox') return;
+        var v = el.value, bom = true;
+        if (el.required && !v.trim()) bom = false;
+        else if (v.trim() && el.type === 'email') bom = emailOk(v);
+        else if (v.trim() && el.type === 'url') bom = urlOk(v);
+        else if (v.trim() && el.classList.contains('tel')) bom = telOk(v);
+        marcar(el.closest('.campo-wrap'), bom);
+        if (!bom) { ok = false; primeiro = primeiro || el; }
+      });
+      sec.querySelectorAll('[data-grupo]').forEach(function (g) {
+        var radios = g.querySelectorAll('input[type=radio]');
+        var bom = !radios[0].required || Array.prototype.some.call(radios, function (r) { return r.checked; });
+        marcar(g, bom); if (!bom) { ok = false; primeiro = primeiro || radios[0]; }
+      });
+      if (n === 2 && !tamanhoOk()) { ok = false; primeiro = primeiro || document.getElementById('fotos'); }
+      var trava = sec.querySelector('#trava');
+      if (trava) { var t = marcar(trava.closest('.campo-wrap'), trava.checked); if (!t) { ok = false; primeiro = primeiro || trava; } }
+      if (primeiro) {
+        var alvo = primeiro.closest('.campo-wrap') || primeiro;
+        alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (primeiro.focus && primeiro.type !== 'radio') setTimeout(function () { primeiro.focus({ preventScroll: true }); }, 350);
+      }
+      return ok;
+    }
+    function tamanhoOk() {
+      var soma = 0;
+      form.querySelectorAll('input[type=file]').forEach(function (f) { Array.prototype.forEach.call(f.files || [], function (x) { soma += x.size; }); });
+      var wrap = document.getElementById('fotos').closest('.campo-wrap');
+      var ok = soma <= LIMITE;
+      wrap.classList.toggle('tem-erro', !ok);
+      document.getElementById('erro-tamanho').style.display = ok ? '' : 'block';
+      return ok;
+    }
+    form.addEventListener('change', function (e) { if (e.target.type === 'file') tamanhoOk(); });
+    // limpa erro quando a pessoa corrige
+    form.addEventListener('input', function (e) { var w = e.target.closest('.campo-wrap'); if (w) w.classList.remove('tem-erro'); });
+    form.addEventListener('change', function (e) { var w = e.target.closest('[data-grupo]') || e.target.closest('.campo-wrap'); if (w && e.target.type !== 'file') w.classList.remove('tem-erro'); });
+
+    btnP.addEventListener('click', function () { if (validar(atual)) { salvar(); mostrar(atual + 1); } });
+    btnV.addEventListener('click', function () { mostrar(atual - 1); });
+
+    // máscara de telefone
+    form.querySelectorAll('.tel').forEach(function (el) {
+      el.addEventListener('input', function () {
+        var d = el.value.replace(/\D/g, '').slice(0, 11), r = d;
+        if (d.length > 2) r = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+        if (d.length > 6) r = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length === 11 ? 7 : 6) + '-' + d.slice(d.length === 11 ? 7 : 6);
+        el.value = r;
+      });
+    });
+    // URL: completa https:// ao sair do campo
+    form.querySelectorAll('input[type=url]').forEach(function (el) {
+      el.addEventListener('blur', function () { var v = el.value.trim(); if (v && !/^https?:\/\//i.test(v)) el.value = 'https://' + v; });
+    });
+
+    // cores sincronizadas
+    var c1 = document.getElementById('cor1'), c2 = document.getElementById('cor2'), cores = document.getElementById('cores'), mexeuCor = false;
+    function sincCor() {
+      mexeuCor = true;
+      var txt = c1.value.toUpperCase() + ' e ' + c2.value.toUpperCase();
+      var resto = cores.value.replace(/#[0-9a-f]{6}( e #[0-9a-f]{6})?/i, '').trim();
+      cores.value = resto ? txt + ' — ' + resto.replace(/^—\s*/, '') : txt;
+      cores.closest('.campo-wrap').classList.remove('tem-erro');
+    }
+    c1.addEventListener('input', sincCor); c2.addEventListener('input', sincCor);
+    cores.addEventListener('change', function () {
+      var hex = cores.value.match(/#[0-9a-f]{6}/gi) || [];
+      if (hex[0]) c1.value = hex[0]; if (hex[1]) c2.value = hex[1];
+    });
+
+    // pixel condicional
+    form.querySelectorAll('input[name="Roda anúncios"]').forEach(function (r) {
+      r.addEventListener('change', function () { document.getElementById('bloco-pixel').classList.toggle('hidden', !(r.checked && r.value === 'Sim')); });
+    });
+
+    // prazo conforme o plano
+    function diasPlano() { var p = form.querySelector('input[name="Plano"]:checked'); return p ? p.dataset.dias : '7'; }
+    function atualizaDias() {
+      var d = diasPlano();
+      document.getElementById('dias-trava').textContent = d + ' dias corridos';
+      document.getElementById('txt-enviar').textContent = 'Enviar briefing e iniciar meus ' + d + ' dias';
+    }
+    form.addEventListener('change', function (e) { if (e.target.name === 'Plano') atualizaDias(); });
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function montarResumo() {
+      var p = form.querySelector('input[name="Plano"]:checked');
+      var itens = [['Empresa', form.Empresa.value], ['Plano escolhido', p ? p.value : '—'], ['Concorrente 1', form['Concorrente 1'].value]];
+      document.getElementById('resumo').innerHTML = itens.map(function (i) {
+        return '<div class="rounded-2xl bg-carvao border border-linha p-4 min-w-0"><div class="text-[11px] font-bold uppercase tracking-wider text-cinza">' + i[0] +
+          '</div><div class="mt-1.5 font-semibold break-words">' + esc(i[1] || '—') + '</div></div>';
+      }).join('');
+      atualizaDias();
+    }
+
+    // rascunho salvo no aparelho (sem arquivos)
+    function salvar() {
+      var dados = {};
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || el.name[0] === '_' || el.type === 'file' || el.type === 'hidden') return;
+        if (el.type === 'radio' || el.type === 'checkbox') { if (el.checked) dados[el.name] = el.value; }
+        else dados[el.name] = el.value;
+      });
+      try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch (e) {}
+    }
+    function carregar() {
+      var dados = null;
+      try { dados = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) {}
+      if (!dados) return;
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || !(el.name in dados) || el.type === 'file' || el.type === 'hidden') return;
+        if (el.type === 'radio') el.checked = el.value === dados[el.name];
+        else if (el.type === 'checkbox') { if (el.id !== 'trava') el.checked = el.value === dados[el.name]; }
+        else el.value = dados[el.name];
+      });
+      var anun = form.querySelector('input[name="Roda anúncios"]:checked');
+      if (anun && anun.value === 'Sim') document.getElementById('bloco-pixel').classList.remove('hidden');
+    }
+    carregar();
+    var tSalvar; form.addEventListener('input', function () { clearTimeout(tSalvar); tSalvar = setTimeout(salvar, 600); });
+    form.addEventListener('change', salvar);
+
+    // plano vindo do site (?plano=essencial|profissional|institucional|authority)
+    var m = location.search.match(/[?&]plano=([a-z]+)/i);
+    if (m) {
+      var mapa = { essencial: 'Essencial', profissional: 'Profissional', institucional: 'Institucional', authority: 'Authority' };
+      var alvo = mapa[m[1].toLowerCase()];
+      form.querySelectorAll('input[name="Plano"]').forEach(function (r) { if (alvo && r.value.indexOf(alvo) === 0) r.checked = true; });
+    }
+    atualizaDias();
+
+    // ENVIO
+    form.addEventListener('submit', function (e) {
+      for (var k = 1; k <= total; k++) { if (!validar(k)) { e.preventDefault(); mostrar(k); setTimeout(function () { validar(atual); }, 50); return; } }
+      var erro = document.getElementById('erro-envio');
+      if (form.action.indexOf('SEU_EMAIL_AQUI') !== -1) {
+        e.preventDefault();
+        erro.textContent = 'O envio ainda não está configurado (falta o e-mail que recebe os briefings). Fale com a SITE EXPRESS pelo WhatsApp.';
+        erro.classList.remove('hidden');
+        return;
+      }
+      salvar();
+      btnE.disabled = true; btnE.classList.add('opacity-80', 'cursor-wait');
+      btnE.innerHTML = '<svg class="w-5 h-5 giro" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M21 12a9 9 0 00-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Enviando seu briefing...';
+    });
+  })();
+  </script>
+</body>
+</html>
