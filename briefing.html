@@ -6,27 +6,13 @@
   <title>Briefing Oficial — SITE EXPRESS</title>
   <meta name="description" content="Briefing oficial da SITE EXPRESS. Preencha em 7 etapas e comece a contar os seus 7 dias.">
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: {
-        colors: {
-          carvao: '#121212', grafite: '#1B1D21', linha: '#2A2D34', cinza: '#A3A8B2',
-          brand: { DEFAULT: '#FF6B00', dark: '#E65C00', light: '#FF8C2E' }
-        },
-        fontFamily: { display: ['"Plus Jakarta Sans"', 'sans-serif'], sans: ['Inter', 'sans-serif'] }
-      } }
-    };
-  </script>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="site.css">
   <style>
-    body { background: #121212; color: #fff; font-family: 'Inter', sans-serif; }
+    body { background: #0B0C0E; color: #fff; font-family: 'Inter', sans-serif; }
     h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
     .bg-grid { background-image: linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 56px 56px; }
-    .campo { width: 100%; background: #121212; border: 1px solid #2A2D34; border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+    .campo { width: 100%; background: #0B0C0E; border: 1px solid #2A2E38; border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
     .campo::placeholder { color: #6b7079; }
     .campo:focus { outline: none; border-color: #FF6B00; box-shadow: 0 0 0 3px rgba(255,107,0,.18); }
     textarea.campo { min-height: 110px; resize: vertical; line-height: 1.55; }
@@ -39,7 +25,7 @@
     .tem-erro .erro-msg { display: block; }
     .opcao { position: relative; display: block; cursor: pointer; }
     .opcao input { position: absolute; opacity: 0; pointer-events: none; }
-    .opcao .caixa { display: block; height: 100%; border: 1px solid #2A2D34; background: #121212; border-radius: 14px; padding: 16px; transition: border-color .2s, background .2s, transform .2s; }
+    .opcao .caixa { display: block; height: 100%; border: 1px solid #2A2E38; background: #0B0C0E; border-radius: 14px; padding: 16px; transition: border-color .2s, background .2s, transform .2s; }
     .opcao:hover .caixa { border-color: rgba(255,107,0,.5); }
     .opcao input:checked + .caixa { border-color: #FF6B00; background: rgba(255,107,0,.08); box-shadow: 0 0 0 1px #FF6B00 inset; }
     .opcao input:focus-visible + .caixa { box-shadow: 0 0 0 3px rgba(255,107,0,.35); }
@@ -50,11 +36,11 @@
     .etapa.ativa { display: block; animation: entra .5s cubic-bezier(.16,1,.3,1); }
     @keyframes entra { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
     .passo-bolinha { transition: background .3s, border-color .3s, color .3s; }
-    input[type=color] { -webkit-appearance: none; appearance: none; width: 48px; height: 48px; border: 1px solid #2A2D34; border-radius: 12px; background: #121212; padding: 4px; cursor: pointer; }
+    input[type=color] { -webkit-appearance: none; appearance: none; width: 48px; height: 48px; border: 1px solid #2A2E38; border-radius: 12px; background: #0B0C0E; padding: 4px; cursor: pointer; }
     input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
     input[type=color]::-webkit-color-swatch { border: none; border-radius: 8px; }
     input[type=file].campo { padding: 10px; font-size: 13px; color: #A3A8B2; }
-    input[type=file]::file-selector-button { background: #2A2D34; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; margin-right: 12px; font-weight: 600; cursor: pointer; }
+    input[type=file]::file-selector-button { background: #2A2E38; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; margin-right: 12px; font-weight: 600; cursor: pointer; }
     .check-trava { accent-color: #FF6B00; width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
     .giro { animation: gira 1s linear infinite; }
     @keyframes gira { to { transform: rotate(360deg); } }
@@ -67,13 +53,7 @@
   <header class="fixed top-0 inset-x-0 z-40 bg-carvao/85 backdrop-blur-xl border-b border-linha">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5" aria-label="Voltar para o site da SITE EXPRESS">
-        <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M22 7.5C11.5 12.5 7 24.5 11.5 36.2C15.5 46.8 27 52.5 38.5 49.2" stroke="#FF6B00" stroke-width="3.4" stroke-linecap="round"/>
-          <circle cx="33" cy="28" r="17.5" stroke="#FF6B00" stroke-width="2.8"/>
-          <ellipse cx="33" cy="28" rx="9" ry="17.5" transform="rotate(-14 33 28)" stroke="#FF6B00" stroke-width="2"/>
-          <path d="M16.5 23.5C24.5 20.5 39.5 19.5 49.5 23.5M17.2 34.5C25.5 37.5 39.8 37.2 48.8 33.2" stroke="#FF6B00" stroke-width="2" stroke-linecap="round"/>
-          <path d="M28.5 50.5L33.5 50.5L35 55.5H27L28.5 50.5Z M20.5 59.5L24.5 55H37.5L41.5 59.5H20.5Z" fill="#FF6B00"/>
-        </svg>
+        <img src="img/logo.svg" width="28" height="36" alt="" class="h-9 w-auto">
         <span class="leading-none tracking-wider"><span class="text-lg font-light text-brand tracking-[0.12em]">SITE</span><span class="text-lg font-extrabold text-brand ml-1">EXPRESS</span></span>
       </a>
       <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-linha bg-grafite text-[11px] font-semibold tracking-[0.14em] uppercase text-white/90">
@@ -98,7 +78,7 @@
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Briefing recebido!</h1>
         <p class="mt-4 text-cinza text-lg leading-relaxed">Recebemos as suas informações. O seu prazo começa a contar no <strong class="text-white">próximo dia útil</strong>. Em breve a nossa equipe entra em contato pelo WhatsApp informado para confirmar a data de publicação.</p>
-        <a href="index.html" class="inline-flex mt-10 items-center gap-2 px-7 py-4 rounded-xl bg-brand hover:bg-brand-dark font-semibold transition-colors">Voltar ao site</a>
+        <a href="index.html" class="inline-flex mt-10 items-center gap-2 px-7 py-4 rounded-xl bg-brand text-obs hover:bg-brand-light font-semibold transition-colors">Voltar ao site</a>
       </section>
 
       <div id="area-form">
@@ -112,14 +92,7 @@
         <!-- Indicador de etapas -->
         <ol id="passos" class="grid grid-cols-7 gap-1.5 sm:gap-3 mb-8" aria-label="Etapas do briefing"></ol>
 
-        <!--
-          =====================================================================
-          ⚠️  TROQUE O E-MAIL AQUI  ⚠️
-          No action abaixo, troque SEU_EMAIL_AQUI@DOMINIO.COM pelo e-mail oficial
-          que vai receber os briefings. Na 1ª vez, o FormSubmit manda um e-mail
-          de ativação para esse endereço: é só clicar em "Activate".
-          =====================================================================
-        -->
+        <!-- O e-mail que recebe os briefings fica em config.js -->
         <form id="form-briefing" action="https://formsubmit.co/SEU_EMAIL_AQUI@DOMINIO.COM" method="POST" enctype="multipart/form-data" novalidate
               class="rounded-3xl bg-grafite border border-linha shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)] p-5 sm:p-10">
 
@@ -149,10 +122,10 @@
             <div class="campo-wrap mt-7" data-grupo="Plano">
               <span class="rotulo">Plano contratado <span class="obr">*</span></span>
               <div class="grupo-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
-                <label class="opcao"><input type="radio" name="Plano" value="Essencial Express (R$ 499,00)" data-dias="7" required><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">7 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Essencial Express</span><span class="block text-brand font-bold mt-1">R$ 499,00</span><span class="block text-xs text-cinza mt-2">One page • até 4 seções</span></span></label>
-                <label class="opcao"><input type="radio" name="Plano" value="Profissional Express (R$ 699,00)" data-dias="7"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">7 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Profissional Express</span><span class="block text-brand font-bold mt-1">R$ 699,00</span><span class="block text-xs text-cinza mt-2">Até 7 seções + FAQ</span></span></label>
+                <label class="opcao"><input type="radio" name="Plano" value="Essencial Express (R$ 499,00)" data-dias="7" required><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">7 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Essencial Express</span><span class="block text-brand font-bold mt-1">R$ 499,00</span><span class="block text-xs text-cinza mt-2">Página única (One Page)</span></span></label>
+                <label class="opcao"><input type="radio" name="Plano" value="Profissional Express (R$ 699,00)" data-dias="7"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">7 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Profissional Express</span><span class="block text-brand font-bold mt-1">R$ 699,00</span><span class="block text-xs text-cinza mt-2">Até 3 páginas</span></span></label>
                 <label class="opcao"><input type="radio" name="Plano" value="Institucional Pro (R$ 999,00)" data-dias="7"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">7 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Institucional Pro</span><span class="block text-brand font-bold mt-1">R$ 999,00</span><span class="block text-xs text-cinza mt-2">Até 5 páginas</span></span></label>
-                <label class="opcao"><input type="radio" name="Plano" value="Authority Corporate (R$ 1.499,00)" data-dias="10"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">10 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Authority Corporate</span><span class="block text-brand font-bold mt-1">R$ 1.499,00</span><span class="block text-xs text-cinza mt-2">Até 10 páginas + blog</span></span></label>
+                <label class="opcao"><input type="radio" name="Plano" value="Authority Corporate (R$ 1.499,00)" data-dias="10"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">Até 10 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Authority Corporate</span><span class="block text-brand font-bold mt-1">R$ 1.499,00</span><span class="block text-xs text-cinza mt-2">Até 8 páginas + Blog</span></span></label>
               </div>
               <p class="erro-msg">Escolha o plano contratado.</p>
             </div>
@@ -235,7 +208,7 @@
                   <label class="opcao"><input type="radio" name="Objetivo do botão" value="Chamar no WhatsApp" required><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Chamar no WhatsApp<span class="marca"></span></span></label>
                   <label class="opcao"><input type="radio" name="Objetivo do botão" value="Agendar atendimento"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Agendar atendimento<span class="marca"></span></span></label>
                   <label class="opcao"><input type="radio" name="Objetivo do botão" value="Preencher formulário"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Preencher formulário<span class="marca"></span></span></label>
-                  <label class="opcao"><input type="radio" name="Objetivo do botão" value="Baixar apresentação"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Baixar apresentação<span class="marca"></span></span></label>
+                  <label class="opcao"><input type="radio" name="Objetivo do botão" value="Baixar catálogo"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Baixar catálogo<span class="marca"></span></span></label>
                 </div>
                 <p class="erro-msg">Escolha o objetivo do botão.</p>
               </div>
@@ -332,11 +305,11 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>Voltar
             </button>
             <span id="contador" class="text-xs text-cinza font-semibold tracking-wider uppercase">Etapa 1 de 7</span>
-            <button type="button" id="btn-proxima" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-dark font-semibold shadow-[0_0_40px_-10px_rgba(255,107,0,.6)] transition-colors">
+            <button type="button" id="btn-proxima" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand text-obs hover:bg-brand-light font-semibold shadow-[0_0_40px_-10px_rgba(255,107,0,.6)] transition-colors">
               Próxima etapa<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
             </button>
-            <button type="submit" id="btn-enviar" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-brand hover:bg-brand-dark font-bold text-base shadow-[0_0_50px_-10px_rgba(255,107,0,.7)] transition-colors">
-              <span id="txt-enviar">Enviar briefing e iniciar meus 7 dias</span>
+            <button type="submit" id="btn-enviar" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-brand text-obs hover:bg-brand-light font-bold text-base shadow-[0_0_50px_-10px_rgba(255,107,0,.7)] transition-colors">
+              <span id="txt-enviar">Enviar Briefing e Iniciar Meus 7 Dias</span>
             </button>
           </div>
         </form>
@@ -345,10 +318,13 @@
     </div>
   </main>
 
+  <script src="config.js"></script>
   <script>
   (function () {
     'use strict';
     var form = document.getElementById('form-briefing');
+    var EMAIL = String((window.SITE_EXPRESS || {}).email || '').trim();
+    if (EMAIL) form.action = 'https://formsubmit.co/' + EMAIL;
     var etapas = Array.prototype.slice.call(form.querySelectorAll('.etapa'));
     var total = etapas.length, atual = 1;
     var btnV = document.getElementById('btn-voltar'), btnP = document.getElementById('btn-proxima'), btnE = document.getElementById('btn-enviar');
@@ -486,7 +462,7 @@
     function atualizaDias() {
       var d = diasPlano();
       document.getElementById('dias-trava').textContent = d + ' dias corridos';
-      document.getElementById('txt-enviar').textContent = 'Enviar briefing e iniciar meus ' + d + ' dias';
+      document.getElementById('txt-enviar').textContent = 'Enviar Briefing e Iniciar Meus ' + d + ' Dias';
     }
     form.addEventListener('change', function (e) { if (e.target.name === 'Plano') atualizaDias(); });
 
@@ -543,7 +519,7 @@
       var erro = document.getElementById('erro-envio');
       if (form.action.indexOf('SEU_EMAIL_AQUI') !== -1) {
         e.preventDefault();
-        erro.textContent = 'O envio ainda não está configurado (falta o e-mail que recebe os briefings). Fale com a SITE EXPRESS pelo WhatsApp.';
+        erro.textContent = 'O recebimento de briefings ainda está em ativação, então nada foi enviado. Suas respostas ficaram salvas neste aparelho: volte em breve e toque em enviar de novo.';
         erro.classList.remove('hidden');
         return;
       }

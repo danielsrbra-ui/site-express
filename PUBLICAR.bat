@@ -1,4 +1,6 @@
 @echo off
+cd /d "%~dp0..\SITE-EXPRESS-FONTE"
+call node montar.js
 cd /d "%~dp0"
 "C:\Program Files\Git\cmd\git.exe" add -A
 "C:\Program Files\Git\cmd\git.exe" commit -m "Atualiza site"
