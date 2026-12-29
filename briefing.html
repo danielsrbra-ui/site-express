@@ -79,6 +79,7 @@
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Briefing recebido!</h1>
         <p class="mt-4 text-cinza text-lg leading-relaxed">Recebemos as suas informações. O seu prazo começa no <strong class="text-white">dia útil seguinte à confirmação do pagamento e ao envio do briefing</strong>, o que acontecer por último. Em breve a nossa equipe entra em contato pelo WhatsApp informado para confirmar a data de publicação.</p>
+        <p data-contrato class="hidden mt-8"><a href="contrato.html?de=briefing" class="inline-flex px-7 py-4 rounded-xl bg-brand text-obs hover:bg-brand-light font-semibold">Conferir e aceitar o contrato</a></p>
         <a href="index.html" class="inline-flex mt-10 items-center gap-2 px-7 py-4 rounded-xl bg-brand text-obs hover:bg-brand-light font-semibold transition-colors">Voltar ao site</a>
       </section>
 
@@ -87,6 +88,7 @@
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Falta só enviar no WhatsApp</h1>
         <p id="zap-txt" class="mt-4 text-cinza text-lg leading-relaxed"></p>
         <div id="zap-partes" class="mt-8 grid gap-3 max-w-sm mx-auto"></div>
+        <div data-contrato class="hidden mt-8 p-5 rounded-2xl border border-linha bg-grafite"><p class="font-semibold">Depois de enviar, confira o contrato</p><p class="mt-1 text-sm text-cinza">Ele já vem preenchido com as suas respostas.</p><a href="contrato.html?de=briefing" class="inline-flex mt-4 px-6 py-3 rounded-xl border border-brand font-semibold hover:bg-brand/10">Conferir e aceitar o contrato</a></div>
         <p class="mt-6 text-cinza">Depois, mande a logomarca e as fotos nessa mesma conversa.</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <button type="button" id="zap-copiar" class="px-5 py-3 rounded-xl border border-linha font-semibold hover:border-brand">Copiar respostas</button>
@@ -119,7 +121,7 @@
           <!-- ================= ETAPA 1 ================= -->
           <section class="etapa ativa" data-etapa="1" data-titulo="Identificação">
             <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Identificação e plano</h2>
-            <p class="text-cinza text-sm mb-7">Quem é o responsável pelo projeto e qual plano foi contratado. O domínio .com.br por 1 ano já está incluso em todos os planos.</p>
+            <p class="text-cinza text-sm mb-7">Quem é o responsável pelo projeto e qual plano foi contratado. Os preços já somam os R$ 40 do domínio .com.br por 1 ano.</p>
             <div class="grid sm:grid-cols-2 gap-5">
               <div class="campo-wrap"><label class="rotulo" for="nome">Nome completo do responsável <span class="obr">*</span></label>
                 <input class="campo" id="nome" name="Responsável" required autocomplete="name" placeholder="Ex.: Ana Paula Souza"><p class="erro-msg">Preencha o nome do responsável.</p></div>
@@ -141,6 +143,17 @@
                 <label class="opcao"><input type="radio" name="Plano" value="Authority Corporate (R$ 1.539,00)" data-dias="10"><span class="caixa"><span class="flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider uppercase text-cinza">Até 10 dias</span><span class="marca"></span></span><span class="block mt-3 font-display font-extrabold">Authority Corporate</span><span class="block text-brand font-bold mt-1">R$ 1.539,00</span><span class="block text-xs text-cinza mt-2">Até 8 páginas + Blog</span></span></label>
               </div>
               <p class="erro-msg">Escolha o plano contratado.</p>
+            </div>
+            <div class="campo-wrap mt-6" data-grupo="Forma de pagamento">
+              <span class="rotulo">Forma de pagamento <span class="obr">*</span></span>
+              <div class="grupo-cards grid sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
+                <label class="opcao"><input type="radio" name="Forma de pagamento" value="À vista no Pix" required><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>À vista no Pix<span class="block mt-1 font-normal text-cinza" data-parc="1"></span></span><span class="marca"></span></span></label>
+                <label class="opcao"><input type="radio" name="Forma de pagamento" value="6x no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>6x no cartão<span class="block mt-1 font-normal text-cinza" data-parc="6"></span></span><span class="marca"></span></span></label>
+                <label class="opcao"><input type="radio" name="Forma de pagamento" value="12x no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>12x no cartão<span class="block mt-1 font-normal text-cinza" data-parc="12"></span></span><span class="marca"></span></span></label>
+                <label class="opcao"><input type="radio" name="Forma de pagamento" value="18x no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>18x no cartão<span class="block mt-1 font-normal text-cinza" data-parc="18"></span></span><span class="marca"></span></span></label>
+              </div>
+              <p class="ajuda">No cartão, juros de 1,6% ao mês sobre o total. O total já soma os R$ 40 do domínio.</p>
+              <p class="erro-msg">Escolha a forma de pagamento.</p>
             </div>
           </section>
 
@@ -279,14 +292,15 @@
                 <span class="rotulo">Já possui domínio registrado? <span class="obr">*</span></span>
                 <div class="grupo-cards grid grid-cols-1 gap-3 rounded-2xl border border-transparent">
                   <label class="opcao"><input type="radio" name="Domínio registrado" value="Sim" required><span class="caixa flex items-center justify-between text-sm font-semibold">Sim, já tenho<span class="marca"></span></span></label>
-                  <label class="opcao"><input type="radio" name="Domínio registrado" value="Não, quero o registro incluso no plano"><span class="caixa flex items-center justify-between text-sm font-semibold">Não, quero o registro incluso no plano<span class="marca"></span></span></label>
-                </div><p class="ajuda" id="nota-dominio">O registro do domínio .com.br por 1 ano (R$ 40 no Registro.br) já está incluso no valor do plano.</p><p class="erro-msg">Responda sobre o domínio.</p>
+                  <label class="opcao"><input type="radio" name="Domínio registrado" value="Não, quero o registro incluso no plano"><span class="caixa flex items-center justify-between text-sm font-semibold">Não, quero registrar um novo<span class="marca"></span></span></label>
+                </div><p class="ajuda" id="nota-dominio">Os R$ 40 do registro do domínio .com.br por 1 ano já estão somados no preço do plano.</p><p class="erro-msg">Responda sobre o domínio.</p>
               </div>
               <div class="campo-wrap" data-grupo="Hospedagem">
                 <span class="rotulo">Hospedagem <span class="obr">*</span></span>
                 <div class="grupo-cards grid grid-cols-1 gap-3 rounded-2xl border border-transparent">
                   <label class="opcao"><input type="radio" name="Hospedagem" value="Já possuo hospedagem" required><span class="caixa flex items-center justify-between text-sm font-semibold">Já possuo hospedagem<span class="marca"></span></span></label>
                   <label class="opcao"><input type="radio" name="Hospedagem" value="Quero a hospedagem gerenciada da Site Express 7"><span class="caixa flex items-center justify-between text-sm font-semibold">Quero a hospedagem gerenciada<span class="marca"></span></span></label>
+                  <label class="opcao"><input type="radio" name="Hospedagem" value="Ainda vou decidir"><span class="caixa flex items-center justify-between text-sm font-semibold">Ainda vou decidir<span class="marca"></span></span></label>
                 </div><p class="erro-msg">Escolha a opção de hospedagem.</p>
               </div>
             </div>
@@ -303,6 +317,8 @@
               <input class="campo" id="titular" name="Titular do contrato e do domínio" required  placeholder="Ex.: Sorriso Leve Odontologia Ltda"><p class="erro-msg">Informe o nome ou a razão social.</p></div>
             <div class="campo-wrap "><label class="rotulo" for="doc">CPF ou CNPJ <span class="obr">*</span></label>
               <input class="campo" id="doc" name="CPF ou CNPJ" required autocomplete="off" placeholder="000.000.000-00 ou 00.000.000/0000-00"><p class="erro-msg">Confira o número: ele não é um CPF ou CNPJ válido.</p></div>
+            <div class="campo-wrap hidden sm:col-span-2" id="bloco-cpf"><label class="rotulo" for="cpf-resp">CPF do responsável <span class="obr">*</span></label>
+              <input class="campo" id="cpf-resp" name="CPF do responsável" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><p class="ajuda">É quem assina o contrato pela empresa.</p><p class="erro-msg">Confira o número: ele não é um CPF válido.</p></div>
             <div class="campo-wrap sm:col-span-2"><label class="rotulo" for="end-contrato">Endereço completo com CEP <span class="obr">*</span></label>
               <textarea class="campo" id="end-contrato" name="Endereço do contratante" required style="min-height:90px" placeholder="Rua, número, complemento, bairro, cidade, estado e CEP"></textarea><p class="erro-msg">Informe o endereço completo.</p></div>
             </div>
@@ -369,6 +385,9 @@
       document.querySelector('label[for="logo-link"]').innerHTML = 'Link da logomarca <span class="opc">(ou mande o arquivo no WhatsApp, no final)</span>';
       document.querySelector('label[for="fotos-link"]').innerHTML = 'Link da pasta de fotos <span class="opc">(ou mande as fotos no WhatsApp, no final)</span>';
     }
+    // contrato: só aparece quando está ligado em config.js
+    var CONTRATO = (window.SITE_EXPRESS || {}).contrato === true && !!String((window.SITE_EXPRESS || {}).razaoSocial || '').trim();
+    if (CONTRATO) document.querySelectorAll('[data-contrato]').forEach(function (x) { x.classList.remove('hidden'); });
     var etapas = Array.prototype.slice.call(form.querySelectorAll('.etapa'));
     var total = etapas.length, atual = 1;
     var btnV = document.getElementById('btn-voltar'), btnP = document.getElementById('btn-proxima'), btnE = document.getElementById('btn-enviar');
@@ -381,7 +400,7 @@
       document.getElementById('area-form').classList.add('hidden');
       document.getElementById('tela-sucesso').classList.remove('hidden');
       barra.style.width = '100%';
-      try { localStorage.removeItem(CHAVE); } catch (e) {}
+      if (!CONTRATO) try { localStorage.removeItem(CHAVE); } catch (e) {}
       return;
     }
     document.getElementById('campo-next').value = location.origin + location.pathname + '?enviado=1';
@@ -434,6 +453,10 @@
       var a = dv(base, max), b = dv(base + a, max);
       return d.slice(-2) === '' + a + b;
     }
+    // o CPF de quem assina só é pedido quando o titular é empresa
+    function ehCnpj() { return document.getElementById('doc').value.replace(/[^0-9a-z]/gi, '').length === 14; }
+    function mostraCpf() { document.getElementById('bloco-cpf').classList.toggle('hidden', !ehCnpj()); }
+    document.getElementById('doc').addEventListener('input', mostraCpf);
     function marcar(wrap, ok) { if (wrap) wrap.classList.toggle('tem-erro', !ok); return ok; }
 
     function validar(n) {
@@ -446,6 +469,7 @@
         else if (v.trim() && el.type === 'url') bom = urlOk(v);
         else if (v.trim() && el.classList.contains('tel')) bom = telOk(v);
         else if (el.id === 'doc') bom = docOk(v);
+        if (el.id === 'cpf-resp') bom = !ehCnpj() || (v.replace(/\D/g, '').length === 11 && docOk(v));
         marcar(el.closest('.campo-wrap'), bom);
         if (!bom) { ok = false; primeiro = primeiro || el; }
       });
@@ -522,7 +546,16 @@
       document.getElementById('dias-trava').textContent = d + ' dias corridos';
       document.getElementById('txt-enviar').textContent = 'Enviar Briefing e Iniciar Meus ' + d + ' Dias';
     }
-    form.addEventListener('change', function (e) { if (e.target.name === 'Plano') atualizaDias(); });
+    form.addEventListener('change', function (e) { if (e.target.name === 'Plano') { atualizaDias(); mostraParcelas(); } });
+    // valor de cada forma de pagamento, com o plano escolhido
+    function mostraParcelas() {
+      var p = form.querySelector('input[name="Plano"]:checked'), brl = function (x) { return 'R$ ' + x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.'); };
+      var t = p ? +p.value.match(/R\$ ([\d.,]+)/)[1].replace(/\./g, '').replace(',', '.') : 0;
+      form.querySelectorAll('[data-parc]').forEach(function (s) {
+        var n = +s.dataset.parc, f = Math.pow(1.016, n), x = Math.round(t * 0.016 * f / (f - 1) * 100) / 100;
+        s.textContent = !t ? '' : n === 1 ? brl(t) : n + 'x de ' + brl(x) + ', total ' + brl(x * n);
+      });
+    }
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function montarResumo() {
@@ -551,14 +584,15 @@
       if (!dados) return;
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name || !(el.name in dados) || el.type === 'file' || el.type === 'hidden') return;
-        if (el.type === 'radio') el.checked = el.value === dados[el.name];
+        if (el.name === 'Plano') el.checked = el.value.split(' (')[0] === String(dados.Plano).split(' (')[0];
+        else if (el.type === 'radio') el.checked = el.value === dados[el.name];
         else if (el.type === 'checkbox') { if (el.id !== 'trava') el.checked = el.value === dados[el.name]; }
         else el.value = dados[el.name];
       });
       var anun = form.querySelector('input[name="Roda anúncios"]:checked');
       if (anun && anun.value === 'Sim') document.getElementById('bloco-pixel').classList.remove('hidden');
     }
-    carregar();
+    carregar(); mostraCpf();
     var tSalvar; form.addEventListener('input', function () { clearTimeout(tSalvar); tSalvar = setTimeout(salvar, 600); });
     form.addEventListener('change', salvar);
 
@@ -571,6 +605,10 @@
     }
     atualizaDias();
 
+    var mp = location.search.match(/[?&]parcelas=(\d+)/);
+    if (mp) form.querySelectorAll('[data-parc]').forEach(function (s) { if (s.dataset.parc === mp[1]) s.closest('.opcao').querySelector('input').checked = true; });
+    mostraParcelas();
+
     // texto do briefing para o WhatsApp, dividido em partes se for longo
     function textoBriefing() {
       return etapas.map(function (s) {
@@ -578,6 +616,7 @@
         Array.prototype.forEach.call(s.querySelectorAll('input, textarea'), function (el) {
           if (!el.name || el.type === 'file' || el.type === 'hidden' || el.type === 'color') return;
           if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+          if (el.id === 'cpf-resp' && !ehCnpj()) return;
           if (el.name === 'ID do Pixel / GTM' && document.getElementById('bloco-pixel').classList.contains('hidden')) return;
           var v = el.value.trim(); if (v) L.push('*' + el.name + ':* ' + v);
         });
