@@ -6,7 +6,7 @@ window.SITE_EXPRESS = {
 
   // CONTRATO: os botões dos planos só abrem o contrato com a razão social preenchida e contrato: true
   razaoSocial: 'PW2.COM COMERCIO VIRTUAL LTDA',
-  contrato: false,
+  contrato: true,
 
   // DEPOIMENTOS: cole o link de cada post ou reel do Instagram (o perfil precisa ser público).
   // A seção aparece sozinha no site assim que houver o primeiro link. Exemplo:

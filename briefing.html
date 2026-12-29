@@ -121,7 +121,7 @@
           <!-- ================= ETAPA 1 ================= -->
           <section class="etapa ativa" data-etapa="1" data-titulo="Identificação">
             <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Identificação e plano</h2>
-            <p class="text-cinza text-sm mb-7">Quem é o responsável pelo projeto e qual plano foi contratado. Os preços já somam os R$ 40 do domínio .com.br por 1 ano.</p>
+            <p class="text-cinza text-sm mb-7">Quem é o responsável pelo projeto e qual plano foi contratado.</p>
             <div class="grid sm:grid-cols-2 gap-5">
               <div class="campo-wrap"><label class="rotulo" for="nome">Nome completo do responsável <span class="obr">*</span></label>
                 <input class="campo" id="nome" name="Responsável" required autocomplete="name" placeholder="Ex.: Ana Paula Souza"><p class="erro-msg">Preencha o nome do responsável.</p></div>
@@ -144,6 +144,20 @@
               </div>
               <p class="erro-msg">Escolha o plano contratado.</p>
             </div>
+            <div class="campo-wrap mt-6" data-grupo="Domínio registrado">
+              <span class="rotulo">Domínio, o endereço do site <span class="obr">*</span></span>
+              <div class="grupo-cards grid sm:grid-cols-2 gap-3 rounded-2xl border border-transparent">
+                <label class="opcao"><input type="radio" name="Domínio registrado" value="Não, quero o registro incluso no plano" required checked><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>Não tenho domínio<span class="block mt-1 font-normal text-cinza">Registramos para você: R$ 40 somados ao total</span></span><span class="marca"></span></span></label>
+                <label class="opcao"><input type="radio" name="Domínio registrado" value="Sim"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>Já tenho um domínio<span class="block mt-1 font-normal text-cinza">Usamos o seu, sem os R$ 40</span></span><span class="marca"></span></span></label>
+              </div><p class="erro-msg">Responda sobre o domínio.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5 mt-4">
+              <div class="campo-wrap"><label class="rotulo" for="dominio"><span id="rot-dominio">Domínio desejado</span> <span class="obr">*</span></label>
+                <input class="campo" id="dominio" name="Domínio" required autocapitalize="none" spellcheck="false" placeholder="Ex.: suaempresa.com.br"><p class="erro-msg" id="erro-dominio">Informe o domínio.</p></div>
+              <div class="campo-wrap" id="bloco-dominio2"><label class="rotulo" for="dominio2">Segunda opção de domínio <span class="opc">(opcional)</span></label>
+                <input class="campo" id="dominio2" name="Segunda opção de domínio" autocapitalize="none" spellcheck="false" placeholder="Ex.: suaempresasp.com.br"><p class="ajuda">Usamos se o primeiro já tiver dono.</p><p class="erro-msg">O domínio precisa terminar em .br.</p></div>
+            </div>
+            <p class="ajuda" id="nota-dominio"></p>
             <div class="campo-wrap mt-6" data-grupo="Forma de pagamento">
               <span class="rotulo">Forma de pagamento <span class="obr">*</span></span>
               <div class="grupo-cards grid sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
@@ -152,7 +166,7 @@
                 <label class="opcao"><input type="radio" name="Forma de pagamento" value="12x no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>12x no cartão<span class="block mt-1 font-normal text-cinza" data-parc="12"></span></span><span class="marca"></span></span></label>
                 <label class="opcao"><input type="radio" name="Forma de pagamento" value="18x no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>18x no cartão<span class="block mt-1 font-normal text-cinza" data-parc="18"></span></span><span class="marca"></span></span></label>
               </div>
-              <p class="ajuda">No cartão, juros de 1,6% ao mês sobre o total. O total já soma os R$ 40 do domínio.</p>
+              <p class="ajuda">No cartão, juros de 1,6% ao mês sobre o total.</p>
               <p class="erro-msg">Escolha a forma de pagamento.</p>
             </div>
           </section>
@@ -287,14 +301,7 @@
                 <textarea class="campo" id="endereco" name="Endereço e horário" style="min-height:90px" placeholder="Rua, número, bairro, cidade&#10;Seg. a sex., 9h às 18h"></textarea></div>
               
             </div>
-            <div class="grid sm:grid-cols-2 gap-5 mt-6">
-              <div class="campo-wrap" data-grupo="Domínio registrado">
-                <span class="rotulo">Já possui domínio registrado? <span class="obr">*</span></span>
-                <div class="grupo-cards grid grid-cols-1 gap-3 rounded-2xl border border-transparent">
-                  <label class="opcao"><input type="radio" name="Domínio registrado" value="Sim" required><span class="caixa flex items-center justify-between text-sm font-semibold">Sim, já tenho<span class="marca"></span></span></label>
-                  <label class="opcao"><input type="radio" name="Domínio registrado" value="Não, quero o registro incluso no plano"><span class="caixa flex items-center justify-between text-sm font-semibold">Não, quero registrar um novo<span class="marca"></span></span></label>
-                </div><p class="ajuda" id="nota-dominio">Os R$ 40 do registro do domínio .com.br por 1 ano já estão somados no preço do plano.</p><p class="erro-msg">Responda sobre o domínio.</p>
-              </div>
+            <div class="mt-6">
               <div class="campo-wrap" data-grupo="Hospedagem">
                 <span class="rotulo">Hospedagem <span class="obr">*</span></span>
                 <div class="grupo-cards grid grid-cols-1 gap-3 rounded-2xl border border-transparent">
@@ -303,12 +310,6 @@
                   <label class="opcao"><input type="radio" name="Hospedagem" value="Ainda vou decidir"><span class="caixa flex items-center justify-between text-sm font-semibold">Ainda vou decidir<span class="marca"></span></span></label>
                 </div><p class="erro-msg">Escolha a opção de hospedagem.</p>
               </div>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-5 mt-5">
-            <div class="campo-wrap "><label class="rotulo" for="dominio">Domínio desejado ou já registrado <span class="obr">*</span></label>
-              <input class="campo" id="dominio" name="Domínio" required  placeholder="Ex.: sorrisoleve.com.br"><p class="erro-msg">Informe o domínio.</p></div>
-            <div class="campo-wrap "><label class="rotulo" for="dominio2">Segunda opção de domínio <span class="opc">(opcional)</span></label>
-              <input class="campo" id="dominio2" name="Segunda opção de domínio"  placeholder="Ex.: clinicasorrisoleve.com.br"><p class="ajuda">Usamos se o primeiro já tiver dono.</p></div>
             </div>
             <h3 class="mt-10 text-lg font-extrabold">Dados para o contrato e o domínio</h3>
             <p class="text-cinza text-sm mt-1 mb-5">O domínio é registrado em seu nome. CPF e endereço desta parte não aparecem no site.</p>
@@ -469,6 +470,8 @@
         else if (v.trim() && el.type === 'url') bom = urlOk(v);
         else if (v.trim() && el.classList.contains('tel')) bom = telOk(v);
         else if (el.id === 'doc') bom = docOk(v);
+        if (el.id === 'dominio') bom = domOk(v, !temDominio());
+        if (el.id === 'dominio2') bom = temDominio() || !v.trim() || domOk(v, true);
         if (el.id === 'cpf-resp') bom = !ehCnpj() || (v.replace(/\D/g, '').length === 11 && docOk(v));
         marcar(el.closest('.campo-wrap'), bom);
         if (!bom) { ok = false; primeiro = primeiro || el; }
@@ -547,6 +550,26 @@
       document.getElementById('txt-enviar').textContent = 'Enviar Briefing e Iniciar Meus ' + d + ' Dias';
     }
     form.addEventListener('change', function (e) { if (e.target.name === 'Plano') { atualizaDias(); mostraParcelas(); } });
+    // domínio: quem registra um novo paga R$ 40 a mais; quem já tem, não (os preços do HTML já trazem os R$ 40)
+    var DOMINIO = 40;
+    function temDominio() { return form.querySelector('input[name="Domínio registrado"][value="Sim"]').checked; }
+    function domLimpo(v) { return v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, ''); }
+    function domOk(v, novo) { v = domLimpo(v); return /^([a-z0-9à-ú]([a-z0-9à-ú-]*[a-z0-9à-ú])?\.)+[a-z]{2,}$/.test(v) && (!novo || /\.br$/.test(v)); }
+    function ajustaDominio() {
+      var tem = temDominio(), brl = function (x) { return 'R$ ' + x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.'); };
+      form.querySelectorAll('input[name="Plano"]').forEach(function (r) {
+        if (!r.dataset.cheio) r.dataset.cheio = r.value.match(/R\$ ([\d.,]+)/)[1].replace(/\./g, '').replace(',', '.');
+        var v = brl(+r.dataset.cheio - (tem ? DOMINIO : 0)); r.value = r.value.split(' (')[0] + ' (' + v + ')';
+        r.closest('.opcao').querySelector('.text-brand').textContent = v;
+      });
+      document.getElementById('rot-dominio').textContent = tem ? 'Seu domínio atual' : 'Domínio desejado';
+      document.getElementById('erro-dominio').textContent = tem ? 'Informe o seu domínio, como suaempresa.com.br.' : 'Informe um domínio terminado em .br, como suaempresa.com.br.';
+      document.getElementById('bloco-dominio2').classList.toggle('hidden', tem);
+      document.getElementById('nota-dominio').textContent = tem ? 'Você não paga os R$ 40. A renovação do seu domínio continua com você.'
+        : 'Os preços acima e abaixo já somam os R$ 40 do primeiro ano. A partir do segundo ano, você paga a renovação direto ao Registro.br.';
+      mostraParcelas();
+    }
+    form.addEventListener('change', function (e) { if (e.target.name === 'Domínio registrado') ajustaDominio(); });
     // valor de cada forma de pagamento, com o plano escolhido
     function mostraParcelas() {
       var p = form.querySelector('input[name="Plano"]:checked'), brl = function (x) { return 'R$ ' + x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.'); };
@@ -607,7 +630,7 @@
 
     var mp = location.search.match(/[?&]parcelas=(\d+)/);
     if (mp) form.querySelectorAll('[data-parc]').forEach(function (s) { if (s.dataset.parc === mp[1]) s.closest('.opcao').querySelector('input').checked = true; });
-    mostraParcelas();
+    ajustaDominio();
 
     // texto do briefing para o WhatsApp, dividido em partes se for longo
     function textoBriefing() {
@@ -616,9 +639,12 @@
         Array.prototype.forEach.call(s.querySelectorAll('input, textarea'), function (el) {
           if (!el.name || el.type === 'file' || el.type === 'hidden' || el.type === 'color') return;
           if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
-          if (el.id === 'cpf-resp' && !ehCnpj()) return;
+          if (el.id === 'cpf-resp' && !ehCnpj() || el.id === 'dominio2' && temDominio()) return;
           if (el.name === 'ID do Pixel / GTM' && document.getElementById('bloco-pixel').classList.contains('hidden')) return;
-          var v = el.value.trim(); if (v) L.push('*' + el.name + ':* ' + v);
+          var v = el.value.trim();
+          if (el.name === 'Forma de pagamento') v += ' (' + el.closest('.opcao').querySelector('[data-parc]').textContent + ')';
+          if (el.name === 'Domínio registrado') v = el.value === 'Sim' ? 'Já tem, sem os R$ 40' : 'Registrar um novo, R$ 40 somados ao total';
+          if (v) L.push('*' + el.name + ':* ' + v);
         });
         return L.length ? '*' + s.dataset.etapa + '. ' + s.dataset.titulo.toUpperCase() + '*\n' + L.join('\n') : '';
       }).filter(Boolean).join('\n\n');

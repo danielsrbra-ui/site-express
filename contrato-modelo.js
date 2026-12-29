@@ -1,0 +1,174 @@
+/* SITE EXPRESS 7: texto do contrato, planos e contas.
+   REGRA: nunca edite uma versão que algum cliente já aceitou.
+   Para mudar o texto, copie a versão inteira com um número novo e troque ATUAL.
+   Assim o link de um contrato antigo continua abrindo o texto que o cliente aceitou. */
+(function (raiz) {
+  'use strict';
+  var ATUAL = '1.0';
+  var SOMAR_DOMINIO = true; // true: os R$ 40 entram por cima do preço do plano, só para quem registra domínio novo
+  var DOMINIO = 40;
+  var TAXA = 0.016; // juros ao mês no cartão
+
+  var PLANOS = {
+    essencial: { nome: 'Essencial Express', preco: 499, dias: 7, prazo: '7 dias corridos', rodadas: 1,
+      itens: ['site de página única', 'construção feita primeiro para celular', 'botão de WhatsApp', 'configuração do certificado SSL', 'SEO inicial'] },
+    profissional: { nome: 'Profissional Express', preco: 699, dias: 7, prazo: '7 dias corridos', rodadas: 1,
+      itens: ['site de até 3 páginas', 'texto comercial', 'instalação do Pixel da Meta e do Google Analytics 4 (GA4)', 'formulário de contato', 'configuração do certificado SSL'] },
+    institucional: { nome: 'Institucional Pro', preco: 999, dias: 7, prazo: '7 dias corridos', rodadas: 1,
+      itens: ['site de até 5 páginas', 'design exclusivo', 'SEO e GEO (estrutura para o Google e para assistentes de IA)', 'painel para editar o conteúdo, com tutorial', 'configuração do certificado SSL'] },
+    authority: { nome: 'Authority Corporate', preco: 1499, dias: 10, prazo: 'até 10 dias corridos', rodadas: 2,
+      itens: ['site de até 8 páginas, mais blog', 'SEO avançado e GEO', 'integração com CRM', 'configuração do certificado SSL'] }
+  };
+
+  function reais(v) {
+    var p = (Math.round(v * 100) / 100).toFixed(2).split('.');
+    return 'R$ ' + p[0].replace(/\B(?=(\d{3})+$)/g, '.') + ',' + p[1];
+  }
+  function pagamento(preco, n) {
+    if (n === 1) return { n: 1, parcela: preco, total: preco };
+    var parcela = Math.round(preco * TAXA / (1 - Math.pow(1 + TAXA, -n)) * 100) / 100;
+    return { n: n, parcela: parcela, total: Math.round(parcela * n * 100) / 100 };
+  }
+  function taxaAno() { return ((Math.pow(1 + TAXA, 12) - 1) * 100).toFixed(2).replace('.', ','); }
+  // d.dom = valor do domínio somado ao preço (0 quando está incluso ou quando o cliente já tem domínio)
+  function domSomado(tipo) { return SOMAR_DOMINIO && tipo === 'novo' ? DOMINIO : 0; }
+  function total(d) { return PLANOS[d.plano].preco + (d.dom || 0); }
+  function textoPagamento(d) {
+    var pg = pagamento(total(d), d.parcelas);
+    if (pg.n === 1) return reais(pg.total) + ' à vista, no Pix';
+    return pg.n + 'x de ' + reais(pg.parcela) + ' no cartão de crédito, total de ' + reais(pg.total) +
+      ' (juros de 1,6% ao mês, ' + taxaAno() + '% ao ano)';
+  }
+  function dataHora(iso) {
+    return new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'medium' }) + ' (horário de Brasília)';
+  }
+
+  var MODELOS = {};
+
+  MODELOS['1.0'] = function (d, e) {
+    var p = PLANOS[d.plano], pj = d.tipo === 'pj', c = [];
+    var cliente = (pj ? 'Razão social: ' : 'Nome: ') + d.nome + '. ' + (pj ? 'CNPJ: ' : 'CPF: ') + d.doc + '. Endereço: ' + d.endereco +
+      '. E-mail: ' + d.email + '. WhatsApp: ' + d.whats + '.' + (pj ? ' Representante: ' + d.resp + ', CPF ' + d.respCpf + '.' : '');
+
+    c.push(['Partes', [
+      'CONTRATADA: ' + e.razao + ', que usa o nome Site Express 7. CNPJ: ' + e.cnpj + '. Endereço: ' + e.endereco + '. WhatsApp: ' + e.whats + '.',
+      'CLIENTE: ' + cliente]]);
+
+    c.push(['O que está contratado', [
+      'A CONTRATADA vai criar e publicar um site institucional para o CLIENTE, no plano ' + p.nome + '.',
+      'O plano inclui: ' + p.itens.join('; ') + '.',
+      (d.dom ? 'Também estão contratados o registro do domínio pelo primeiro ano, cobrado junto com o site (cláusulas 3 e 4), e ' : d.somar ? 'Também está contratada ' : 'Inclui também o registro do domínio pelo primeiro ano, como explicado na cláusula 4, e ') +
+        (p.rodadas === 1 ? 'uma rodada de ajustes' : p.rodadas + ' rodadas de ajustes') + ' antes da publicação.',
+      'Não estão incluídos: loja virtual, anúncios pagos, criação de logomarca, produção de fotos ou vídeos, caixas de e-mail, hospedagem, manutenção mensal e páginas além do limite do plano. Pedidos extras só começam depois de orçamento aceito por escrito, e podem mudar o prazo.']]);
+
+    c.push(['Preço e pagamento', [
+      (d.dom ? 'O preço do site é ' + reais(p.preco) + '. Somado ao registro do domínio, de ' + reais(d.dom) + ', o valor total à vista é ' + reais(total(d)) + '.' : 'O preço do plano é ' + reais(p.preco) + '.') + ' O CLIENTE escolheu pagar ' + textoPagamento(d) + '.',
+      'O pagamento é feito por link ou código enviado pela CONTRATADA pelo WhatsApp informado neste contrato. No cartão, o valor final aparece na tela de pagamento antes da confirmação. Se for maior do que o informado aqui, o CLIENTE pode recusar, sem custo.',
+      'O trabalho só começa depois da confirmação do pagamento.']]);
+
+    c.push([d.somar ? 'Domínio' : 'Domínio incluso no plano', [
+      (d.dominioTipo === 'novo'
+        ? 'O CLIENTE pediu um domínio novo: ' + d.dominio + (d.dominio2 ? '. Segunda opção: ' + d.dominio2 : '') + '.'
+        : 'O CLIENTE informou que já tem o domínio ' + d.dominio + ', que será usado no site.'),
+      d.somar
+        ? (d.dom ? 'O registro de um domínio .com.br no Registro.br custa ' + reais(d.dom) + ' por ano. O primeiro ano é pago pelo CLIENTE dentro do valor total da cláusula 3, e a CONTRATADA faz o registro.'
+                 : 'Como o CLIENTE já tem domínio, não há registro novo a fazer nem cobrança de domínio.')
+        : 'O registro de um domínio .com.br no Registro.br custa ' + reais(e.dominio) + ' por ano. O primeiro ano já está dentro do preço do plano, sem cobrança à parte.' +
+          (d.dominioTipo === 'novo' ? '' : ' Como o CLIENTE já tem domínio, não há registro novo a fazer, e o preço do plano não muda.')
+    ].concat(d.dominioTipo === 'novo' ? [
+      'O domínio é registrado no CPF ou CNPJ do CLIENTE e pertence a ele. O registro depende de o nome estar livre. Se não estiver, o CLIENTE escolhe outro.',
+      'A partir do segundo ano, a renovação é paga pelo CLIENTE direto ao Registro.br, pelo valor em vigor na época. Sem a renovação, o endereço pode sair do ar e ser perdido.'
+    ] : [
+      'O CLIENTE declara que tem direito de usar esse domínio e dará à CONTRATADA o acesso necessário para ligá-lo ao site. O domínio continua no nome do titular atual.',
+      'Todas as renovações são pagas pelo CLIENTE. Sem a renovação, o endereço pode sair do ar e ser perdido.'
+    ])]);
+
+    c.push(['Hospedagem', [
+      { propria: 'O CLIENTE vai usar hospedagem própria e dará à CONTRATADA o acesso necessário para publicar o site.',
+        gerenciada: 'O CLIENTE tem interesse na hospedagem com manutenção da Site Express 7, opcional, de R$ 97,00 a R$ 147,00 por mês. Ela não faz parte deste preço: o valor e as condições serão combinados por escrito antes de qualquer cobrança.',
+        decidir: 'O CLIENTE ainda vai decidir onde hospedar o site e precisa definir isso antes da publicação. Hospedagem não está incluída no preço do plano.' }[d.hospedagem],
+      'O certificado SSL e a velocidade do site também dependem da hospedagem escolhida.']]);
+
+    c.push(['Prazo de entrega', [
+      'O prazo é de ' + p.prazo + '. Ele começa no dia útil seguinte ao último destes dois fatos: confirmação do pagamento e envio do formulário de briefing completo.',
+      'O prazo fica parado enquanto a CONTRATADA esperar algo do CLIENTE, como informações, arquivos, acessos ou aprovação, e volta a contar quando receber. Também fica parado por falha de serviços de terceiros, como Registro.br e hospedagem, com aviso ao CLIENTE.',
+      'Se a CONTRATADA atrasar por culpa dela, o CLIENTE pode combinar uma nova data ou cancelar e receber de volta tudo o que pagou.']]);
+
+    c.push(['Responsabilidades do CLIENTE', [
+      'Enviar informações verdadeiras e responder o briefing por completo.',
+      'Ter direito de usar os textos, marcas, fotos e depoimentos que enviar, e responder por eles.',
+      'Respeitar as regras da própria profissão ou setor sobre propaganda e revisar o conteúdo antes de aprovar.']]);
+
+    c.push(['Ajustes, aprovação e entrega', [
+      'Antes da publicação, o CLIENTE recebe um link de teste e envia os ajustes reunidos em uma única mensagem' +
+        (p.rodadas === 1 ? '.' : ' por rodada, em até ' + p.rodadas + ' rodadas.') + ' Ajuste é correção do que foi combinado, e não um site novo ou outro estilo visual.',
+      'Se o CLIENTE não responder ao link de teste em 5 dias úteis, a CONTRATADA envia um lembrete. Passados mais 5 dias úteis sem resposta, a versão de teste é considerada aprovada.',
+      'A entrega acontece com a publicação do site ou, se faltar hospedagem, com o envio dos arquivos. Na entrega, o CLIENTE recebe os acessos.',
+      'Por 90 dias depois da entrega, a CONTRATADA corrige sem custo os defeitos do trabalho dela. Alterações de conteúdo e problemas causados por terceiros ou por mudanças feitas pelo CLIENTE não entram. Os direitos dados por lei continuam valendo.']]);
+
+    c.push(['Direito de arrependimento', [
+      'Se o CLIENTE for consumidor, nos termos do Código de Defesa do Consumidor, pode desistir em até 7 dias corridos depois do aceite, sem explicar o motivo, e recebe de volta tudo o que pagou.',
+      'Para desistir, basta escrever para o WhatsApp ' + e.whats + ' com o número deste contrato. A CONTRATADA confirma o recebimento do pedido e devolve o Pix ou pede o estorno à operadora do cartão imediatamente.',
+      'Com a desistência, o site sai do ar e o CLIENTE não pode usar o material criado. O domínio já registrado continua sendo do CLIENTE.']]);
+
+    c.push(['Cancelamento fora do prazo de arrependimento', [
+      'O CLIENTE pode cancelar antes da entrega. O trabalho tem 7 etapas: briefing; textos e estrutura; design; construção; velocidade e SEO; ajustes; publicação. A CONTRATADA devolve um sétimo do preço do ' + (d.somar ? 'site' : 'plano') + ' por etapa ainda não iniciada' +
+        (d.dom ? ', mais o valor do domínio, se ainda não registrado' : d.dominioTipo === 'novo' ? ', descontado o valor do domínio, se já registrado' : '') + '.',
+      'Se o CLIENTE ficar 90 dias sem responder, a CONTRATADA pode encerrar o contrato, com aviso de 10 dias, e fazer a mesma devolução.',
+      'Se uma parte descumprir o contrato e não corrigir em 10 dias depois de avisada, a outra pode encerrá-lo. Se a falha for da CONTRATADA, ela devolve o valor do que não entregou.']]);
+
+    c.push(['Direitos sobre o site', [
+      'Com o pagamento confirmado e a entrega feita, a CONTRATADA cede ao CLIENTE, sem custo extra, em definitivo e para uso no Brasil e no exterior, os direitos patrimoniais sobre o design, os textos e o código feitos para este site.',
+      'Imagens de banco, fontes, programas e bibliotecas de terceiros seguem as licenças de cada um. A CONTRATADA pode continuar usando técnicas e componentes genéricos em outros projetos.',
+      d.portfolio ? 'O CLIENTE autoriza a CONTRATADA a mostrar o site e o nome da empresa no portfólio e nas redes da Site Express 7. Pode retirar a autorização quando quiser, pelo WhatsApp.'
+                  : 'O CLIENTE não autorizou o uso do site no portfólio da Site Express 7.']]);
+
+    c.push(['O que não é garantido', [
+      'A CONTRATADA não garante posição no Google ou em assistentes de IA, número de visitas, contatos ou vendas, porque isso depende de terceiros e do mercado.',
+      'A CONTRATADA não responde por falhas de serviços de terceiros que ela não contratou nem controla. Nada neste contrato reduz os direitos que a lei dá ao consumidor.']]);
+
+    c.push(['Dados pessoais (LGPD)', [
+      'A CONTRATADA usa os dados deste contrato e do briefing para cumprir o contrato, registrar o domínio, cobrar, emitir documentos fiscais e se defender em processos. Só compartilha o necessário com Registro.br, meio de pagamento, WhatsApp, hospedagem e contabilidade.',
+      'Os dados do contrato ficam guardados por 5 anos depois do fim dele, ou por mais tempo se a lei exigir. O titular pode pedir acesso, correção ou exclusão pelo WhatsApp ' + e.whats + '.',
+      'Os dados que visitantes deixarem no site são de responsabilidade do CLIENTE. Se a CONTRATADA tiver acesso a eles, só os usa para prestar o serviço.']]);
+
+    c.push(['Aceite eletrônico', [
+      'As partes reconhecem como válido o aceite eletrônico deste contrato, nos termos do art. 10, § 2º, da Medida Provisória 2.200-2/2001.',
+      'O CLIENTE aceita ao preencher os dados, marcar a concordância, digitar o nome e enviar o contrato pelo próprio WhatsApp. O contrato passa a valer quando a CONTRATADA confirma o recebimento pelo WhatsApp.',
+      'O código de conferência ao final é calculado sobre o texto completo. Qualquer mudança no texto gera outro código.',
+      'O CLIENTE declara ter 18 anos ou mais' + (pj ? ' e poderes para representar a empresa.' : '.')]]);
+
+    c.push(['Foro', [
+      'As partes tentarão resolver qualquer problema primeiro por conversa. Se não for possível, vale o foro do domicílio do CLIENTE, se ele for consumidor. Nos outros casos, vale o foro da cidade de São Paulo - SP, onde fica a sede da CONTRATADA.']]);
+
+    return c;
+  };
+
+  function montar(d, e) {
+    var m = MODELOS[d.v]; if (!m) throw new Error('Versão de contrato desconhecida');
+    return { titulo: 'Contrato de prestação de serviço: criação de site', numero: d.num,
+      clausulas: m(d, e).map(function (x, i) { return { n: i + 1, titulo: x[0], itens: x[1] }; }),
+      aceite: d.aceite ? (d.teste ? 'TESTE, SEM VALIDADE. ' : '') + 'Aceito eletronicamente por ' + d.assin + ' em ' + dataHora(d.aceite) + '.' : '' };
+  }
+  function texto(k) {
+    return [k.titulo, 'Contrato nº ' + k.numero].concat(k.clausulas.map(function (c) {
+      return c.n + '. ' + c.titulo + '\n' + c.itens.map(function (t, i) { return c.n + '.' + (i + 1) + '. ' + t; }).join('\n');
+    }), [k.aceite]).join('\n\n');
+  }
+
+  function cpfOk(v) {
+    var s = String(v).replace(/\D/g, ''); if (s.length !== 11 || /^(\d)\1+$/.test(s)) return false;
+    for (var t = 9; t < 11; t++) { var q = 0; for (var i = 0; i < t; i++) q += +s[i] * (t + 1 - i); if ((q * 10 % 11) % 10 !== +s[t]) return false; }
+    return true;
+  }
+  // aceita também o CNPJ com letras, emitido desde julho de 2026
+  function cnpjOk(v) {
+    var s = String(v).toUpperCase().replace(/[^0-9A-Z]/g, ''); if (!/^[0-9A-Z]{12}\d{2}$/.test(s) || /^(\d)\1+$/.test(s)) return false;
+    for (var t = 12; t < 14; t++) { var q = 0, w = 2; for (var i = t - 1; i >= 0; i--) { q += (s.charCodeAt(i) - 48) * w; w = w === 9 ? 2 : w + 1; }
+      var r = q % 11; if ((r < 2 ? 0 : 11 - r) !== +s[t]) return false; }
+    return true;
+  }
+
+  var api = { ATUAL: ATUAL, SOMAR: SOMAR_DOMINIO, DOMINIO: DOMINIO, domSomado: domSomado, total: total, PLANOS: PLANOS, reais: reais, pagamento: pagamento, textoPagamento: textoPagamento, montar: montar, texto: texto, cpfOk: cpfOk, cnpjOk: cnpjOk };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.CONTRATO = api;
+})(this);

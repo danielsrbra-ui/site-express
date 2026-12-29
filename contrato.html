@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fechamento e contrato | Site Express 7</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F1EC;color:#14161A;font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.marca{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.2;margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.4rem)}h2{font-size:1.35rem}h3{font-size:1rem}
+p{margin:.5rem 0}a{color:#A84300}
+header{background:#0B0C0E;color:#fff}
+header div{max-width:860px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.875rem}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1rem}.marca b{color:#FF6B00}
+main{max-width:860px;margin:auto;padding:32px 20px 80px}
+.cartao{background:#fff;border:1px solid #E0DAD0;border-radius:12px;padding:24px;margin-top:20px}
+.etapa{color:#A84300;font-weight:700;font-size:.875rem;margin:0}
+.grade{display:grid;gap:16px;margin-top:16px}
+@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.toda{grid-column:1/-1}}
+label.l{display:block;font-weight:600;font-size:.9375rem}
+input:not([type=radio]):not([type=checkbox]),select{width:100%;margin-top:6px;padding:12px;border:1px solid #8C857A;border-radius:8px;font:inherit;background:#fff;color:inherit}
+h2:focus{outline:0!important}
+:focus-visible{outline:3px solid #FF6B00;outline-offset:2px}
+.op{display:flex;gap:10px;align-items:flex-start;border:1px solid #B9B1A4;border-radius:8px;padding:12px;cursor:pointer}
+.op:has(:checked){border-color:#E05A00;background:#FFF4EC;box-shadow:inset 0 0 0 1px #E05A00}
+.op input{margin:5px 0 0;accent-color:#E05A00;flex:none}.op b,.op small{display:block}small{color:#55514A;font-size:.875rem}
+fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}legend{padding:0;font-weight:600;font-size:.9375rem}
+.erro{color:#B3261E;font-size:.875rem;margin:4px 0 0;font-weight:500}
+[aria-invalid=true]{border-color:#B3261E!important}
+.botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.b{display:inline-block;border:1px solid #14161A;background:#fff;color:#14161A;border-radius:8px;padding:13px 22px;font:700 1rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.b.p{background:#FF6B00;border-color:#FF6B00;color:#0B0C0E}.b:disabled{opacity:.5;cursor:not-allowed}
+.aviso{background:#FFF1C9;border:1px solid #D9A400;border-radius:8px;padding:12px 16px;margin-bottom:20px}
+dl{margin:12px 0 0}dl div{display:grid;gap:2px;padding:10px 0;border-top:1px solid #E8E2D8}dt{font-weight:600}dd{margin:0}
+@media(min-width:640px){dl div{grid-template-columns:190px 1fr;gap:16px}}
+#papel{overflow-wrap:anywhere}#papel h3{margin:22px 0 4px}#papel .fim{border-top:1px solid #B9B1A4;margin-top:24px;padding-top:12px;font-size:.875rem}
+.rolagem{max-height:460px;overflow:auto;border:1px solid #B9B1A4;border-radius:8px;padding:16px 20px;margin-top:16px}
+[hidden]{display:none!important}
+@media print{body{background:#fff;font-size:11pt}header,.nao-imprime{display:none!important}main{padding:0;max-width:none}.cartao{border:0;padding:0;margin:0}.rolagem{max-height:none;overflow:visible;border:0;padding:0}#papel h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div><a class="marca" href="index.html"><img src="img/logo.svg" width="24" height="31" alt=""><span>SITE <b>EXPRESS 7</b></span></a><span>Fechamento e contrato</span></div></header>
+<main>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <div id="topo" class="nao-imprime"><h1>Feche o seu plano</h1><p>Preencha seus dados, leia o contrato e aceite pelo WhatsApp. O pagamento vem depois.</p></div>
+
+  <form id="f" novalidate>
+    <section class="cartao" data-e="1">
+      <p class="etapa">Etapa 1 de 3</p><h2>Plano, domínio e pagamento</h2>
+      <fieldset><legend>Plano</legend><div class="grade g2" id="planos"></div></fieldset>
+      <fieldset><legend>Domínio (o endereço do site)</legend><div class="grade g2">
+        <label class="op"><input type="radio" name="dominioTipo" value="novo" checked><span><b>Quero registrar um novo</b><small>Fica no seu CPF ou CNPJ</small></span></label>
+        <label class="op"><input type="radio" name="dominioTipo" value="tenho"><span><b>Já tenho domínio</b><small id="nota-tenho">Usamos o seu, e o preço não muda</small></span></label></div></fieldset>
+      <div class="grade g2">
+        <label class="l"><span id="rot-dom">Domínio desejado</span><input name="dominio" autocapitalize="none" spellcheck="false" placeholder="suaempresa.com.br"></label>
+        <label class="l" id="c-dom2">Segunda opção (se o primeiro não estiver livre)<input name="dominio2" autocapitalize="none" spellcheck="false" placeholder="suaempresasp.com.br"></label></div>
+      <fieldset><legend>Hospedagem (onde o site fica guardado)</legend><div class="grade">
+        <label class="op"><input type="radio" name="hospedagem" value="gerenciada"><span><b>Quero conhecer a da Site Express 7</b><small>Opcional, com manutenção: de R$ 97,00 a R$ 147,00 por mês, combinada à parte</small></span></label>
+        <label class="op"><input type="radio" name="hospedagem" value="propria"><span><b>Já tenho hospedagem</b></span></label>
+        <label class="op"><input type="radio" name="hospedagem" value="decidir"><span><b>Ainda vou decidir</b></span></label></div></fieldset>
+      <p id="nota-dom" aria-live="polite"></p>
+      <fieldset><legend>Pagamento</legend><div class="grade g2" id="pagamentos"></div></fieldset>
+      <div class="botoes"><button type="button" class="b p" data-ir="2">Continuar</button></div>
+    </section>
+
+    <section class="cartao" data-e="2" hidden>
+      <p class="etapa">Etapa 2 de 3</p><h2>Seus dados</h2>
+      <fieldset><legend>O contrato e o domínio ficam em nome de</legend><div class="grade g2">
+        <label class="op"><input type="radio" name="tipo" value="pj" checked><span><b>Empresa (CNPJ)</b></span></label>
+        <label class="op"><input type="radio" name="tipo" value="pf"><span><b>Pessoa física (CPF)</b></span></label></div></fieldset>
+      <div class="grade g2">
+        <label class="l"><span id="rot-nome">Razão social</span><input name="nome" autocomplete="organization"></label>
+        <label class="l"><span id="rot-doc">CNPJ</span><input name="doc"></label>
+        <label class="l pj">Nome completo de quem assina<input name="resp" autocomplete="name"></label>
+        <label class="l pj">CPF de quem assina<input name="respCpf" inputmode="numeric"></label>
+        <label class="l toda">Endereço completo<input name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro, cidade - UF, CEP"></label>
+        <label class="l">E-mail<input name="email" type="email" autocomplete="email"></label>
+        <label class="l">WhatsApp com DDD<input name="whats" type="tel" autocomplete="tel-national" placeholder="(11) 91234-5678"></label></div>
+      <p><small>Usamos estes dados só para o contrato, o domínio, a cobrança e o atendimento.</small></p>
+      <div class="botoes"><button type="button" class="b" data-ir="1">Voltar</button><button type="button" class="b p" data-ir="3">Ver o contrato</button></div>
+    </section>
+
+    <section class="cartao" data-e="3" hidden>
+      <p class="etapa">Etapa 3 de 3</p><h2>Confira e aceite</h2>
+      <dl id="resumo"></dl>
+      <div class="rolagem" id="previa" tabindex="0" role="region" aria-label="Texto completo do contrato"></div>
+      <div class="grade">
+        <label class="op"><input type="checkbox" name="li"><span>Li o resumo e o contrato e concordo com eles.</span></label>
+        <label class="op"><input type="checkbox" name="poderes"><span id="rot-poderes"></span></label>
+        <label class="op"><input type="checkbox" name="portfolio"><span>Autorizo mostrar o meu site no portfólio da Site Express 7. <small>Opcional. Você pode mudar de ideia depois.</small></span></label>
+        <label class="l">Digite seu nome completo para assinar<input name="assin" autocomplete="off"></label></div>
+      <p id="trava" class="erro" hidden></p>
+      <div class="botoes"><button type="button" class="b" data-ir="2">Voltar</button><button type="submit" class="b p">Aceitar o contrato</button></div>
+    </section>
+  </form>
+
+  <section id="final" hidden>
+    <div class="cartao nao-imprime" id="passos-finais">
+      <h2>Falta enviar pelo WhatsApp</h2>
+      <p>O aceite só se completa quando você envia a mensagem do seu próprio WhatsApp. Ela já vai pronta, com o link do contrato.</p>
+      <div class="botoes"><a class="b p" id="enviar" target="_blank" rel="noopener">Enviar contrato no WhatsApp</a></div>
+      <p id="depois">Depois do envio, confirmamos o recebimento e mandamos o link de pagamento. Enquanto isso, preencha o <a id="briefing" href="briefing.html">briefing do seu site</a>. O prazo só começa com o pagamento e o briefing.</p>
+    </div>
+    <div class="cartao nao-imprime" id="conferencia" hidden></div>
+    <div class="botoes nao-imprime"><button type="button" class="b" id="imprimir">Salvar em PDF ou imprimir</button></div>
+    <article class="cartao" id="papel"></article>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="contrato-modelo.js"></script>
+<script>
+(function(){
+'use strict';
+var C=window.CONTRATO,S=window.SITE_EXPRESS||{},f=document.getElementById('f'),$=function(i){return document.getElementById(i)};
+var TESTE=/[?&]teste=1/.test(location.search);
+var RAZAO=String(S.razaoSocial||'').trim();
+var EMPRESA={razao:RAZAO||'[RAZÃO SOCIAL A CONFIRMAR]',cnpj:'55.933.590/0001-05',endereco:'Rua São Bento, 545, Loja 09, Centro, São Paulo - SP, CEP 01011-904',whats:'(11) 91270-0674',dominio:40};
+var ZAP=String(S.whatsapp||'5511912700674').replace(/\D/g,'');
+
+function el(t,txt,cls){var x=document.createElement(t);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;return x}
+function aviso(t){$('aviso').textContent=t;$('aviso').hidden=false}
+function papel(alvo,k,cod){alvo.textContent='';alvo.append(el('h2',k.titulo),el('p','Contrato nº '+k.numero));
+  k.clausulas.forEach(function(c){alvo.append(el('h3',c.n+'. '+c.titulo));c.itens.forEach(function(t,i){alvo.append(el('p',c.n+'.'+(i+1)+'. '+t))})});
+  if(k.aceite){var b=el('div',null,'fim');b.append(el('p',k.aceite),el('p','Código de conferência (SHA-256): '+cod));alvo.append(b)}}
+async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function cod64(o){var s='';new TextEncoder().encode(JSON.stringify(o)).forEach(function(b){s+=String.fromCharCode(b)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec64(t){return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),function(c){return c.charCodeAt(0)})))}
+
+$('imprimir').onclick=function(){window.print()};
+
+// link de um contrato já aceito: só mostra e confere
+if(location.hash.indexOf('#c=')===0){
+  $('topo').hidden=f.hidden=$('passos-finais').hidden=true;
+  (async function(){try{
+    var r=dec64(location.hash.slice(3)),k=C.montar(r.d,r.e),h=await sha(C.texto(k)),ok=h===r.h,box=$('conferencia');
+    papel($('papel'),k,h);box.hidden=false;
+    box.append(el('h2',ok?'O texto confere com o código do link':'ATENÇÃO: o texto não confere com o código do link'),
+      el('p','Compare o código no fim do contrato com o da mensagem enviada pelo WhatsApp do cliente. Eles precisam ser iguais.'));
+    $('final').hidden=false}catch(x){aviso('Não foi possível abrir este contrato. Confira se o link foi copiado inteiro.')}})();
+  window.addEventListener('hashchange',function(){location.reload()});
+  return;
+}
+window.addEventListener('hashchange',function(){if(location.hash.indexOf('#c=')===0)location.reload()});
+
+if(TESTE)aviso('Modo de teste: nada aqui tem validade.');
+else if(!RAZAO)aviso('Rascunho: o aceite será liberado quando os dados da empresa estiverem completos.');
+
+function opcao(nome,valor,t,s,marcado){var l=el('label',null,'op'),i=el('input');i.type='radio';i.name=nome;i.value=valor;i.checked=marcado;var x=el('span');x.append(el('b',t),el('small',s));l.append(i,x);return l}
+var pedido=(location.search.match(/[?&]plano=(\w+)/)||[])[1];if(!Object.prototype.hasOwnProperty.call(C.PLANOS,pedido))pedido='institucional';
+Object.keys(C.PLANOS).forEach(function(k){var p=C.PLANOS[k];$('planos').append(opcao('plano',k,p.nome+': '+C.reais(p.preco),p.itens[0].replace(/^site de /,'').replace(/^./,function(c){return c.toUpperCase()})+'. Prazo: '+p.prazo+(C.SOMAR?'.':'. Domínio incluso.'),k===pedido))});
+function v(n){var x=f.elements[n];return (x.value||'').trim().replace(/\s+/g,' ')}
+function nota(){var n=$('nota-dom');n.textContent='';if(C.SOMAR)$('nota-tenho').textContent='Usamos o seu, sem os R$ 40,00 do registro';var p=C.PLANOS[v('plano')],k=C.domSomado(v('dominioTipo'));
+  if(!C.SOMAR)n.append(el('strong','Domínio incluso.'),' O registro no Registro.br custa R$ 40,00 por ano, e o primeiro ano já está dentro do preço. Você não paga à parte. A renovação, a partir do segundo ano, é sua.');
+  else if(k)n.append(el('strong','Total: '+C.reais(p.preco+k)+'.'),' São '+C.reais(p.preco)+' do site mais '+C.reais(k)+' do registro do domínio no Registro.br, pelo primeiro ano. A renovação, a partir do segundo ano, é sua.');
+  else n.append(el('strong','Total: '+C.reais(p.preco)+'.'),' Você já tem domínio, então não há registro a pagar.')}
+function pags(){var n=+(f.elements.parcelas?v('parcelas'):1)||1,p=C.PLANOS[v('plano')].preco+C.domSomado(v('dominioTipo'));nota();$('pagamentos').textContent='';
+  [1,6,12,18].forEach(function(q){var g=C.pagamento(p,q);$('pagamentos').append(opcao('parcelas',q,q===1?C.reais(p)+' à vista':q+'x de '+C.reais(g.parcela),q===1?'No Pix':'No cartão. Total: '+C.reais(g.total)+', juros de 1,6% ao mês',q===n))})}
+pags();
+function tela(){var pj=v('tipo')==='pj';document.querySelectorAll('.pj').forEach(function(x){x.hidden=!pj});$('rot-nome').textContent=pj?'Razão social':'Nome completo';$('rot-doc').textContent=pj?'CNPJ':'CPF';
+  f.elements.nome.autocomplete=pj?'organization':'name';
+  $('rot-poderes').textContent=pj?'Tenho 18 anos ou mais e poderes para representar a empresa.':'Tenho 18 anos ou mais.';
+  var novo=v('dominioTipo')==='novo';$('c-dom2').hidden=!novo;$('rot-dom').textContent=novo?'Domínio desejado':'Seu domínio atual'}
+// aproveita e devolve as respostas do briefing (mesmo rascunho salvo no aparelho por briefing.html)
+var RASC='siteexpress_briefing_rascunho';
+function lerRasc(){try{return JSON.parse(localStorage.getItem(RASC)||'null')||{}}catch(x){return {}}}
+(function(){var r=lerRasc(),put=function(n,x){if(x)f.elements[n].value=String(x).trim().replace(/,?\s*\n\s*/g,', ')},doc=r['CPF ou CNPJ']||'';
+  if(!/[?&]plano=/.test(location.search))Object.keys(C.PLANOS).forEach(function(k){if((r.Plano||'').indexOf(C.PLANOS[k].nome)===0){f.elements.plano.value=k;pags()}});
+  if(doc)f.elements.tipo.value=C.cpfOk(doc)?'pf':'pj';
+  if(r['Domínio registrado'])f.elements.dominioTipo.value=r['Domínio registrado']==='Sim'?'tenho':'novo';pags();
+  var n=/^(6|12|18)x/.exec(r['Forma de pagamento']||'');if(n)f.elements.parcelas.value=n[1];
+  if(r.Hospedagem)f.elements.hospedagem.value=/^Já/.test(r.Hospedagem)?'propria':/^Ainda/.test(r.Hospedagem)?'decidir':'gerenciada';
+  put('respCpf',r['CPF do responsável']);
+  put('nome',r['Titular do contrato e do domínio']);put('doc',doc);put('resp',r['Responsável']);put('endereco',r['Endereço do contratante']);
+  put('email',r['E-mail principal']);put('whats',r['WhatsApp do responsável']);put('dominio',r['Domínio']);put('dominio2',r['Segunda opção de domínio'])})();
+function gravaRasc(d){var r=lerRasc(),p=C.PLANOS[d.plano];r.Plano=p.nome+' ('+C.reais(p.preco)+')';r['Responsável']=d.resp||d.nome;if(d.respCpf)r['CPF do responsável']=d.respCpf;r['Forma de pagamento']=d.parcelas===1?'À vista no Pix':d.parcelas+'x no cartão';r['WhatsApp do responsável']=d.whats;r['E-mail principal']=d.email;
+  r['Titular do contrato e do domínio']=d.nome;r['CPF ou CNPJ']=d.doc;r['Endereço do contratante']=d.endereco;r['Domínio']=d.dominio;r['Segunda opção de domínio']=d.dominio2;
+  r['Domínio registrado']=d.dominioTipo==='tenho'?'Sim':'Não, quero o registro incluso no plano';
+  r.Hospedagem={propria:'Já possuo hospedagem',gerenciada:'Quero a hospedagem gerenciada da Site Express 7',decidir:'Ainda vou decidir'}[d.hospedagem];
+  try{localStorage.setItem(RASC,JSON.stringify(r))}catch(x){}}
+tela();
+var num='',atual=1;
+f.addEventListener('change',function(x){if(x.target.name==='plano'||x.target.name==='dominioTipo')pags();tela();if(x.target.name==='portfolio'&&atual===3)previa()});
+f.addEventListener('input',function(x){limpa(x.target)});
+
+function limpa(i){var c=i.closest('fieldset')||i.closest('label'),e=c&&c.parentNode.querySelector('[data-de="'+i.name+'"]');if(e)e.remove();i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}
+function erro(n,msg){var i=f.elements[n],a=i.length&&!i.tagName?i[0]:i;limpa(a);var p=el('p',msg,'erro');p.dataset.de=n;p.id='e-'+n;
+  var alvo=a.type==='radio'?a.closest('fieldset'):a.closest('label');if(a.type==='radio'||a.type==='checkbox')alvo.after(p);else alvo.append(p);
+  a.setAttribute('aria-invalid','true');a.setAttribute('aria-describedby',p.id);return a}
+var dom=function(x){return /^([a-z0-9à-ú](?:[a-z0-9à-ú-]*[a-z0-9à-ú])?\.)+[a-z]{2,}$/i.test(x)},tel=function(x){return /^\d{10,11}$/.test(x.replace(/\D/g,''))},nomeOk=function(x){return x.split(' ').length>1};
+function norma(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function dominioLimpo(x){return x.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'')}
+function valida(e){var r=[],pj=v('tipo')==='pj',q=function(ok,n,m){if(!ok)r.push(erro(n,m));else limpa(f.elements[n].length&&!f.elements[n].tagName?f.elements[n][0]:f.elements[n])};
+  if(e===1){var novo=v('dominioTipo')==='novo',d=dominioLimpo(v('dominio')),d2=dominioLimpo(v('dominio2'));
+    q(dom(d)&&(!novo||/\.br$/.test(d)),'dominio',novo?'Informe um domínio terminado em .br, como suaempresa.com.br.':'Informe o domínio, como suaempresa.com.br.');
+    if(novo)q(!d2||(dom(d2)&&/\.br$/.test(d2)),'dominio2','A segunda opção também precisa terminar em .br.');
+    q(v('hospedagem'),'hospedagem','Escolha uma opção de hospedagem.')}
+  if(e===2){q(pj?v('nome').length>2:nomeOk(v('nome')),'nome',pj?'Informe a razão social.':'Informe o nome completo.');
+    q(pj?C.cnpjOk(v('doc')):C.cpfOk(v('doc')),'doc',pj?'Este CNPJ não é válido. Confira os números.':'Este CPF não é válido. Confira os números.');
+    if(pj){q(nomeOk(v('resp')),'resp','Informe o nome completo.');q(C.cpfOk(v('respCpf')),'respCpf','Este CPF não é válido. Confira os números.')}
+    q(v('endereco').length>14&&/\d/.test(v('endereco')),'endereco','Informe rua, número, bairro, cidade, UF e CEP.');
+    q(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')),'email','Informe um e-mail válido.');q(tel(v('whats')),'whats','Informe o WhatsApp com DDD.')}
+  if(e===3){var quem=pj?v('resp'):v('nome');q(f.elements.li.checked,'li','Marque para continuar.');q(f.elements.poderes.checked,'poderes','Marque para continuar.');
+    q(norma(v('assin'))===norma(quem),'assin','Digite o nome igual ao informado: '+quem+'.')}
+  if(r[0])r[0].focus();return !r.length}
+function fmtDoc(x,pj){var s=x.toUpperCase().replace(/[^0-9A-Z]/g,'');return pj?s.replace(/^(.{2})(.{3})(.{3})(.{4})(.{2})$/,'$1.$2.$3/$4-$5'):s.replace(/^(.{3})(.{3})(.{3})(.{2})$/,'$1.$2.$3-$4')}
+function dados(){var pj=v('tipo')==='pj',novo=v('dominioTipo')==='novo',d={v:C.ATUAL,num:num,somar:C.SOMAR?1:0,dom:C.domSomado(v('dominioTipo')),plano:v('plano'),parcelas:+v('parcelas'),dominioTipo:v('dominioTipo'),dominio:dominioLimpo(v('dominio')),dominio2:novo?dominioLimpo(v('dominio2')):'',hospedagem:v('hospedagem'),
+  tipo:v('tipo'),nome:v('nome'),doc:fmtDoc(v('doc'),pj),endereco:v('endereco').replace(/\.$/,''),email:v('email'),whats:v('whats').replace(/\D/g,'').replace(/^(\d{2})(\d+)(\d{4})$/,'($1) $2-$3'),portfolio:f.elements.portfolio.checked};
+  if(pj){d.resp=v('resp');d.respCpf=fmtDoc(v('respCpf'),false)}return d}
+function previa(){var d=dados(),p=C.PLANOS[d.plano];papel($('previa'),C.montar(d,EMPRESA));$('resumo').textContent='';
+  [['Plano',p.nome+': '+p.itens.join('; ')+'.'],['Pagamento',(d.dom?C.reais(p.preco)+' do site + '+C.reais(d.dom)+' do domínio = '+C.reais(C.total(d))+'. ':'')+'Você escolheu '+C.textoPagamento(d)+'.'],
+   ['Domínio',d.dominio+(d.dom?'. O registro do primeiro ano ('+C.reais(d.dom)+') já está somado no total. A renovação é paga por você.':d.dominioTipo==='novo'?'. O registro (R$ 40,00) está incluso no preço pelo primeiro ano. A renovação é paga por você.':'. Você já tem, e o preço não muda.')],
+   ['Prazo',p.prazo+', a partir do dia útil seguinte ao pagamento e ao envio do briefing. Para enquanto esperamos algo de você.'],
+   ['Ajustes',p.rodadas===1?'Uma rodada antes da publicação. Sem resposta ao link de teste, há um lembrete e depois a aprovação automática (cláusula 8).':p.rodadas+' rodadas antes da publicação. Sem resposta ao link de teste, há um lembrete e depois a aprovação automática (cláusula 8).'],
+   ['Não está incluso','Hospedagem, manutenção mensal, e-mail, logomarca, anúncios e loja virtual.'],
+   ['Sem garantia de','Posição no Google, visitas ou vendas.'],
+   ['Desistência','Consumidor pode desistir em até 7 dias depois do aceite, com devolução total, pelo WhatsApp '+EMPRESA.whats+'. Depois disso, a devolução é proporcional ao que falta fazer (cláusula 10).']
+  ].forEach(function(x){var g=el('div');g.append(el('dt',x[0]),el('dd',x[1]));$('resumo').append(g)})}
+function mostra(n){atual=n;document.querySelectorAll('[data-e]').forEach(function(s){s.hidden=+s.dataset.e!==n});
+  if(n===3){if(!num){var a=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(7,'0').slice(-5);num='SE7-'+new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}).replace(/-/g,'')+'-'+a}previa()}
+  var h=document.querySelector('[data-e="'+n+'"] h2');h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'center'})}
+document.querySelectorAll('[data-ir]').forEach(function(b){b.onclick=function(){var n=+b.dataset.ir;if(n<atual||valida(atual))mostra(n)}});
+
+// veio do briefing: tudo já preenchido, vai direto para a conferência; se faltar algo, para na etapa que falta
+if(/[?&]de=briefing/.test(location.search)){
+  $('topo').querySelector('h1').textContent='Confira o seu contrato';
+  $('topo').querySelector('p').textContent='Ele já está preenchido com os dados do seu briefing. Leia, confira e aceite pelo WhatsApp. O pagamento vem depois.';
+  $('depois').textContent='Depois do envio, confirmamos o recebimento e mandamos o link de pagamento. O prazo começa no dia útil seguinte à confirmação do pagamento.';
+  if(!lerRasc()['Forma de pagamento']||!valida(1))mostra(1);else if(!valida(2))mostra(2);else mostra(3);
+}
+
+f.addEventListener('submit',async function(x){x.preventDefault();if(atual<3){if(valida(atual))mostra(atual+1);return}
+  if(!valida(3))return;
+  if(!RAZAO&&!TESTE){$('trava').textContent='O aceite ainda não está liberado. Fale com a gente pelo WhatsApp '+EMPRESA.whats+'.';$('trava').hidden=false;return}
+  var d=dados();d.assin=v('assin');d.aceite=new Date().toISOString();if(TESTE)d.teste=1;
+  var k=C.montar(d,EMPRESA),h=await sha(C.texto(k)),link=location.origin+location.pathname+(TESTE?'?teste=1':'')+'#c='+cod64({d:d,e:EMPRESA,h:h});
+  var msg=(TESTE?'[TESTE, SEM VALIDADE]\n':'')+'Olá! Li e aceito o contrato nº '+d.num+' da Site Express 7.\n\nPlano: '+C.PLANOS[d.plano].nome+'\nPagamento: '+C.textoPagamento(d)+'\nNome: '+d.assin+(d.tipo==='pj'?'\nEmpresa: '+d.nome:'')+'\n'+(d.tipo==='pj'?'CNPJ: ':'CPF: ')+d.doc+'\nDomínio: '+d.dominio+'\nCódigo: '+h+'\n\nContrato completo: '+link;
+  $('enviar').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg);if($('briefing'))$('briefing').href='briefing.html?plano='+d.plano;
+  gravaRasc(d);papel($('papel'),k,h);f.hidden=$('topo').hidden=true;$('final').hidden=false;document.title='Contrato '+d.num+' | Site Express 7';
+  var t=$('passos-finais').querySelector('h2');t.tabIndex=-1;scrollTo(0,0);t.focus()});
+})();
+</script>
+</body>
+</html>
