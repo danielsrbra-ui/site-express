@@ -219,7 +219,7 @@ $('#depoimentos').hidden=false;$$('nav').forEach(function(n){var p=n.querySelect
 var zap=String((window.SITE_EXPRESS||{}).whatsapp||'').replace(/\D/g,'');
 function abreZap(msg,plano){if(!zap){$('#a-brief').href='briefing.html'+(plano?'?plano='+plano:'');$('#aviso').showModal();return}window.open('https://wa.me/'+zap+'?text='+encodeURIComponent(msg),'_blank','noopener')}
 $$('[data-zap]').forEach(function(b){b.onclick=function(){abreZap('Olá! Vi o site da Site Express 7 e quero meu site no ar em 7 dias.')}});
-var md=$('#modal'),pk,pn,pp;$$('[data-abrir]').forEach(function(b){b.onclick=function(){var c=b.closest('[data-plano]');pk=c.dataset.plano;pn=c.querySelector('h3').textContent;pp=texto(+c.dataset.valor);$('#m-tit').textContent=pn;$('#m-preco').textContent=pp;$('#m-erro').hidden=true;md.showModal();$('#m-nome').focus()}});
+var md=$('#modal'),pk,pn,pp;$$('[data-abrir]').forEach(function(b){b.onclick=function(){var c=b.closest('[data-plano]'),cf=window.SITE_EXPRESS||{};pk=c.dataset.plano;if(cf.contrato===true&&String(cf.razaoSocial||'').trim()){location.href='contrato.html?plano='+pk;return}pn=c.querySelector('h3').textContent;pp=texto(+c.dataset.valor);$('#m-tit').textContent=pn;$('#m-preco').textContent=pp;$('#m-erro').hidden=true;md.showModal();$('#m-nome').focus()}});
 $('#m-form').onsubmit=function(e){e.preventDefault();var a=$('#m-nome').value.trim(),m=$('#m-emp').value.trim();if(!a){$('#m-erro').hidden=false;$('#m-nome').focus();return}md.close();abreZap('Olá! Meu nome é '+a+(m?', da empresa '+m:'')+'. Quero o plano '+pn+' ('+pp+'), com o domínio .com.br de 1 ano incluso.',pk)};
 $$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-fechar]'))d.close()})});
 })();

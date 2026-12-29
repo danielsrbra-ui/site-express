@@ -4,6 +4,10 @@ window.SITE_EXPRESS = {
   email: '',      // e-mail que recebe os briefings. Ex.: 'contato@suaagencia.com.br'
   instagram: '',  // só o nome do perfil, sem @. Ex.: 'siteexpress'
 
+  // CONTRATO: os botões dos planos só abrem o contrato com a razão social preenchida e contrato: true
+  razaoSocial: '',
+  contrato: false,
+
   // DEPOIMENTOS: cole o link de cada post ou reel do Instagram (o perfil precisa ser público).
   // A seção aparece sozinha no site assim que houver o primeiro link. Exemplo:
   //   'https://www.instagram.com/p/ABC123/',
