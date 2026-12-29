@@ -266,21 +266,21 @@
 
           <!-- ================= ETAPA 5 ================= -->
           <section class="etapa" data-etapa="5" data-titulo="Referências">
-            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Concorrentes e referências</h2>
-            <p class="text-cinza text-sm mb-7">Sites que servem de comparação. Isso ajuda a deixar o seu um passo à frente.</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Sites parecidos com o que você quer</h2>
+            <p class="text-cinza text-sm mb-7">Mostre pelo menos um concorrente com um site do jeito que você gostaria de ter. Assim entendemos melhor o seu negócio.</p>
             <div class="space-y-5">
+            <div class="campo-wrap"><label class="rotulo" for="conc1">Site de um concorrente que você gostaria de ter parecido <span class="obr">*</span></label>
+                <input class="campo url" id="conc1" name="Concorrente 1" type="url" required placeholder="https://www.concorrente.com.br"><p class="erro-msg">Cole o link de pelo menos um site (ex.: www.concorrente.com.br).</p><p class="ajuda">Pode ser de qualquer cidade.</p></div>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div class="campo-wrap"><label class="rotulo" for="conc2">Segundo site <span class="opc">(opcional)</span></label><input class="campo url" id="conc2" name="Concorrente 2" type="url" placeholder="https://"><p class="erro-msg">Link inválido.</p></div>
+                <div class="campo-wrap"><label class="rotulo" for="conc3">Terceiro site <span class="opc">(opcional)</span></label><input class="campo url" id="conc3" name="Concorrente 3" type="url" placeholder="https://"><p class="erro-msg">Link inválido.</p></div>
+              </div>
+              <div class="campo-wrap"><label class="rotulo" for="gosta">O que você gosta neles e o que faria diferente? <span class="opc">(opcional)</span></label>
+                <textarea class="campo" id="gosta" name="Opinião sobre concorrentes" placeholder="Ex.: gosto das fotos grandes do primeiro, não gosto do excesso de texto do segundo..."></textarea></div>
               <div class="campo-wrap "><label class="rotulo" for="site-atual">Endereço do seu site atual <span class="opc">(opcional)</span></label>
               <input class="campo" id="site-atual" name="Site atual" type="url" placeholder="https://www.suaempresa.com.br"></div>
             <div class="campo-wrap "><label class="rotulo" for="referencias">Sites que você acha bonitos, de qualquer ramo <span class="opc">(opcional)</span></label>
               <textarea class="campo" id="referencias" name="Sites de referência" style="min-height:90px" placeholder="Um por linha"></textarea></div>
-            <div class="campo-wrap"><label class="rotulo" for="conc1">Site do concorrente 1 <span class="obr">*</span></label>
-                <input class="campo url" id="conc1" name="Concorrente 1" type="url" required placeholder="https://www.concorrente.com.br"><p class="erro-msg">Cole um link válido (ex.: https://www.site.com.br).</p></div>
-              <div class="grid sm:grid-cols-2 gap-5">
-                <div class="campo-wrap"><label class="rotulo" for="conc2">Concorrente 2 <span class="opc">(opcional)</span></label><input class="campo url" id="conc2" name="Concorrente 2" type="url" placeholder="https://"><p class="erro-msg">Link inválido.</p></div>
-                <div class="campo-wrap"><label class="rotulo" for="conc3">Concorrente 3 <span class="opc">(opcional)</span></label><input class="campo url" id="conc3" name="Concorrente 3" type="url" placeholder="https://"><p class="erro-msg">Link inválido.</p></div>
-              </div>
-              <div class="campo-wrap"><label class="rotulo" for="gosta">O que você gosta ou não gosta nesses sites? <span class="opc">(opcional)</span></label>
-                <textarea class="campo" id="gosta" name="Opinião sobre concorrentes" placeholder="Ex.: gosto das fotos grandes do concorrente 1, não gosto do excesso de texto do 2..."></textarea></div>
             </div>
           </section>
 
@@ -583,7 +583,7 @@
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function montarResumo() {
       var p = form.querySelector('input[name="Plano"]:checked');
-      var itens = [['Empresa', form.Empresa.value], ['Plano escolhido', p ? p.value : '—'], ['Concorrente 1', form['Concorrente 1'].value]];
+      var itens = [['Empresa', form.Empresa.value], ['Plano escolhido', p ? p.value : '—'], ['Site parecido com o que você quer', form['Concorrente 1'].value]];
       document.getElementById('resumo').innerHTML = itens.map(function (i) {
         return '<div class="rounded-2xl bg-carvao border border-linha p-4 min-w-0"><div class="text-[11px] font-bold uppercase tracking-wider text-cinza">' + i[0] +
           '</div><div class="mt-1.5 font-semibold break-words">' + esc(i[1] || '—') + '</div></div>';
