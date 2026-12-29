@@ -5,7 +5,7 @@ window.SITE_EXPRESS = {
   instagram: '',  // só o nome do perfil, sem @. Ex.: 'siteexpress'
 
   // CONTRATO: os botões dos planos só abrem o contrato com a razão social preenchida e contrato: true
-  razaoSocial: '',
+  razaoSocial: 'PW2.COM COMERCIO VIRTUAL LTDA',
   contrato: false,
 
   // DEPOIMENTOS: cole o link de cada post ou reel do Instagram (o perfil precisa ser público).
