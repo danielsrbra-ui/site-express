@@ -1,6 +1,6 @@
 /* SITE EXPRESS: preencha entre as aspas e rode PUBLICAR.bat */
 window.SITE_EXPRESS = {
-  whatsapp: '',   // só números, com 55 + DDD. Ex.: '5511912345678'
+  whatsapp: '5511912700674',   // só números, com 55 + DDD. Ex.: '5511912345678'
   email: '',      // e-mail que recebe os briefings. Ex.: 'contato@suaagencia.com.br'
   instagram: '',  // só o nome do perfil, sem @. Ex.: 'siteexpress'
 
