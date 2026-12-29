@@ -26,6 +26,7 @@
     .opcao { position: relative; display: block; cursor: pointer; }
     .opcao input { position: absolute; opacity: 0; pointer-events: none; }
     .opcao .caixa { display: block; height: 100%; border: 1px solid #2A2E38; background: #0B0C0E; border-radius: 14px; padding: 16px; transition: border-color .2s, background .2s, transform .2s; }
+    .opcao .caixa.flex { display: flex; }
     .opcao:hover .caixa { border-color: rgba(255,107,0,.5); }
     .opcao input:checked + .caixa { border-color: #FF6B00; background: rgba(255,107,0,.08); box-shadow: 0 0 0 1px #FF6B00 inset; }
     .opcao input:focus-visible + .caixa { box-shadow: 0 0 0 3px rgba(255,107,0,.35); }
@@ -81,6 +82,18 @@
         <a href="index.html" class="inline-flex mt-10 items-center gap-2 px-7 py-4 rounded-xl bg-brand text-obs hover:bg-brand-light font-semibold transition-colors">Voltar ao site</a>
       </section>
 
+      <!-- ENVIO PELO WHATSAPP (enquanto não há e-mail em config.js) -->
+      <section id="tela-zap" class="hidden max-w-2xl mx-auto text-center py-16">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Falta só enviar no WhatsApp</h1>
+        <p id="zap-txt" class="mt-4 text-cinza text-lg leading-relaxed"></p>
+        <div id="zap-partes" class="mt-8 grid gap-3 max-w-sm mx-auto"></div>
+        <p class="mt-6 text-cinza">Depois, mande a logomarca e as fotos nessa mesma conversa.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <button type="button" id="zap-copiar" class="px-5 py-3 rounded-xl border border-linha font-semibold hover:border-brand">Copiar respostas</button>
+          <button type="button" id="zap-voltar" class="px-5 py-3 rounded-xl border border-linha font-semibold hover:border-brand">Corrigir respostas</button>
+        </div>
+      </section>
+
       <div id="area-form">
         <!-- Título -->
         <div class="text-center max-w-2xl mx-auto mb-10">
@@ -106,7 +119,7 @@
           <!-- ================= ETAPA 1 ================= -->
           <section class="etapa ativa" data-etapa="1" data-titulo="Identificação">
             <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Identificação e plano</h2>
-            <p class="text-cinza text-sm mb-7">Quem é o responsável pelo projeto e qual plano foi contratado.</p>
+            <p class="text-cinza text-sm mb-7">Quem é o responsável pelo projeto e qual plano foi contratado. O domínio .com.br por 1 ano já está incluso em todos os planos.</p>
             <div class="grid sm:grid-cols-2 gap-5">
               <div class="campo-wrap"><label class="rotulo" for="nome">Nome completo do responsável <span class="obr">*</span></label>
                 <input class="campo" id="nome" name="Responsável" required autocomplete="name" placeholder="Ex.: Ana Paula Souza"><p class="erro-msg">Preencha o nome do responsável.</p></div>
@@ -202,7 +215,11 @@
             <div class="space-y-5">
               <div class="campo-wrap"><label class="rotulo" for="servicos">Serviços ou soluções para destacar <span class="obr">*</span></label>
                 <textarea class="campo" id="servicos" name="Serviços" required placeholder="Um por linha. Ex.:&#10;Lentes de contato dental&#10;Clareamento&#10;Implantes"></textarea><p class="erro-msg">Liste os serviços.</p></div>
-              <div class="campo-wrap" data-grupo="Objetivo do botão">
+              <div class="campo-wrap "><label class="rotulo" for="paginas">Páginas que você quer no site <span class="obr">*</span></label>
+              <textarea class="campo" id="paginas" name="Páginas do site" required  placeholder="Uma por linha. Ex.:&#10;Início&#10;Sobre a empresa&#10;Serviços&#10;Contato"></textarea><p class="ajuda">No Essencial Express é uma página só: escreva as seções que ela deve ter.</p><p class="erro-msg">Liste as páginas.</p></div>
+            <div class="campo-wrap "><label class="rotulo" for="precos">Preços, promoções ou condições que devem aparecer <span class="opc">(opcional)</span></label>
+              <textarea class="campo" id="precos" name="Preços e condições"  placeholder="Ex.: avaliação gratuita, parcelamos em até 6x. Deixe em branco se não quiser mostrar preços."></textarea></div>
+            <div class="campo-wrap" data-grupo="Objetivo do botão">
                 <span class="rotulo">Objetivo principal do botão do site <span class="obr">*</span></span>
                 <div class="grupo-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
                   <label class="opcao"><input type="radio" name="Objetivo do botão" value="Chamar no WhatsApp" required><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Chamar no WhatsApp<span class="marca"></span></span></label>
@@ -225,7 +242,11 @@
             <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Concorrentes e referências</h2>
             <p class="text-cinza text-sm mb-7">Sites que servem de comparação. Isso ajuda a deixar o seu um passo à frente.</p>
             <div class="space-y-5">
-              <div class="campo-wrap"><label class="rotulo" for="conc1">Site do concorrente 1 <span class="obr">*</span></label>
+              <div class="campo-wrap "><label class="rotulo" for="site-atual">Endereço do seu site atual <span class="opc">(opcional)</span></label>
+              <input class="campo" id="site-atual" name="Site atual" type="url" placeholder="https://www.suaempresa.com.br"></div>
+            <div class="campo-wrap "><label class="rotulo" for="referencias">Sites que você acha bonitos, de qualquer ramo <span class="opc">(opcional)</span></label>
+              <textarea class="campo" id="referencias" name="Sites de referência" style="min-height:90px" placeholder="Um por linha"></textarea></div>
+            <div class="campo-wrap"><label class="rotulo" for="conc1">Site do concorrente 1 <span class="obr">*</span></label>
                 <input class="campo url" id="conc1" name="Concorrente 1" type="url" required placeholder="https://www.concorrente.com.br"><p class="erro-msg">Cole um link válido (ex.: https://www.site.com.br).</p></div>
               <div class="grid sm:grid-cols-2 gap-5">
                 <div class="campo-wrap"><label class="rotulo" for="conc2">Concorrente 2 <span class="opc">(opcional)</span></label><input class="campo url" id="conc2" name="Concorrente 2" type="url" placeholder="https://"><p class="erro-msg">Link inválido.</p></div>
@@ -249,18 +270,17 @@
                 <input class="campo" id="msg-whats" name="Mensagem do WhatsApp" placeholder="Ex.: Olá! Vim pelo site e quero agendar uma avaliação."></div>
               <div class="campo-wrap"><label class="rotulo" for="redes">Redes sociais <span class="opc">(opcional)</span></label>
                 <textarea class="campo" id="redes" name="Redes sociais" style="min-height:90px" placeholder="instagram.com/suaempresa&#10;facebook.com/suaempresa"></textarea></div>
-              <div class="campo-wrap"><label class="rotulo" for="endereco">Endereço e horário <span class="opc">(opcional)</span></label>
+              <div class="campo-wrap"><label class="rotulo" for="endereco">Endereço e horário que aparecem no site <span class="opc">(opcional)</span></label>
                 <textarea class="campo" id="endereco" name="Endereço e horário" style="min-height:90px" placeholder="Rua, número, bairro, cidade&#10;Seg. a sex., 9h às 18h"></textarea></div>
-              <div class="campo-wrap sm:col-span-2"><label class="rotulo" for="cnpj">Razão social e CNPJ <span class="obr">*</span> <span class="opc">(rodapé e LGPD)</span></label>
-                <input class="campo" id="cnpj" name="Razão social e CNPJ" required placeholder="Ex.: Sorriso Leve Odontologia Ltda — 12.345.678/0001-90"><p class="erro-msg">Informe a razão social e o CNPJ.</p></div>
+              
             </div>
             <div class="grid sm:grid-cols-2 gap-5 mt-6">
               <div class="campo-wrap" data-grupo="Domínio registrado">
                 <span class="rotulo">Já possui domínio registrado? <span class="obr">*</span></span>
                 <div class="grupo-cards grid grid-cols-1 gap-3 rounded-2xl border border-transparent">
                   <label class="opcao"><input type="radio" name="Domínio registrado" value="Sim" required><span class="caixa flex items-center justify-between text-sm font-semibold">Sim, já tenho<span class="marca"></span></span></label>
-                  <label class="opcao"><input type="radio" name="Domínio registrado" value="Não, preciso de orientação"><span class="caixa flex items-center justify-between text-sm font-semibold">Não, preciso de orientação<span class="marca"></span></span></label>
-                </div><p class="erro-msg">Responda sobre o domínio.</p>
+                  <label class="opcao"><input type="radio" name="Domínio registrado" value="Não, quero o registro incluso no plano"><span class="caixa flex items-center justify-between text-sm font-semibold">Não, quero o registro incluso no plano<span class="marca"></span></span></label>
+                </div><p class="ajuda" id="nota-dominio">O registro do domínio .com.br por 1 ano (R$ 40 no Registro.br) já está incluso no valor do plano.</p><p class="erro-msg">Responda sobre o domínio.</p>
               </div>
               <div class="campo-wrap" data-grupo="Hospedagem">
                 <span class="rotulo">Hospedagem <span class="obr">*</span></span>
@@ -270,8 +290,22 @@
                 </div><p class="erro-msg">Escolha a opção de hospedagem.</p>
               </div>
             </div>
-            <div class="campo-wrap mt-5"><label class="rotulo" for="dominio">Domínio desejado ou já registrado <span class="obr">*</span></label>
-              <input class="campo" id="dominio" name="Domínio" required placeholder="Ex.: sorrisoleve.com.br"><p class="erro-msg">Informe o domínio.</p></div>
+            <div class="grid sm:grid-cols-2 gap-5 mt-5">
+            <div class="campo-wrap "><label class="rotulo" for="dominio">Domínio desejado ou já registrado <span class="obr">*</span></label>
+              <input class="campo" id="dominio" name="Domínio" required  placeholder="Ex.: sorrisoleve.com.br"><p class="erro-msg">Informe o domínio.</p></div>
+            <div class="campo-wrap "><label class="rotulo" for="dominio2">Segunda opção de domínio <span class="opc">(opcional)</span></label>
+              <input class="campo" id="dominio2" name="Segunda opção de domínio"  placeholder="Ex.: clinicasorrisoleve.com.br"><p class="ajuda">Usamos se o primeiro já tiver dono.</p></div>
+            </div>
+            <h3 class="mt-10 text-lg font-extrabold">Dados para o contrato e o domínio</h3>
+            <p class="text-cinza text-sm mt-1 mb-5">O domínio é registrado em seu nome. CPF e endereço desta parte não aparecem no site.</p>
+            <div class="grid sm:grid-cols-2 gap-5">
+            <div class="campo-wrap "><label class="rotulo" for="titular">Nome completo ou razão social <span class="obr">*</span></label>
+              <input class="campo" id="titular" name="Titular do contrato e do domínio" required  placeholder="Ex.: Sorriso Leve Odontologia Ltda"><p class="erro-msg">Informe o nome ou a razão social.</p></div>
+            <div class="campo-wrap "><label class="rotulo" for="doc">CPF ou CNPJ <span class="obr">*</span></label>
+              <input class="campo" id="doc" name="CPF ou CNPJ" required autocomplete="off" placeholder="000.000.000-00 ou 00.000.000/0000-00"><p class="erro-msg">Confira o número: ele não é um CPF ou CNPJ válido.</p></div>
+            <div class="campo-wrap sm:col-span-2"><label class="rotulo" for="end-contrato">Endereço completo com CEP <span class="obr">*</span></label>
+              <textarea class="campo" id="end-contrato" name="Endereço do contratante" required style="min-height:90px" placeholder="Rua, número, complemento, bairro, cidade, estado e CEP"></textarea><p class="erro-msg">Informe o endereço completo.</p></div>
+            </div>
             <div class="mt-6">
               <span class="rotulo">Roda anúncios no Google Ads ou Meta Ads? <span class="opc">(opcional)</span></span>
               <div class="grid grid-cols-2 gap-3 max-w-sm">
@@ -288,6 +322,8 @@
             <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Revisão e início do prazo</h2>
             <p class="text-cinza text-sm mb-7">Confira o resumo. Se algo estiver errado, volte e corrija.</p>
             <div id="resumo" class="grid sm:grid-cols-3 gap-3 mb-7"></div>
+            <div class="campo-wrap mb-6"><label class="rotulo" for="obs">Algo mais que precisamos saber? <span class="opc">(opcional)</span></label>
+              <textarea class="campo" id="obs" name="Observações"  placeholder="Datas importantes, pedidos especiais, o que não pode faltar..."></textarea></div>
             <div class="campo-wrap">
               <label class="flex items-start gap-3 p-5 rounded-2xl border-2 border-brand/60 bg-brand/[0.07] cursor-pointer">
                 <input type="checkbox" id="trava" class="check-trava" name="Confirmação do prazo" value="Confirmado pelo cliente" required>
@@ -295,7 +331,7 @@
               </label>
               <p class="erro-msg">Marque a confirmação para enviar.</p>
             </div>
-            <p class="ajuda mt-4">Ao enviar, você concorda que a Site Express 7 use estes dados apenas para criar o seu site e falar com você sobre ele (LGPD).</p>
+            <p class="ajuda mt-4">Ao enviar, você concorda que a Site Express 7 use estes dados apenas para preparar o contrato, registrar o domínio, criar o seu site e falar com você sobre ele (LGPD).</p>
             <p id="erro-envio" class="hidden mt-4 text-sm text-red-400"></p>
           </section>
 
@@ -325,6 +361,14 @@
     var form = document.getElementById('form-briefing');
     var EMAIL = String((window.SITE_EXPRESS || {}).email || '').trim();
     if (EMAIL) form.action = 'https://formsubmit.co/' + EMAIL;
+    // sem e-mail em config.js, o briefing vai pelo WhatsApp do negócio
+    var ZAP = String((window.SITE_EXPRESS || {}).whatsapp || '').replace(/\D/g, '');
+    var PELO_ZAP = !EMAIL && !!ZAP;
+    if (PELO_ZAP) {
+      ['logo', 'fotos'].forEach(function (id) { document.getElementById(id).closest('.campo-wrap').classList.add('hidden'); });
+      document.querySelector('label[for="logo-link"]').innerHTML = 'Link da logomarca <span class="opc">(ou mande o arquivo no WhatsApp, no final)</span>';
+      document.querySelector('label[for="fotos-link"]').innerHTML = 'Link da pasta de fotos <span class="opc">(ou mande as fotos no WhatsApp, no final)</span>';
+    }
     var etapas = Array.prototype.slice.call(form.querySelectorAll('.etapa'));
     var total = etapas.length, atual = 1;
     var btnV = document.getElementById('btn-voltar'), btnP = document.getElementById('btn-proxima'), btnE = document.getElementById('btn-enviar');
@@ -377,6 +421,19 @@
     function urlOk(v) { return /^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v.trim()); }
     function telOk(v) { var d = v.replace(/\D/g, ''); return d.length === 10 || d.length === 11; }
     function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+    // CPF e CNPJ (aceita também o CNPJ novo, com letras)
+    function docOk(v) {
+      var d = v.toUpperCase().replace(/[^0-9A-Z]/g, ''), dv = function (t, max) {
+        var s = 0, p = 2; for (var i = t.length - 1; i >= 0; i--) { s += (t.charCodeAt(i) - 48) * p; p = p === max ? 2 : p + 1; }
+        var r = s % 11; return r < 2 ? 0 : 11 - r; };
+      if (/^(.)\1+$/.test(d)) return false;
+      var base, max;
+      if (/^\d{11}$/.test(d)) { base = d.slice(0, 9); max = 99; }
+      else if (/^[0-9A-Z]{12}\d{2}$/.test(d)) { base = d.slice(0, 12); max = 9; }
+      else return false;
+      var a = dv(base, max), b = dv(base + a, max);
+      return d.slice(-2) === '' + a + b;
+    }
     function marcar(wrap, ok) { if (wrap) wrap.classList.toggle('tem-erro', !ok); return ok; }
 
     function validar(n) {
@@ -388,6 +445,7 @@
         else if (v.trim() && el.type === 'email') bom = emailOk(v);
         else if (v.trim() && el.type === 'url') bom = urlOk(v);
         else if (v.trim() && el.classList.contains('tel')) bom = telOk(v);
+        else if (el.id === 'doc') bom = docOk(v);
         marcar(el.closest('.campo-wrap'), bom);
         if (!bom) { ok = false; primeiro = primeiro || el; }
       });
@@ -513,9 +571,61 @@
     }
     atualizaDias();
 
+    // texto do briefing para o WhatsApp, dividido em partes se for longo
+    function textoBriefing() {
+      return etapas.map(function (s) {
+        var L = [];
+        Array.prototype.forEach.call(s.querySelectorAll('input, textarea'), function (el) {
+          if (!el.name || el.type === 'file' || el.type === 'hidden' || el.type === 'color') return;
+          if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+          if (el.name === 'ID do Pixel / GTM' && document.getElementById('bloco-pixel').classList.contains('hidden')) return;
+          var v = el.value.trim(); if (v) L.push('*' + el.name + ':* ' + v);
+        });
+        return L.length ? '*' + s.dataset.etapa + '. ' + s.dataset.titulo.toUpperCase() + '*\n' + L.join('\n') : '';
+      }).filter(Boolean).join('\n\n');
+    }
+    function partes(txt, max) {
+      var P = [], a = '';
+      txt.split('\n').forEach(function (l) {
+        while (encodeURIComponent(l).length > max) {
+          var n = l.length; while (encodeURIComponent(l.slice(0, n).replace(/[\uD800-\uDBFF]$/, '')).length > max) n = Math.floor(n * 0.8);
+          if (/[\uD800-\uDBFF]$/.test(l.slice(0, n))) n--;
+          if (a) { P.push(a); a = ''; } P.push(l.slice(0, n)); l = l.slice(n);
+        }
+        if (a && encodeURIComponent(a + '\n' + l).length > max) { P.push(a); a = l; } else a = a ? a + '\n' + l : l;
+      });
+      if (a.trim()) P.push(a);
+      return P.map(function (p) { return p.trim(); }).filter(Boolean);
+    }
+    function enviarZap() {
+      var txt = textoBriefing(), P = partes(txt, 5500), n = P.length, cx = document.getElementById('zap-partes');
+      var url = function (i) { return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('*BRIEFING Site Express 7' + (n > 1 ? ' (parte ' + (i + 1) + ' de ' + n + ')' : '') + '*\n\n' + P[i]); };
+      document.getElementById('zap-txt').textContent = n > 1
+        ? 'Suas respostas ficaram longas, então vão em ' + n + ' mensagens. Toque em cada botão e, no WhatsApp, toque em enviar.'
+        : 'A conversa abre com as suas respostas prontas. No WhatsApp, toque em enviar para a nossa equipe receber.';
+      cx.innerHTML = '';
+      P.forEach(function (p, i) {
+        var a = document.createElement('a'); a.href = url(i); a.target = '_blank'; a.rel = 'noopener';
+        a.className = 'px-7 py-4 rounded-xl bg-brand text-obs hover:bg-brand-light font-semibold';
+        a.textContent = n > 1 ? 'Enviar parte ' + (i + 1) + ' de ' + n : 'Abrir o WhatsApp e enviar'; cx.appendChild(a);
+      });
+      document.getElementById('zap-copiar').onclick = function () {
+        var b = this; navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Respostas copiadas'; }, function () { b.textContent = 'Não foi possível copiar'; });
+      };
+      document.getElementById('area-form').classList.add('hidden');
+      document.getElementById('tela-zap').classList.remove('hidden');
+      window.scrollTo(0, 0);
+      if (n === 1) window.open(url(0), '_blank', 'noopener');
+    }
+    document.getElementById('zap-voltar').onclick = function () {
+      document.getElementById('tela-zap').classList.add('hidden');
+      document.getElementById('area-form').classList.remove('hidden'); mostrar(1);
+    };
+
     // ENVIO
     form.addEventListener('submit', function (e) {
       for (var k = 1; k <= total; k++) { if (!validar(k)) { e.preventDefault(); mostrar(k); setTimeout(function () { validar(atual); }, 50); return; } }
+      if (PELO_ZAP) { e.preventDefault(); salvar(); enviarZap(); return; }
       var erro = document.getElementById('erro-envio');
       if (form.action.indexOf('SEU_EMAIL_AQUI') !== -1) {
         e.preventDefault();
