@@ -160,13 +160,11 @@
             <p class="ajuda" id="nota-dominio"></p>
             <div class="campo-wrap mt-6" data-grupo="Forma de pagamento">
               <span class="rotulo">Forma de pagamento <span class="obr">*</span></span>
-              <div class="grupo-cards grid sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
-                <label class="opcao"><input type="radio" name="Forma de pagamento" value="À vista no Pix" required><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>À vista no Pix<span class="block mt-1 font-normal text-cinza" data-parc="1"></span></span><span class="marca"></span></span></label>
-                <label class="opcao"><input type="radio" name="Forma de pagamento" value="6x no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>6x no cartão<span class="block mt-1 font-normal text-cinza" data-parc="6"></span></span><span class="marca"></span></span></label>
-                <label class="opcao"><input type="radio" name="Forma de pagamento" value="12x no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>12x no cartão<span class="block mt-1 font-normal text-cinza" data-parc="12"></span></span><span class="marca"></span></span></label>
-                <label class="opcao"><input type="radio" name="Forma de pagamento" value="18x no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>18x no cartão<span class="block mt-1 font-normal text-cinza" data-parc="18"></span></span><span class="marca"></span></span></label>
+              <div class="grupo-cards grid sm:grid-cols-2 gap-3 rounded-2xl border border-transparent">
+                <label class="opcao"><input type="radio" name="Forma de pagamento" value="À vista no Pix" required><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>À vista no Pix<span class="block mt-1 font-normal text-cinza" data-avista></span></span><span class="marca"></span></span></label>
+                <label class="opcao"><input type="radio" name="Forma de pagamento" value="Parcelado no cartão"><span class="caixa flex items-center justify-between gap-3 text-sm font-semibold"><span>Parcelado no cartão<span class="block mt-1 font-normal text-cinza">Com juros</span></span><span class="marca"></span></span></label>
               </div>
-              <p class="ajuda">No cartão, juros de 1,6% ao mês sobre o total.</p>
+              <p class="ajuda">No cartão, você vê o valor de cada parcela e o total antes de pagar, na página do PagBank.</p>
               <p class="erro-msg">Escolha a forma de pagamento.</p>
             </div>
           </section>
@@ -248,7 +246,7 @@
               <textarea class="campo" id="precos" name="Preços e condições"  placeholder="Ex.: avaliação gratuita, parcelamos em até 6x. Deixe em branco se não quiser mostrar preços."></textarea></div>
             <div class="campo-wrap" data-grupo="Objetivo do botão">
                 <span class="rotulo">Objetivo principal do botão do site <span class="obr">*</span></span>
-                <div class="grupo-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-transparent">
+                <div class="grupo-cards grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl border border-transparent">
                   <label class="opcao"><input type="radio" name="Objetivo do botão" value="Chamar no WhatsApp" required><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Chamar no WhatsApp<span class="marca"></span></span></label>
                   <label class="opcao"><input type="radio" name="Objetivo do botão" value="Agendar atendimento"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Agendar atendimento<span class="marca"></span></span></label>
                   <label class="opcao"><input type="radio" name="Objetivo do botão" value="Preencher formulário"><span class="caixa flex items-center justify-between gap-2 text-sm font-semibold">Preencher formulário<span class="marca"></span></span></label>
@@ -549,7 +547,7 @@
       document.getElementById('dias-trava').textContent = d + ' dias corridos';
       document.getElementById('txt-enviar').textContent = 'Enviar Briefing e Iniciar Meus ' + d + ' Dias';
     }
-    form.addEventListener('change', function (e) { if (e.target.name === 'Plano') { atualizaDias(); mostraParcelas(); } });
+    form.addEventListener('change', function (e) { if (e.target.name === 'Plano') { atualizaDias(); mostraAvista(); } });
     // domínio: quem registra um novo paga R$ 40 a mais; quem já tem, não (os preços do HTML já trazem os R$ 40)
     var DOMINIO = 40;
     function temDominio() { return form.querySelector('input[name="Domínio registrado"][value="Sim"]').checked; }
@@ -566,18 +564,15 @@
       document.getElementById('erro-dominio').textContent = tem ? 'Informe o seu domínio, como suaempresa.com.br.' : 'Informe um domínio terminado em .br, como suaempresa.com.br.';
       document.getElementById('bloco-dominio2').classList.toggle('hidden', tem);
       document.getElementById('nota-dominio').textContent = tem ? 'Você não paga os R$ 40. A renovação do seu domínio continua com você.'
-        : 'Os preços acima e abaixo já somam os R$ 40 do primeiro ano. A partir do segundo ano, você paga a renovação direto ao Registro.br.';
-      mostraParcelas();
+        : 'Os preços já somam os R$ 40 do primeiro ano. A partir do segundo ano, você paga a renovação direto ao Registro.br.';
+      mostraAvista();
     }
     form.addEventListener('change', function (e) { if (e.target.name === 'Domínio registrado') ajustaDominio(); });
-    // valor de cada forma de pagamento, com o plano escolhido
-    function mostraParcelas() {
+    // valor à vista do plano escolhido (as parcelas quem calcula é o PagBank)
+    function mostraAvista() {
       var p = form.querySelector('input[name="Plano"]:checked'), brl = function (x) { return 'R$ ' + x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.'); };
       var t = p ? +p.value.match(/R\$ ([\d.,]+)/)[1].replace(/\./g, '').replace(',', '.') : 0;
-      form.querySelectorAll('[data-parc]').forEach(function (s) {
-        var n = +s.dataset.parc, f = Math.pow(1.016, n), x = Math.round(t * 0.016 * f / (f - 1) * 100) / 100;
-        s.textContent = !t ? '' : n === 1 ? brl(t) : n + 'x de ' + brl(x) + ', total ' + brl(x * n);
-      });
+      form.querySelector('[data-avista]').textContent = t ? brl(t) : '';
     }
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -605,6 +600,7 @@
       var dados = null;
       try { dados = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) {}
       if (!dados) return;
+      if (/^\d+x no cart/.test(dados['Forma de pagamento'] || '')) dados['Forma de pagamento'] = 'Parcelado no cartão'; // rascunho antigo
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name || !(el.name in dados) || el.type === 'file' || el.type === 'hidden') return;
         if (el.name === 'Plano') el.checked = el.value.split(' (')[0] === String(dados.Plano).split(' (')[0];
@@ -628,8 +624,6 @@
     }
     atualizaDias();
 
-    var mp = location.search.match(/[?&]parcelas=(\d+)/);
-    if (mp) form.querySelectorAll('[data-parc]').forEach(function (s) { if (s.dataset.parc === mp[1]) s.closest('.opcao').querySelector('input').checked = true; });
     ajustaDominio();
 
     // texto do briefing para o WhatsApp, dividido em partes se for longo
@@ -642,7 +636,7 @@
           if (el.id === 'cpf-resp' && !ehCnpj() || el.id === 'dominio2' && temDominio()) return;
           if (el.name === 'ID do Pixel / GTM' && document.getElementById('bloco-pixel').classList.contains('hidden')) return;
           var v = el.value.trim();
-          if (el.name === 'Forma de pagamento') v += ' (' + el.closest('.opcao').querySelector('[data-parc]').textContent + ')';
+          if (el.name === 'Forma de pagamento') v += el.value === 'À vista no Pix' ? ' (' + el.closest('.opcao').querySelector('[data-avista]').textContent + ')' : ', com juros (parcelas mostradas pelo PagBank)';
           if (el.name === 'Domínio registrado') v = el.value === 'Sim' ? 'Já tem, sem os R$ 40' : 'Registrar um novo, R$ 40 somados ao total';
           if (v) L.push('*' + el.name + ':* ' + v);
         });

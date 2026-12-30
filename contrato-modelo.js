@@ -4,10 +4,10 @@
    Assim o link de um contrato antigo continua abrindo o texto que o cliente aceitou. */
 (function (raiz) {
   'use strict';
-  var ATUAL = '1.0';
+  var ATUAL = '1.1';
   var SOMAR_DOMINIO = true; // true: os R$ 40 entram por cima do preço do plano, só para quem registra domínio novo
   var DOMINIO = 40;
-  var TAXA = 0.016; // juros ao mês no cartão
+  var TAXA = 0.016; // só para a versão 1.0; desde a 1.1 quem define juros e parcelas é o PagBank
 
   var PLANOS = {
     essencial: { nome: 'Essencial Express', preco: 499, dias: 7, prazo: '7 dias corridos', rodadas: 1,
@@ -34,6 +34,9 @@
   function domSomado(tipo) { return SOMAR_DOMINIO && tipo === 'novo' ? DOMINIO : 0; }
   function total(d) { return PLANOS[d.plano].preco + (d.dom || 0); }
   function textoPagamento(d) {
+    if (d.v !== '1.0') return d.pag === 'cartao'
+      ? 'parcelado no cartão de crédito, com juros e parcelas mostrados pelo PagBank antes de pagar'
+      : reais(total(d)) + ' à vista, no Pix';
     var pg = pagamento(total(d), d.parcelas);
     if (pg.n === 1) return reais(pg.total) + ' à vista, no Pix';
     return pg.n + 'x de ' + reais(pg.parcela) + ' no cartão de crédito, total de ' + reais(pg.total) +
@@ -141,6 +144,20 @@
     c.push(['Foro', [
       'As partes tentarão resolver qualquer problema primeiro por conversa. Se não for possível, vale o foro do domicílio do CLIENTE, se ele for consumidor. Nos outros casos, vale o foro da cidade de São Paulo - SP, onde fica a sede da CONTRATADA.']]);
 
+    return c;
+  };
+
+  // 1.1 (29/12/2026, decisão do Daniel): no cartão vale o valor mostrado pelo PagBank. Só muda a cláusula 3.
+  MODELOS['1.1'] = function (d, e) {
+    var c = MODELOS['1.0'](d, e), p = PLANOS[d.plano], cartao = d.pag === 'cartao';
+    c[2] = ['Preço e pagamento', [
+      (d.dom ? 'O preço do site é ' + reais(p.preco) + '. Somado ao registro do domínio, de ' + reais(d.dom) + ', o valor total à vista é ' + reais(total(d)) + '.'
+             : 'O preço do plano, à vista, é ' + reais(p.preco) + '.') +
+        (cartao ? ' O CLIENTE escolheu pagar parcelado no cartão de crédito, em um pagamento só para tudo.' : ' O CLIENTE escolheu pagar à vista, no Pix.'),
+      'O pagamento é feito por link ou código do PagBank, enviado pela CONTRATADA pelo WhatsApp informado neste contrato.',
+      (cartao ? 'No cartão' : 'Se o CLIENTE preferir o cartão na hora de pagar') + ', há juros de parcelamento. As opções de parcelas e os juros são os do PagBank. A tela de pagamento mostra o valor de cada parcela e o total antes da confirmação, e são esses os valores que o CLIENTE paga.',
+      'Se não concordar com os valores mostrados, o CLIENTE pode ' + (cartao ? 'pagar à vista ou ' : 'manter o pagamento à vista ou ') + 'desistir antes de pagar, sem custo.',
+      'O trabalho só começa depois da confirmação do pagamento.']];
     return c;
   };
 

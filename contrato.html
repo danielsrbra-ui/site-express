@@ -160,8 +160,8 @@ function nota(){var n=$('nota-dom');n.textContent='';if(C.SOMAR)$('nota-tenho').
   if(!C.SOMAR)n.append(el('strong','Domínio incluso.'),' O registro no Registro.br custa R$ 40,00 por ano, e o primeiro ano já está dentro do preço. Você não paga à parte. A renovação, a partir do segundo ano, é sua.');
   else if(k)n.append(el('strong','Total: '+C.reais(p.preco+k)+'.'),' São '+C.reais(p.preco)+' do site mais '+C.reais(k)+' do registro do domínio no Registro.br, pelo primeiro ano. A renovação, a partir do segundo ano, é sua.');
   else n.append(el('strong','Total: '+C.reais(p.preco)+'.'),' Você já tem domínio, então não há registro a pagar.')}
-function pags(){var n=+(f.elements.parcelas?v('parcelas'):1)||1,p=C.PLANOS[v('plano')].preco+C.domSomado(v('dominioTipo'));nota();$('pagamentos').textContent='';
-  [1,6,12,18].forEach(function(q){var g=C.pagamento(p,q);$('pagamentos').append(opcao('parcelas',q,q===1?C.reais(p)+' à vista':q+'x de '+C.reais(g.parcela),q===1?'No Pix':'No cartão. Total: '+C.reais(g.total)+', juros de 1,6% ao mês',q===n))})}
+function pags(){var cartao=f.elements.pag&&v('pag')==='cartao',p=C.PLANOS[v('plano')].preco+C.domSomado(v('dominioTipo'));nota();$('pagamentos').textContent='';
+  $('pagamentos').append(opcao('pag','pix',C.reais(p)+' à vista','No Pix',!cartao),opcao('pag','cartao','Parcelado no cartão','Com juros. O PagBank mostra o valor de cada parcela e o total antes de você pagar.',cartao))}
 pags();
 function tela(){var pj=v('tipo')==='pj';document.querySelectorAll('.pj').forEach(function(x){x.hidden=!pj});$('rot-nome').textContent=pj?'Razão social':'Nome completo';$('rot-doc').textContent=pj?'CNPJ':'CPF';
   f.elements.nome.autocomplete=pj?'organization':'name';
@@ -174,12 +174,12 @@ function lerRasc(){try{return JSON.parse(localStorage.getItem(RASC)||'null')||{}
   if(!/[?&]plano=/.test(location.search))Object.keys(C.PLANOS).forEach(function(k){if((r.Plano||'').indexOf(C.PLANOS[k].nome)===0){f.elements.plano.value=k;pags()}});
   if(doc)f.elements.tipo.value=C.cpfOk(doc)?'pf':'pj';
   if(r['Domínio registrado'])f.elements.dominioTipo.value=r['Domínio registrado']==='Sim'?'tenho':'novo';pags();
-  var n=/^(6|12|18)x/.exec(r['Forma de pagamento']||'');if(n)f.elements.parcelas.value=n[1];
+  if(/cart/i.test(r['Forma de pagamento']||''))f.elements.pag.value='cartao';
   if(r.Hospedagem)f.elements.hospedagem.value=/^Já/.test(r.Hospedagem)?'propria':/^Ainda/.test(r.Hospedagem)?'decidir':'gerenciada';
   put('respCpf',r['CPF do responsável']);
   put('nome',r['Titular do contrato e do domínio']);put('doc',doc);put('resp',r['Responsável']);put('endereco',r['Endereço do contratante']);
   put('email',r['E-mail principal']);put('whats',r['WhatsApp do responsável']);put('dominio',r['Domínio']);put('dominio2',r['Segunda opção de domínio'])})();
-function gravaRasc(d){var r=lerRasc(),p=C.PLANOS[d.plano];r.Plano=p.nome+' ('+C.reais(p.preco)+')';r['Responsável']=d.resp||d.nome;if(d.respCpf)r['CPF do responsável']=d.respCpf;r['Forma de pagamento']=d.parcelas===1?'À vista no Pix':d.parcelas+'x no cartão';r['WhatsApp do responsável']=d.whats;r['E-mail principal']=d.email;
+function gravaRasc(d){var r=lerRasc(),p=C.PLANOS[d.plano];r.Plano=p.nome+' ('+C.reais(p.preco)+')';r['Responsável']=d.resp||d.nome;if(d.respCpf)r['CPF do responsável']=d.respCpf;r['Forma de pagamento']=d.pag==='pix'?'À vista no Pix':'Parcelado no cartão';r['WhatsApp do responsável']=d.whats;r['E-mail principal']=d.email;
   r['Titular do contrato e do domínio']=d.nome;r['CPF ou CNPJ']=d.doc;r['Endereço do contratante']=d.endereco;r['Domínio']=d.dominio;r['Segunda opção de domínio']=d.dominio2;
   r['Domínio registrado']=d.dominioTipo==='tenho'?'Sim':'Não, quero o registro incluso no plano';
   r.Hospedagem={propria:'Já possuo hospedagem',gerenciada:'Quero a hospedagem gerenciada da Site Express 7',decidir:'Ainda vou decidir'}[d.hospedagem];
@@ -210,11 +210,11 @@ function valida(e){var r=[],pj=v('tipo')==='pj',q=function(ok,n,m){if(!ok)r.push
     q(norma(v('assin'))===norma(quem),'assin','Digite o nome igual ao informado: '+quem+'.')}
   if(r[0])r[0].focus();return !r.length}
 function fmtDoc(x,pj){var s=x.toUpperCase().replace(/[^0-9A-Z]/g,'');return pj?s.replace(/^(.{2})(.{3})(.{3})(.{4})(.{2})$/,'$1.$2.$3/$4-$5'):s.replace(/^(.{3})(.{3})(.{3})(.{2})$/,'$1.$2.$3-$4')}
-function dados(){var pj=v('tipo')==='pj',novo=v('dominioTipo')==='novo',d={v:C.ATUAL,num:num,somar:C.SOMAR?1:0,dom:C.domSomado(v('dominioTipo')),plano:v('plano'),parcelas:+v('parcelas'),dominioTipo:v('dominioTipo'),dominio:dominioLimpo(v('dominio')),dominio2:novo?dominioLimpo(v('dominio2')):'',hospedagem:v('hospedagem'),
+function dados(){var pj=v('tipo')==='pj',novo=v('dominioTipo')==='novo',d={v:C.ATUAL,num:num,somar:C.SOMAR?1:0,dom:C.domSomado(v('dominioTipo')),plano:v('plano'),pag:v('pag'),dominioTipo:v('dominioTipo'),dominio:dominioLimpo(v('dominio')),dominio2:novo?dominioLimpo(v('dominio2')):'',hospedagem:v('hospedagem'),
   tipo:v('tipo'),nome:v('nome'),doc:fmtDoc(v('doc'),pj),endereco:v('endereco').replace(/\.$/,''),email:v('email'),whats:v('whats').replace(/\D/g,'').replace(/^(\d{2})(\d+)(\d{4})$/,'($1) $2-$3'),portfolio:f.elements.portfolio.checked};
   if(pj){d.resp=v('resp');d.respCpf=fmtDoc(v('respCpf'),false)}return d}
 function previa(){var d=dados(),p=C.PLANOS[d.plano];papel($('previa'),C.montar(d,EMPRESA));$('resumo').textContent='';
-  [['Plano',p.nome+': '+p.itens.join('; ')+'.'],['Pagamento',(d.dom?C.reais(p.preco)+' do site + '+C.reais(d.dom)+' do domínio = '+C.reais(C.total(d))+'. ':'')+'Você escolheu '+C.textoPagamento(d)+'.'],
+  [['Plano',p.nome+': '+p.itens.join('; ')+'.'],['Pagamento',(d.dom?C.reais(p.preco)+' do site + '+C.reais(d.dom)+' do domínio = '+C.reais(C.total(d))+' à vista. ':'')+'Você escolheu '+C.textoPagamento(d)+(d.pag==='cartao'&&!d.dom?'. O preço à vista é '+C.reais(p.preco):'')+'.'],
    ['Domínio',d.dominio+(d.dom?'. O registro do primeiro ano ('+C.reais(d.dom)+') já está somado no total. A renovação é paga por você.':d.dominioTipo==='novo'?'. O registro (R$ 40,00) está incluso no preço pelo primeiro ano. A renovação é paga por você.':'. Você já tem, e o preço não muda.')],
    ['Prazo',p.prazo+', a partir do dia útil seguinte ao pagamento e ao envio do briefing. Para enquanto esperamos algo de você.'],
    ['Ajustes',p.rodadas===1?'Uma rodada antes da publicação. Sem resposta ao link de teste, há um lembrete e depois a aprovação automática (cláusula 8).':p.rodadas+' rodadas antes da publicação. Sem resposta ao link de teste, há um lembrete e depois a aprovação automática (cláusula 8).'],
@@ -240,7 +240,7 @@ f.addEventListener('submit',async function(x){x.preventDefault();if(atual<3){if(
   if(!RAZAO&&!TESTE){$('trava').textContent='O aceite ainda não está liberado. Fale com a gente pelo WhatsApp '+EMPRESA.whats+'.';$('trava').hidden=false;return}
   var d=dados();d.assin=v('assin');d.aceite=new Date().toISOString();if(TESTE)d.teste=1;
   var k=C.montar(d,EMPRESA),h=await sha(C.texto(k)),link=location.origin+location.pathname+(TESTE?'?teste=1':'')+'#c='+cod64({d:d,e:EMPRESA,h:h});
-  var msg=(TESTE?'[TESTE, SEM VALIDADE]\n':'')+'Olá! Li e aceito o contrato nº '+d.num+' da Site Express 7.\n\nPlano: '+C.PLANOS[d.plano].nome+'\nPagamento: '+C.textoPagamento(d)+'\nNome: '+d.assin+(d.tipo==='pj'?'\nEmpresa: '+d.nome:'')+'\n'+(d.tipo==='pj'?'CNPJ: ':'CPF: ')+d.doc+'\nDomínio: '+d.dominio+'\nCódigo: '+h+'\n\nContrato completo: '+link;
+  var msg=(TESTE?'[TESTE, SEM VALIDADE]\n':'')+'Olá! Li e aceito o contrato nº '+d.num+' da Site Express 7.\n\nPlano: '+C.PLANOS[d.plano].nome+(d.pag==='cartao'?'\nPreço à vista: '+C.reais(C.total(d)):'')+'\nPagamento: '+C.textoPagamento(d)+'\nNome: '+d.assin+(d.tipo==='pj'?'\nEmpresa: '+d.nome:'')+'\n'+(d.tipo==='pj'?'CNPJ: ':'CPF: ')+d.doc+'\nDomínio: '+d.dominio+'\nCódigo: '+h+'\n\nContrato completo: '+link;
   $('enviar').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg);if($('briefing'))$('briefing').href='briefing.html?plano='+d.plano;
   gravaRasc(d);papel($('papel'),k,h);f.hidden=$('topo').hidden=true;$('final').hidden=false;document.title='Contrato '+d.num+' | Site Express 7';
   var t=$('passos-finais').querySelector('h2');t.tabIndex=-1;scrollTo(0,0);t.focus()});
