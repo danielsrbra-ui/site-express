@@ -367,9 +367,11 @@
         <p class="text-center text-xs text-cinza mt-6">Dúvida para preencher? Responda o que souber: a nossa equipe complementa com você pelo WhatsApp.</p>
       </div>
     </div>
+    <p class="relative mt-10 text-center text-sm text-cinza"><a href="privacidade.html" class="underline">Aviso de privacidade</a></p>
   </main>
 
   <script src="config.js"></script>
+  <script src="medir.js"></script>
   <script>
   (function () {
     'use strict';
@@ -657,7 +659,7 @@
       return P.map(function (p) { return p.trim(); }).filter(Boolean);
     }
     function enviarZap() {
-      var txt = textoBriefing(), P = partes(txt, 5500), n = P.length, cx = document.getElementById('zap-partes');
+      var M = window.SE7_MEDIR, txt = (M && M.google() ? '*Origem:* Vim pelo Google\n\n' : '') + textoBriefing(), P = partes(txt, 5500), n = P.length, cx = document.getElementById('zap-partes');
       var url = function (i) { return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('*BRIEFING Site Express 7' + (n > 1 ? ' (parte ' + (i + 1) + ' de ' + n + ')' : '') + '*\n\n' + P[i]); };
       document.getElementById('zap-txt').textContent = n > 1
         ? 'Suas respostas ficaram longas, então vão em ' + n + ' mensagens. Toque em cada botão e, no WhatsApp, toque em enviar.'
@@ -666,7 +668,7 @@
       P.forEach(function (p, i) {
         var a = document.createElement('a'); a.href = url(i); a.target = '_blank'; a.rel = 'noopener';
         a.className = 'px-7 py-4 rounded-xl bg-brand text-obs hover:bg-brand-light font-semibold';
-        a.textContent = n > 1 ? 'Enviar parte ' + (i + 1) + ' de ' + n : 'Abrir o WhatsApp e enviar'; cx.appendChild(a);
+        a.textContent = n > 1 ? 'Enviar parte ' + (i + 1) + ' de ' + n : 'Abrir o WhatsApp e enviar'; a.addEventListener('click', function () { if (M) M.evento('briefing'); }); cx.appendChild(a);
       });
       document.getElementById('zap-copiar').onclick = function () {
         var b = this; navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Respostas copiadas'; }, function () { b.textContent = 'Não foi possível copiar'; });
@@ -674,7 +676,7 @@
       document.getElementById('area-form').classList.add('hidden');
       document.getElementById('tela-zap').classList.remove('hidden');
       window.scrollTo(0, 0);
-      if (n === 1) window.open(url(0), '_blank', 'noopener');
+      if (n === 1) { window.open(url(0), '_blank', 'noopener'); if (M) M.evento('briefing'); }
     }
     document.getElementById('zap-voltar').onclick = function () {
       document.getElementById('tela-zap').classList.add('hidden');
@@ -693,6 +695,7 @@
         return;
       }
       salvar();
+      if (window.SE7_MEDIR && window.SE7_MEDIR.google() && !form.elements['Origem']) { var og = document.createElement('input'); og.type = 'hidden'; og.name = 'Origem'; og.value = 'Vim pelo Google'; form.appendChild(og); }
       btnE.disabled = true; btnE.classList.add('opacity-80', 'cursor-wait');
       btnE.innerHTML = '<svg class="w-5 h-5 giro" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M21 12a9 9 0 00-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Enviando seu briefing...';
     });
