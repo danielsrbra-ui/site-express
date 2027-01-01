@@ -17,7 +17,7 @@ window.SITE_EXPRESS = {
     briefing: '',   // briefing levado ao WhatsApp
     contrato: ''    // contrato aceito levado ao WhatsApp
   },
-  pixelMeta: '',    // número do pixel da Meta. Ex.: '123456789012345'
+  pixelMeta: '1215405357714269',    // número do pixel da Meta. Ex.: '123456789012345'
 
   // ATENDIMENTO POR IA: mude para true só quando o robô do WhatsApp estiver respondendo, e rode o gerador
   robo: false,

@@ -59,7 +59,7 @@
   }
 
   function evento(nome) {
-    if (!ligado || !META[nome]) return;
+    if (!ligado || contratoPronto() || !META[nome]) return;
     if (nome !== 'whatsapp') { if (le('sessionStorage', 'se7_' + nome)) return; grava('sessionStorage', 'se7_' + nome, '1'); }
     var r = String(R[nome] || '').trim();
     if (GA) window.gtag('event', GOOGLE[nome], { send_to: GA });
