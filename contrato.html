@@ -237,6 +237,10 @@ if(/[?&]de=briefing/.test(location.search)){
   if(!lerRasc()['Forma de pagamento']||!valida(1))mostra(1);else if(!valida(2))mostra(2);else mostra(3);
 }
 
+// liga o contrato ao briefing guardado (só o número vai); se falhar, tenta de novo no toque que abre o WhatsApp
+function liga(n){var r=String(S.receptor||'').replace(/\/+$/,''),c=null;try{c=JSON.parse(localStorage.getItem('siteexpress_briefing_codigo')||'null')}catch(x){}
+  if(!r||!c||!c.id)return;var ok=false,vai=function(){if(ok)return;fetch(r+'/contrato?id='+encodeURIComponent(c.id),{method:'POST',keepalive:true,headers:{'content-type':'application/json','x-chave':c.chave},body:JSON.stringify({contrato:n})}).then(function(a){ok=a.ok}).catch(function(){})};
+  vai();$('enviar').addEventListener('click',vai)}
 f.addEventListener('submit',async function(x){x.preventDefault();if(atual<3){if(valida(atual))mostra(atual+1);return}
   if(!valida(3))return;
   if(!RAZAO&&!TESTE){$('trava').textContent='O aceite ainda não está liberado. Fale com a gente pelo WhatsApp '+EMPRESA.whats+'.';$('trava').hidden=false;return}
@@ -244,6 +248,7 @@ f.addEventListener('submit',async function(x){x.preventDefault();if(atual<3){if(
   var k=C.montar(d,EMPRESA),h=await sha(C.texto(k)),link=location.origin+location.pathname+(TESTE?'?teste=1':'')+'#c='+cod64({d:d,e:EMPRESA,h:h});
   var msg=(TESTE?'[TESTE, SEM VALIDADE]\n':'')+'Olá! Li e aceito o contrato nº '+d.num+' da Site Express 7.\n\nPlano: '+C.PLANOS[d.plano].nome+(d.pag==='cartao'?'\nPreço à vista: '+C.reais(C.total(d)):'')+'\nPagamento: '+C.textoPagamento(d)+'\nNome: '+d.assin+(d.tipo==='pj'?'\nEmpresa: '+d.nome:'')+'\n'+(d.tipo==='pj'?'CNPJ: ':'CPF: ')+d.doc+'\nDomínio: '+d.dominio+'\nCódigo: '+h+'\n\nContrato completo: '+link;
   $('enviar').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg);if($('briefing'))$('briefing').href='briefing.html?plano='+d.plano;
+  if(!TESTE)liga(d.num);
   gravaRasc(d);papel($('papel'),k,h);f.hidden=$('topo').hidden=true;$('final').hidden=false;document.title='Contrato '+d.num+' | Site Express 7';
   var t=$('passos-finais').querySelector('h2');t.tabIndex=-1;scrollTo(0,0);t.focus()});
 })();

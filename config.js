@@ -19,6 +19,9 @@ window.SITE_EXPRESS = {
   },
   pixelMeta: '1215405357714269',    // número do pixel da Meta. Ex.: '123456789012345'
 
+  // BRIEFING: endereço que guarda as respostas e as fotos. Vazio = tudo só pelo WhatsApp
+  receptor: 'https://siteexpress7.pages.dev',
+
   // ATENDIMENTO POR IA: mude para true só quando o robô do WhatsApp estiver respondendo, e rode o gerador
   robo: false,
 
