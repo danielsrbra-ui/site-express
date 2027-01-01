@@ -4,7 +4,7 @@
    Assim o link de um contrato antigo continua abrindo o texto que o cliente aceitou. */
 (function (raiz) {
   'use strict';
-  var ATUAL = '1.1';
+  var ATUAL = '1.2';
   var SOMAR_DOMINIO = true; // true: os R$ 40 entram por cima do preço do plano, só para quem registra domínio novo
   var DOMINIO = 40;
   var TAXA = 0.016; // só para a versão 1.0; desde a 1.1 quem define juros e parcelas é o PagBank
@@ -158,6 +158,21 @@
       (cartao ? 'No cartão' : 'Se o CLIENTE preferir o cartão na hora de pagar') + ', há juros de parcelamento. As opções de parcelas e os juros são os do PagBank. A tela de pagamento mostra o valor de cada parcela e o total antes da confirmação, e são esses os valores que o CLIENTE paga.',
       'Se não concordar com os valores mostrados, o CLIENTE pode ' + (cartao ? 'pagar à vista ou ' : 'manter o pagamento à vista ou ') + 'desistir antes de pagar, sem custo.',
       'O trabalho só começa depois da confirmação do pagamento.']];
+    return c;
+  };
+
+  // 1.2 (01/01/2027, decisão do Daniel): sem plano mensal; a hospedagem é do CLIENTE, em nome dele. Mudam o item 2.4 e a cláusula 5.
+  MODELOS['1.2'] = function (d, e) {
+    var c = MODELOS['1.1'](d, e);
+    c[1][1][3] = 'Não estão incluídos: loja virtual, anúncios pagos, criação de logomarca, produção de fotos ou vídeos, caixas de e-mail, hospedagem, manutenção depois da entrega e páginas além do limite do plano. Qualquer serviço extra é combinado à parte, só começa depois de orçamento aceito por escrito e pode mudar o prazo.';
+    c[4] = ['Hospedagem', [
+      'A hospedagem é o serviço que mantém o site no ar. Ela é contratada e paga pelo CLIENTE direto à empresa de hospedagem, em nome dele e com acesso próprio. O valor não está incluído no preço do plano.',
+      d.hospedagem === 'propria'
+        ? 'O CLIENTE informou que já tem hospedagem e dará à CONTRATADA o acesso necessário para publicar o site.'
+        : 'O CLIENTE ainda vai contratar a hospedagem, e precisa fazer isso antes da publicação. A CONTRATADA pode sugerir uma empresa e orientar a contratação, sem custo, mas a escolha é do CLIENTE.',
+      'A CONTRATADA publica o site nessa hospedagem. Depois da entrega, o CLIENTE deve trocar as senhas que compartilhou e cuidar da renovação. Se a hospedagem não for renovada, o site pode sair do ar.',
+      'Este contrato não tem mensalidade a pagar à CONTRATADA.',
+      'O certificado SSL e a velocidade do site também dependem da hospedagem escolhida.']];
     return c;
   };
 

@@ -302,10 +302,10 @@
             <div class="mt-6">
               <div class="campo-wrap" data-grupo="Hospedagem">
                 <span class="rotulo">Hospedagem <span class="obr">*</span></span>
+                <p class="mb-3 text-sm text-cinza">É o serviço que mantém o site no ar. Você contrata no seu nome, com o seu próprio acesso, e paga direto à empresa. Não está no preço do plano. Se ainda não tem, a Hostinger é uma sugestão, e a gente ajuda a publicar.</p>
                 <div class="grupo-cards grid grid-cols-1 gap-3 rounded-2xl border border-transparent">
                   <label class="opcao"><input type="radio" name="Hospedagem" value="Já possuo hospedagem" required><span class="caixa flex items-center justify-between text-sm font-semibold">Já possuo hospedagem<span class="marca"></span></span></label>
-                  <label class="opcao"><input type="radio" name="Hospedagem" value="Quero a hospedagem gerenciada da Site Express 7"><span class="caixa flex items-center justify-between text-sm font-semibold">Quero a hospedagem gerenciada<span class="marca"></span></span></label>
-                  <label class="opcao"><input type="radio" name="Hospedagem" value="Ainda vou decidir"><span class="caixa flex items-center justify-between text-sm font-semibold">Ainda vou decidir<span class="marca"></span></span></label>
+                  <label class="opcao"><input type="radio" name="Hospedagem" value="Ainda não tenho, vou contratar no meu nome"><span class="caixa flex items-center justify-between text-sm font-semibold">Ainda não tenho, vou contratar no meu nome<span class="marca"></span></span></label>
                 </div><p class="erro-msg">Escolha a opção de hospedagem.</p>
               </div>
             </div>
@@ -603,6 +603,7 @@
       try { dados = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) {}
       if (!dados) return;
       if (/^\d+x no cart/.test(dados['Forma de pagamento'] || '')) dados['Forma de pagamento'] = 'Parcelado no cartão'; // rascunho antigo
+      if (/^(Quero a hospedagem|Ainda vou)/.test(dados['Hospedagem'] || '')) dados['Hospedagem'] = 'Ainda não tenho, vou contratar no meu nome'; // rascunho antigo
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name || !(el.name in dados) || el.type === 'file' || el.type === 'hidden') return;
         if (el.name === 'Plano') el.checked = el.value.split(' (')[0] === String(dados.Plano).split(' (')[0];

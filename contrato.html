@@ -62,9 +62,8 @@ dl{margin:12px 0 0}dl div{display:grid;gap:2px;padding:10px 0;border-top:1px sol
         <label class="l"><span id="rot-dom">Domínio desejado</span><input name="dominio" autocapitalize="none" spellcheck="false" placeholder="suaempresa.com.br"></label>
         <label class="l" id="c-dom2">Segunda opção (se o primeiro não estiver livre)<input name="dominio2" autocapitalize="none" spellcheck="false" placeholder="suaempresasp.com.br"></label></div>
       <fieldset><legend>Hospedagem (onde o site fica guardado)</legend><div class="grade">
-        <label class="op"><input type="radio" name="hospedagem" value="gerenciada"><span><b>Quero conhecer a da Site Express 7</b><small>Opcional, com manutenção: de R$ 97,00 a R$ 147,00 por mês, combinada à parte</small></span></label>
-        <label class="op"><input type="radio" name="hospedagem" value="propria"><span><b>Já tenho hospedagem</b></span></label>
-        <label class="op"><input type="radio" name="hospedagem" value="decidir"><span><b>Ainda vou decidir</b></span></label></div></fieldset>
+        <label class="op"><input type="radio" name="hospedagem" value="propria"><span><b>Já tenho hospedagem</b><small>Você nos dá o acesso para publicar</small></span></label>
+        <label class="op"><input type="radio" name="hospedagem" value="contratar"><span><b>Ainda vou contratar</b><small>Fica em seu nome, paga por você direto à empresa. Ajudamos a escolher e a publicar</small></span></label></div></fieldset>
       <p id="nota-dom" aria-live="polite"></p>
       <fieldset><legend>Pagamento</legend><div class="grade g2" id="pagamentos"></div></fieldset>
       <div class="botoes"><button type="button" class="b p" data-ir="2">Continuar</button></div>
@@ -177,14 +176,14 @@ function lerRasc(){try{return JSON.parse(localStorage.getItem(RASC)||'null')||{}
   if(doc)f.elements.tipo.value=C.cpfOk(doc)?'pf':'pj';
   if(r['Domínio registrado'])f.elements.dominioTipo.value=r['Domínio registrado']==='Sim'?'tenho':'novo';pags();
   if(/cart/i.test(r['Forma de pagamento']||''))f.elements.pag.value='cartao';
-  if(r.Hospedagem)f.elements.hospedagem.value=/^Já/.test(r.Hospedagem)?'propria':/^Ainda/.test(r.Hospedagem)?'decidir':'gerenciada';
+  if(r.Hospedagem)f.elements.hospedagem.value=/^Já/.test(r.Hospedagem)?'propria':'contratar';
   put('respCpf',r['CPF do responsável']);
   put('nome',r['Titular do contrato e do domínio']);put('doc',doc);put('resp',r['Responsável']);put('endereco',r['Endereço do contratante']);
   put('email',r['E-mail principal']);put('whats',r['WhatsApp do responsável']);put('dominio',r['Domínio']);put('dominio2',r['Segunda opção de domínio'])})();
 function gravaRasc(d){var r=lerRasc(),p=C.PLANOS[d.plano];r.Plano=p.nome+' ('+C.reais(p.preco)+')';r['Responsável']=d.resp||d.nome;if(d.respCpf)r['CPF do responsável']=d.respCpf;r['Forma de pagamento']=d.pag==='pix'?'À vista no Pix':'Parcelado no cartão';r['WhatsApp do responsável']=d.whats;r['E-mail principal']=d.email;
   r['Titular do contrato e do domínio']=d.nome;r['CPF ou CNPJ']=d.doc;r['Endereço do contratante']=d.endereco;r['Domínio']=d.dominio;r['Segunda opção de domínio']=d.dominio2;
   r['Domínio registrado']=d.dominioTipo==='tenho'?'Sim':'Não, quero o registro incluso no plano';
-  r.Hospedagem={propria:'Já possuo hospedagem',gerenciada:'Quero a hospedagem gerenciada da Site Express 7',decidir:'Ainda vou decidir'}[d.hospedagem];
+  r.Hospedagem={propria:'Já possuo hospedagem',contratar:'Ainda não tenho, vou contratar no meu nome'}[d.hospedagem];
   try{localStorage.setItem(RASC,JSON.stringify(r))}catch(x){}}
 tela();
 var num='',atual=1;
@@ -220,7 +219,8 @@ function previa(){var d=dados(),p=C.PLANOS[d.plano];papel($('previa'),C.montar(d
    ['Domínio',d.dominio+(d.dom?'. O registro do primeiro ano ('+C.reais(d.dom)+') já está somado no total. A renovação é paga por você.':d.dominioTipo==='novo'?'. O registro (R$ 40,00) está incluso no preço pelo primeiro ano. A renovação é paga por você.':'. Você já tem, e o preço não muda.')],
    ['Prazo',p.prazo+', a partir do dia útil seguinte ao pagamento e ao envio do briefing. Para enquanto esperamos algo de você.'],
    ['Ajustes',p.rodadas===1?'Uma rodada antes da publicação. Sem resposta ao link de teste, há um lembrete e depois a aprovação automática (cláusula 8).':p.rodadas+' rodadas antes da publicação. Sem resposta ao link de teste, há um lembrete e depois a aprovação automática (cláusula 8).'],
-   ['Não está incluso','Hospedagem, manutenção mensal, e-mail, logomarca, anúncios e loja virtual.'],
+   ['Hospedagem','Contratada e paga por você, em seu nome. Ajudamos a publicar o site nela.'],
+   ['Não está incluso','Hospedagem, manutenção depois da entrega, e-mail, logomarca, anúncios e loja virtual.'],
    ['Sem garantia de','Posição no Google, visitas ou vendas.'],
    ['Desistência','Consumidor pode desistir em até 7 dias depois do aceite, com devolução total, pelo WhatsApp '+EMPRESA.whats+'. Depois disso, a devolução é proporcional ao que falta fazer (cláusula 10).']
   ].forEach(function(x){var g=el('div');g.append(el('dt',x[0]),el('dd',x[1]));$('resumo').append(g)})}
