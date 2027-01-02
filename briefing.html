@@ -401,6 +401,7 @@
     <p class="relative mt-10 text-center text-sm text-cinza"><a href="privacidade.html" class="underline">Aviso de privacidade</a></p>
   </main>
 
+  <script>/* lê o link antes da medição, que limpa o endereço */window.LINK_BRIEFING = location.search;</script>
   <script src="config.js"></script>
   <script src="medir.js"></script>
   <script>
@@ -699,7 +700,7 @@
       var alvo = mapa[m[1].toLowerCase()];
       form.querySelectorAll('input[name="Plano"]').forEach(function (r) { if (alvo && r.value.indexOf(alvo) === 0) r.checked = true; });
     }
-    var mo = location.search.match(/[?&]oferta=(\d{4}-\d\d-\d\d)(?:&|$)/);
+    var mo = window.LINK_BRIEFING.match(/[?&]oferta=(\d{4}-\d\d-\d\d)(?:&|$)/);
     if (mo && m && m[1].toLowerCase() === 'profissional') OFERTA = mo[1];
     atualizaDias();
 
