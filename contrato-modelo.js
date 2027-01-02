@@ -4,7 +4,7 @@
    Assim o link de um contrato antigo continua abrindo o texto que o cliente aceitou. */
 (function (raiz) {
   'use strict';
-  var ATUAL = '1.3';
+  var ATUAL = '1.4';
   var SOMAR_DOMINIO = true; // true: os R$ 40 entram por cima do preço do plano, só para quem registra domínio novo
   var DOMINIO = 40;
   var TAXA = 0.016; // só para a versão 1.0; desde a 1.1 quem define juros e parcelas é o PagBank
@@ -198,6 +198,20 @@
         (d.pag === 'cartao' ? 'parcelado no cartão de crédito, em um pagamento só para tudo.' : 'à vista, no Pix.'),
       'A oferta vale para aceite enviado até as 23h59 de ' + dataBr(d.oferta) + ' (horário de Brasília). Depois disso, vale o preço normal, em um novo contrato.');
     c[9][1][0] = c[9][1][0].replace(/do preço do (site|plano) por etapa/, 'do valor cobrado pelo site nesta oferta (' + reais(precoSite(d)) + ') por etapa');
+    return c;
+  };
+
+  // 1.4 (01/01/2027): o aceite também pode ser enviado pela própria página (clientes do Instagram e do Facebook). Mudam o item do pagamento na cláusula 3 e os itens 13.1 e 14.2.
+  MODELOS['1.4'] = function (d, e) {
+    var c = MODELOS['1.3'](d, e);
+    function troca(k, de, para) {
+      var i = c[k][1].findIndex(function (t) { return t.indexOf(de) >= 0; });
+      if (i < 0) throw new Error('Trecho não encontrado: ' + de);
+      c[k][1][i] = c[k][1][i].replace(de, para);
+    }
+    troca(2, 'enviado pela CONTRATADA pelo WhatsApp informado neste contrato', 'mostrado na página do contrato depois do aceite ou enviado pela CONTRATADA na conversa com o CLIENTE');
+    troca(12, 'meio de pagamento, WhatsApp, hospedagem e contabilidade', 'meio de pagamento, aplicativos de mensagem, hospedagem, contabilidade e serviços de tecnologia que recebem e guardam o briefing e o contrato');
+    troca(13, 'digitar o nome e enviar o contrato pelo próprio WhatsApp. O contrato passa a valer quando a CONTRATADA confirma o recebimento pelo WhatsApp.', 'digitar o nome e enviar o contrato à CONTRATADA, pelo próprio WhatsApp ou direto pela página do contrato. O contrato passa a valer quando a CONTRATADA confirma o recebimento, na conversa ou na própria página.');
     return c;
   };
 

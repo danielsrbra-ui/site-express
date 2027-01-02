@@ -401,7 +401,11 @@
     <p class="relative mt-10 text-center text-sm text-cinza"><a href="privacidade.html" class="underline">Aviso de privacidade</a></p>
   </main>
 
-  <script>/* lê o link antes da medição, que limpa o endereço */window.LINK_BRIEFING = location.search;</script>
+  <script>
+  /* lê o link antes da medição, que limpa o endereço. Canal e contato saem do endereço aqui, para nenhum medidor receber */
+  window.LINK_BRIEFING = location.search;
+  if (/[?&](canal|contato)=/.test(location.search)) try { history.replaceState(history.state, '', location.pathname + location.search.replace(/[?&](canal|contato)=[^&]*/g, '').replace(/^&/, '?') + location.hash); } catch (e) {}
+  </script>
   <script src="config.js"></script>
   <script src="medir.js"></script>
   <script>
@@ -435,7 +439,7 @@
     var barra = document.getElementById('barra'), contador = document.getElementById('contador'), passos = document.getElementById('passos');
     var CHAVE = 'siteexpress_briefing_rascunho';
     var LIMITE = 8 * 1024 * 1024;
-    var OFERTA = '', valia = false;
+    var OFERTA = '', valia = false, CANAL = '', CONTATO = '';
 
     // tela de sucesso (volta do FormSubmit com ?enviado=1)
     if (/[?&]enviado=1/.test(location.search)) {
@@ -669,6 +673,7 @@
         else dados[el.name] = el.value;
       });
       if (OFERTA) dados.Oferta = OFERTA;
+      if (CANAL) { dados.canal = CANAL; if (CONTATO) dados.contato = CONTATO; }
       try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch (e) {}
     }
     function carregar() {
@@ -676,6 +681,7 @@
       try { dados = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) {}
       if (!dados) return;
       if (/^\d{4}-\d\d-\d\d$/.test(dados.Oferta || '')) OFERTA = dados.Oferta;
+      if (/^(instagram|facebook)$/.test(dados.canal || '')) { CANAL = dados.canal; CONTATO = /^[a-f0-9]{24}$/i.test(dados.contato || '') ? dados.contato : ''; }
       if (/^\d+x no cart/.test(dados['Forma de pagamento'] || '')) dados['Forma de pagamento'] = 'Parcelado no cartão'; // rascunho antigo
       if (/^(Quero a hospedagem|Ainda vou)/.test(dados['Hospedagem'] || '')) dados['Hospedagem'] = 'Ainda não tenho, vou contratar no meu nome'; // rascunho antigo
       Array.prototype.forEach.call(form.elements, function (el) {
@@ -702,10 +708,14 @@
     }
     var mo = window.LINK_BRIEFING.match(/[?&]oferta=(\d{4}-\d\d-\d\d)(?:&|$)/);
     if (mo && m && m[1].toLowerCase() === 'profissional') OFERTA = mo[1];
+    // conversa de onde o cliente veio (o robô manda no link). Vai só para o rascunho do aparelho, e o contrato lê de lá
+    var mc = window.LINK_BRIEFING.match(/[?&]canal=(instagram|facebook)(?:&|$)/);
+    if (mc) { CANAL = mc[1]; CONTATO = (window.LINK_BRIEFING.match(/[?&]contato=([a-f0-9]{24})(?:&|$)/i) || [])[1] || ''; }
+    window.LINK_BRIEFING = '';
     atualizaDias();
 
     ajustaDominio();
-    if (OFERTA) salvar();
+    if (OFERTA || mc) salvar();
 
     // texto do briefing para o WhatsApp, dividido em partes se for longo
     function escondido(el) { return !!el.closest('#bloco-botao.hidden, #bloco-blog.hidden'); }
@@ -749,6 +759,19 @@
       if (comOferta()) d['Oferta de fechamento'] = comOferta();
       return d;
     }
+    var FALTOU = 0;
+    // Instagram e Facebook com o aceite direto ligado: respostas guardadas, segue para o contrato sem passar pelo WhatsApp
+    function semZap() {
+      var S = window.SITE_EXPRESS || {};
+      return S.aceiteDireto === true && /^https:\/\//.test(String(S.pagamento || '').trim()) && CONTRATO && !!CANAL && !!CODIGO && !FALTOU;
+    }
+    function terminar() {
+      if (!semZap()) return enviarZap();
+      document.getElementById('area-form').classList.add('hidden');
+      document.getElementById('tela-sucesso').classList.remove('hidden');
+      window.scrollTo(0, 0);
+      if (window.SE7_MEDIR) window.SE7_MEDIR.evento('briefing');
+    }
     async function guardarTudo() {
       var antigo = null, L = arquivos(), falhou = [], feitos = 0, aviso = document.getElementById('txt-enviar'), texto = aviso.textContent;
       try { antigo = JSON.parse(localStorage.getItem(GUARDA) || 'null'); } catch (e) {}
@@ -765,7 +788,7 @@
         }
         await pede('/pronto?id=' + CODIGO.id, { method: 'POST', headers: { 'x-chave': CODIGO.chave } }).catch(function () {});
       } catch (e) { CODIGO = null; } // não guardou: a mensagem do WhatsApp leva tudo, como antes
-      btnE.disabled = false; aviso.textContent = texto;
+      btnE.disabled = false; aviso.textContent = texto; FALTOU = falhou.length;
       document.getElementById('zap-fotos').textContent = !CODIGO ? 'Depois, mande a logomarca e as fotos nessa mesma conversa.'
         : falhou.length ? 'Estes arquivos não subiram, mande nessa mesma conversa: ' + falhou.join(', ') + '.'
         : feitos ? 'Recebemos ' + (feitos > 1 ? feitos + ' arquivos.' : '1 arquivo.') + ' Se lembrar de mais alguma foto, mande nessa mesma conversa.' : 'Se tiver logomarca ou fotos, mande nessa mesma conversa.';
@@ -832,7 +855,7 @@
       for (var k = 1; k <= total; k++) { if (!validar(k)) { e.preventDefault(); mostrar(k); setTimeout(function () { validar(atual); }, 50); return; } }
       // a oferta venceu enquanto a pessoa preenchia: mostra o preço normal antes de enviar
       if (valia && !ofertaVale()) { ajustaDominio(); salvar(); if (/^Profissional/.test(marcado('Plano'))) { e.preventDefault(); mostrar(1); return; } }
-      if (RECEPTOR) { e.preventDefault(); if (btnE.disabled) return; salvar(); guardarTudo().then(enviarZap); return; }
+      if (RECEPTOR) { e.preventDefault(); if (btnE.disabled) return; salvar(); guardarTudo().then(terminar); return; }
       if (PELO_ZAP) { e.preventDefault(); salvar(); enviarZap(); return; }
       var erro = document.getElementById('erro-envio');
       if (form.action.indexOf('SEU_EMAIL_AQUI') !== -1) {

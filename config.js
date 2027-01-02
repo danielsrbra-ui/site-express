@@ -22,6 +22,11 @@ window.SITE_EXPRESS = {
   // BRIEFING: endereço que guarda as respostas e as fotos. Vazio = tudo só pelo WhatsApp
   receptor: 'https://siteexpress7.pages.dev',
 
+  // ACEITE DIRETO (Instagram e Facebook): a página do contrato envia o aceite e mostra o botão do PagBank.
+  // Só ligar com o sistema de pagamento pronto e o endereço dele preenchido, e rodar o montar.js
+  aceiteDireto: false,
+  pagamento: '',    // endereço https do sistema, sem /aceite no fim
+
   // ATENDIMENTO POR IA: mude para true só quando o robô do WhatsApp estiver respondendo, e rode o gerador
   robo: false,
 

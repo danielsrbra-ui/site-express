@@ -101,6 +101,9 @@
   // contrato: conta o toque no botão que abre o WhatsApp com o aceite
   document.addEventListener('click', function (e) { if (pagina === 'contrato.html' && e.target.closest && e.target.closest('#enviar')) evento('contrato'); });
 
+  // aceite direto (Instagram e Facebook): a página do contrato avisa quando o aceite deu certo, sem dados
+  document.addEventListener('contrato-aceito', function () { evento('contrato'); });
+
   // chegou a ver os planos: serve para o público de remarketing
   var pl = document.getElementById('planos');
   if (pl && window.IntersectionObserver) new IntersectionObserver(function (l, o) { if (l.some(function (x) { return x.isIntersecting; })) { o.disconnect(); viu = true; evento('planos'); } }, { rootMargin: '-40% 0px -40% 0px' }).observe(pl);
