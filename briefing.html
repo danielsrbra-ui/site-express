@@ -119,6 +119,7 @@
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
           <!-- ================= ETAPA 1 ================= -->
+          <p id="aviso-oferta" role="status" class="hidden mb-7 p-4 rounded-2xl border text-sm leading-relaxed" style="border-color:#FF6B00;background:rgba(255,107,0,.1)"></p>
           <section class="etapa ativa" data-etapa="1" data-titulo="Identificação">
             <h2 class="text-xl sm:text-2xl font-extrabold mb-1">Identificação e plano</h2>
             <p class="text-cinza text-sm mb-7">Quem é o responsável pelo projeto e qual plano foi contratado.</p>
@@ -433,6 +434,7 @@
     var barra = document.getElementById('barra'), contador = document.getElementById('contador'), passos = document.getElementById('passos');
     var CHAVE = 'siteexpress_briefing_rascunho';
     var LIMITE = 8 * 1024 * 1024;
+    var OFERTA = '', valia = false;
 
     // tela de sucesso (volta do FormSubmit com ?enviado=1)
     if (/[?&]enviado=1/.test(location.search)) {
@@ -606,17 +608,29 @@
       document.getElementById('dias-trava').textContent = d + ' dias corridos';
       document.getElementById('txt-enviar').textContent = 'Enviar Briefing e Iniciar Meus ' + d + ' Dias';
     }
-    form.addEventListener('change', function (e) { if (e.target.name === 'Plano') { atualizaDias(); mostraAvista(); } });
+    form.addEventListener('change', function (e) { if (e.target.name === 'Plano') { atualizaDias(); mostraAvista(); mostraOferta(); } });
     // domínio: quem registra um novo paga R$ 40 a mais; quem já tem, não (os preços do HTML já trazem os R$ 40)
     var DOMINIO = 40;
     function temDominio() { return form.querySelector('input[name="Domínio registrado"][value="Sim"]').checked; }
     function domLimpo(v) { return v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, ''); }
     function domOk(v, novo) { v = domLimpo(v); return /^([a-z0-9à-ú]([a-z0-9à-ú-]*[a-z0-9à-ú])?\.)+[a-z]{2,}$/.test(v) && (!novo || /\.br$/.test(v)); }
+    // oferta de fechamento: o robô manda ?plano=profissional&oferta=AAAA-MM-DD. Só vale nesse dia (São Paulo). O contrato lê "Oferta" no rascunho
+    function ofertaVale() { return OFERTA === new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); }
+    function diaOferta() { return OFERTA.split('-').reverse().join('/'); }
+    function mostraOferta() {
+      var vale = ofertaVale(), cx = document.getElementById('aviso-oferta'), pro = form.querySelector('input[name="Plano"][value^="Profissional"]');
+      var cheio = 'R$ ' + (+pro.dataset.cheio - (temDominio() ? DOMINIO : 0)) + ',00';
+      cx.classList.toggle('hidden', !OFERTA || !/^Profissional/.test(marcado('Plano')));
+      cx.textContent = vale ? 'Oferta de fechamento: Profissional Express de ' + cheio + ' por ' + pro.value.match(/R\$ [\d.,]+/)[0] + ', o preço do Essencial. Vale para quem aceitar o contrato até 23h59 de hoje, ' + diaOferta() + ' (horário de Brasília).'
+        : 'A oferta era válida só em ' + diaOferta() + ' e não vale mais. O preço do Profissional Express é o normal: ' + cheio + '.';
+      valia = vale;
+    }
     function ajustaDominio() {
-      var tem = temDominio(), brl = function (x) { return 'R$ ' + x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.'); };
+      var essencial, tem = temDominio(), brl = function (x) { return 'R$ ' + x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.'); };
       form.querySelectorAll('input[name="Plano"]').forEach(function (r) {
         if (!r.dataset.cheio) r.dataset.cheio = r.value.match(/R\$ ([\d.,]+)/)[1].replace(/\./g, '').replace(',', '.');
-        var v = brl(+r.dataset.cheio - (tem ? DOMINIO : 0)); r.value = r.value.split(' (')[0] + ' (' + v + ')';
+        if (r.value.indexOf('Essencial') === 0) essencial = +r.dataset.cheio;
+        var v = brl((r.value.indexOf('Profissional') === 0 && ofertaVale() ? essencial : +r.dataset.cheio) - (tem ? DOMINIO : 0)); r.value = r.value.split(' (')[0] + ' (' + v + ')';
         r.closest('.opcao').querySelector('.text-brand').textContent = v;
       });
       document.getElementById('rot-dominio').textContent = tem ? 'Seu domínio atual' : 'Domínio desejado';
@@ -624,7 +638,7 @@
       document.getElementById('bloco-dominio2').classList.toggle('hidden', tem);
       document.getElementById('nota-dominio').textContent = tem ? 'Você não paga os R$ 40. A renovação do seu domínio continua com você.'
         : 'Os preços já somam os R$ 40 do primeiro ano. A partir do segundo ano, você paga a renovação direto ao Registro.br.';
-      mostraAvista();
+      mostraAvista(); mostraOferta();
     }
     form.addEventListener('change', function (e) { if (e.target.name === 'Domínio registrado') ajustaDominio(); });
     // valor à vista do plano escolhido (as parcelas quem calcula é o PagBank)
@@ -653,12 +667,14 @@
         if (el.type === 'radio' || el.type === 'checkbox') { if (el.checked) dados[el.name] = el.value; }
         else dados[el.name] = el.value;
       });
+      if (OFERTA) dados.Oferta = OFERTA;
       try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch (e) {}
     }
     function carregar() {
       var dados = null;
       try { dados = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) {}
       if (!dados) return;
+      if (/^\d{4}-\d\d-\d\d$/.test(dados.Oferta || '')) OFERTA = dados.Oferta;
       if (/^\d+x no cart/.test(dados['Forma de pagamento'] || '')) dados['Forma de pagamento'] = 'Parcelado no cartão'; // rascunho antigo
       if (/^(Quero a hospedagem|Ainda vou)/.test(dados['Hospedagem'] || '')) dados['Hospedagem'] = 'Ainda não tenho, vou contratar no meu nome'; // rascunho antigo
       Array.prototype.forEach.call(form.elements, function (el) {
@@ -683,16 +699,19 @@
       var alvo = mapa[m[1].toLowerCase()];
       form.querySelectorAll('input[name="Plano"]').forEach(function (r) { if (alvo && r.value.indexOf(alvo) === 0) r.checked = true; });
     }
+    var mo = location.search.match(/[?&]oferta=(\d{4}-\d\d-\d\d)(?:&|$)/);
+    if (mo && m && m[1].toLowerCase() === 'profissional') OFERTA = mo[1];
     atualizaDias();
 
     ajustaDominio();
+    if (OFERTA) salvar();
 
     // texto do briefing para o WhatsApp, dividido em partes se for longo
     function escondido(el) { return !!el.closest('#bloco-botao.hidden, #bloco-blog.hidden'); }
     // com as respostas já guardadas, a mensagem leva só o resumo e o código
     function textoCurto() {
       var v = function (n) { return (form.elements[n].value || '').trim(); };
-      return '*Código:* ' + CODIGO.id + '\n*Responsável:* ' + v('Responsável') + '\n*Empresa:* ' + v('Empresa') + '\n*Segmento:* ' + v('Segmento') + '\n*Plano:* ' + marcado('Plano') + '\n*Domínio:* ' + v('Domínio') + '\n\nAs respostas completas já foram enviadas pelo site.';
+      return '*Código:* ' + CODIGO.id + '\n*Responsável:* ' + v('Responsável') + '\n*Empresa:* ' + v('Empresa') + '\n*Segmento:* ' + v('Segmento') + '\n*Plano:* ' + marcado('Plano') + (comOferta() ? '\n*Oferta:* ' + comOferta() : '') + '\n*Domínio:* ' + v('Domínio') + '\n\nAs respostas completas já foram enviadas pelo site.';
     }
     function arquivos() {
       var L = []; if (!RECEPTOR) return L;
@@ -718,6 +737,7 @@
       op.signal = window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(90000) : undefined;
       return fetch(RECEPTOR + caminho, op).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw Error(j.erro || 'falha'); return j; }); });
     }
+    function comOferta() { return ofertaVale() && /^Profissional/.test(marcado('Plano')) ? 'Profissional pelo preço do Essencial, se aceitar o contrato em ' + diaOferta() : ''; }
     function respostas() {
       var d = {};
       Array.prototype.forEach.call(form.elements, function (el) {
@@ -725,6 +745,7 @@
         if (el.id === 'cpf-resp' && !ehCnpj() || el.id === 'dominio2' && temDominio()) return;
         if (el.value.trim()) d[el.name] = el.value.trim();
       });
+      if (comOferta()) d['Oferta de fechamento'] = comOferta();
       return d;
     }
     async function guardarTudo() {
@@ -762,6 +783,7 @@
           if (el.name === 'Forma de pagamento') v += el.value === 'À vista no Pix' ? ' (' + el.closest('.opcao').querySelector('[data-avista]').textContent + ')' : ', com juros (parcelas mostradas pelo PagBank)';
           if (el.name === 'Domínio registrado') v = el.value === 'Sim' ? 'Já tem, sem os R$ 40' : 'Registrar um novo, R$ 40 somados ao total';
           if (v) L.push('*' + el.name + ':* ' + v);
+          if (el.name === 'Plano' && comOferta()) L.push('*Oferta:* ' + comOferta());
         });
         return L.length ? '*' + s.dataset.etapa + '. ' + s.dataset.titulo.toUpperCase() + '*\n' + L.join('\n') : '';
       }).filter(Boolean).join('\n\n');
@@ -807,6 +829,8 @@
     // ENVIO
     form.addEventListener('submit', function (e) {
       for (var k = 1; k <= total; k++) { if (!validar(k)) { e.preventDefault(); mostrar(k); setTimeout(function () { validar(atual); }, 50); return; } }
+      // a oferta venceu enquanto a pessoa preenchia: mostra o preço normal antes de enviar
+      if (valia && !ofertaVale()) { ajustaDominio(); salvar(); if (/^Profissional/.test(marcado('Plano'))) { e.preventDefault(); mostrar(1); return; } }
       if (RECEPTOR) { e.preventDefault(); if (btnE.disabled) return; salvar(); guardarTudo().then(enviarZap); return; }
       if (PELO_ZAP) { e.preventDefault(); salvar(); enviarZap(); return; }
       var erro = document.getElementById('erro-envio');

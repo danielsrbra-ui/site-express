@@ -4,7 +4,7 @@
    Assim o link de um contrato antigo continua abrindo o texto que o cliente aceitou. */
 (function (raiz) {
   'use strict';
-  var ATUAL = '1.2';
+  var ATUAL = '1.3';
   var SOMAR_DOMINIO = true; // true: os R$ 40 entram por cima do preço do plano, só para quem registra domínio novo
   var DOMINIO = 40;
   var TAXA = 0.016; // só para a versão 1.0; desde a 1.1 quem define juros e parcelas é o PagBank
@@ -32,7 +32,19 @@
   function taxaAno() { return ((Math.pow(1 + TAXA, 12) - 1) * 100).toFixed(2).replace('.', ','); }
   // d.dom = valor do domínio somado ao preço (0 quando está incluso ou quando o cliente já tem domínio)
   function domSomado(tipo) { return SOMAR_DOMINIO && tipo === 'novo' ? DOMINIO : 0; }
-  function total(d) { return PLANOS[d.plano].preco + (d.dom || 0); }
+  // oferta de fechamento (desde a 1.3): d.oferta = 'AAAA-MM-DD', só no plano profissional, pelo preço do essencial.
+  // Não vale se a data for inválida ou se o aceite for de um dia posterior (horário de Brasília).
+  function diaBr(iso) { return new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); }
+  function temOferta(d) {
+    var o = d.oferta;
+    if (!o || d.plano !== 'profissional' || ['1.0', '1.1', '1.2'].indexOf(d.v) >= 0) return false;
+    if (typeof o !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o)) return false;
+    var t = new Date(o + 'T12:00:00Z'); if (isNaN(t) || t.toISOString().slice(0, 10) !== o) return false;
+    return !d.aceite || diaBr(d.aceite) <= o;
+  }
+  function precoSite(d) { return PLANOS[temOferta(d) ? 'essencial' : d.plano].preco; }
+  function dataBr(o) { return o.split('-').reverse().join('/'); }
+  function total(d) { return precoSite(d) + (d.dom || 0); }
   function textoPagamento(d) {
     if (d.v !== '1.0') return d.pag === 'cartao'
       ? 'parcelado no cartão de crédito, com juros e parcelas mostrados pelo PagBank antes de pagar'
@@ -176,6 +188,19 @@
     return c;
   };
 
+  // 1.3 (01/01/2027, decisão do Daniel): oferta de fechamento. Sem oferta válida, o texto é igual ao da 1.2. Com ela, mudam a cláusula 3 e o item 10.1.
+  MODELOS['1.3'] = function (d, e) {
+    var c = MODELOS['1.2'](d, e), p = PLANOS[d.plano];
+    if (!temOferta(d)) return c;
+    c[2][1].splice(0, 1,
+      'O preço normal do site no plano ' + p.nome + ' é ' + reais(p.preco) + '. Pela oferta de fechamento, o CLIENTE recebe esse plano completo e paga pelo site ' + reais(precoSite(d)) + ', o preço do plano ' + PLANOS.essencial.nome + '. ' +
+        (d.dom ? 'Somado ao registro do domínio, de ' + reais(d.dom) + ', o' : 'O') + ' valor total à vista é ' + reais(total(d)) + '. O CLIENTE escolheu pagar ' +
+        (d.pag === 'cartao' ? 'parcelado no cartão de crédito, em um pagamento só para tudo.' : 'à vista, no Pix.'),
+      'A oferta vale para aceite enviado até as 23h59 de ' + dataBr(d.oferta) + ' (horário de Brasília). Depois disso, vale o preço normal, em um novo contrato.');
+    c[9][1][0] = c[9][1][0].replace(/do preço do (site|plano) por etapa/, 'do valor cobrado pelo site nesta oferta (' + reais(precoSite(d)) + ') por etapa');
+    return c;
+  };
+
   function montar(d, e) {
     var m = MODELOS[d.v]; if (!m) throw new Error('Versão de contrato desconhecida');
     return { titulo: 'Contrato de prestação de serviço: criação de site', numero: d.num,
@@ -201,6 +226,6 @@
     return true;
   }
 
-  var api = { ATUAL: ATUAL, SOMAR: SOMAR_DOMINIO, DOMINIO: DOMINIO, domSomado: domSomado, total: total, PLANOS: PLANOS, reais: reais, pagamento: pagamento, textoPagamento: textoPagamento, montar: montar, texto: texto, cpfOk: cpfOk, cnpjOk: cnpjOk };
+  var api = { ATUAL: ATUAL, SOMAR: SOMAR_DOMINIO, DOMINIO: DOMINIO, domSomado: domSomado, total: total, temOferta: temOferta, precoSite: precoSite, dataBr: dataBr, diaBr: diaBr, PLANOS: PLANOS, reais: reais, pagamento: pagamento, textoPagamento: textoPagamento, montar: montar, texto: texto, cpfOk: cpfOk, cnpjOk: cnpjOk };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.CONTRATO = api;
 })(this);
